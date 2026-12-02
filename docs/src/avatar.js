@@ -88,6 +88,13 @@
     ['pinchos', 'Pinchos'], ['rizado', 'Rizado'], ['afro', 'Afro'], ['rapado', 'Rapado'], ['entradas', 'Con entradas'],
     ['calvo', 'Calvo'], ['largo', 'Media melena'], ['monom', 'Moño']
   ];
+  // Peinados famosos (de la tienda; para cualquiera): [clave, nombre, id de la tienda]
+  Avatar.STYLES_POP = [
+    ['rachel', 'The Rachel', 'shop:hair-rachel'], ['leia', 'Dos moños de princesa', 'shop:hair-leia'],
+    ['mia', 'Bob con flequillo recto', 'shop:hair-mia'], ['marilyn', 'Rizos de diva', 'shop:hair-marilyn'],
+    ['elvis', 'Tupé del rey del rock', 'shop:hair-elvis'], ['beatles', 'Flequillo casco', 'shop:hair-beatles'],
+    ['goku', 'Pinchos de guerrero', 'shop:hair-goku'], ['mullet', 'Mullet ochentero', 'shop:hair-mullet']
+  ];
   Avatar.STYLES_F = [
     ['melena', 'Melena lisa'], ['ondas', 'Melena ondulada'], ['flequillo', 'Con flequillo'], ['media', 'Media melena'],
     ['bob', 'Bob'], ['pixie', 'Pixie'], ['coleta', 'Coleta alta'], ['monof', 'Moño'], ['trenzas', 'Dos trenzas'],
@@ -99,7 +106,7 @@
     ['ninguno', 'Afeitado'], ['tresdias', 'Barba de 3 días'], ['bigote', 'Bigote'], ['perilla', 'Perilla'],
     ['candado', 'Candado'], ['corta', 'Barba corta'], ['completa', 'Barba completa']
   ];
-  Avatar.stylesFor = function (sex) { return sex === 'f' ? Avatar.STYLES_F : Avatar.STYLES_M; };
+  Avatar.stylesFor = function (sex) { return (sex === 'f' ? Avatar.STYLES_F : Avatar.STYLES_M).concat(Avatar.STYLES_POP); };
 
   // Peinados de la versión anterior → los nuevos equivalentes.
   const LEGACY = { lado: 'raya', melena: 'melena', bob: 'bob', flequillo: 'flequillo', coleta: 'coleta', mono: 'monof', rapado: 'rapado', calvo: 'calvo', rizado: 'rizado', tupe: 'tupe', corto: 'corto' };
@@ -529,6 +536,51 @@
         s.front = or(cap(1.8, under(16.6, 2.2), 26), capsule([[14, 17], [13.4, 40]], 2.6), capsule([[34, 17], [34.6, 40]], 2.6));
         s.curly = true; break;
       }
+      // ── Famosos (tienda) ──
+      case 'rachel':
+        // Por los hombros, a capas, con volumen, raya al lado y las puntas hacia fuera
+        s.back = or(ell(CX, 19, 14.6, 13.8), rect(9.8, 18, 38.2, 36), ell(8.8, 36.4, 3.2, 2.2), ell(39.2, 36.4, 3.2, 2.2));
+        s.front = or(cap(2.3, under(16.2, 2.6, 1.5), 26), poly([[13.2, 16.5], [29.5, 11.8], [23, 19.6], [14.8, 23.4]]),
+          capsule([[13.4, 17], [12.8, 29], [10.2, 35.6]], 2.7), capsule([[34.6, 17], [35.2, 29], [37.8, 35.6]], 2.7));
+        s.part = [[29, 10], [30, 14]]; s.flow = 'down'; break;
+      case 'leia':
+        // Raya al medio y un moño enrollado sobre cada oreja
+        s.front = or(cap(1.2, under(16.2, 2.6), 25), ell(9, 26, 5.2, 5.8), ell(39, 26, 5.2, 5.8));
+        s.part = [[CX, 10], [CX, 15]]; s.buns = true; s.flow = 'down'; break;
+      case 'mia':
+        // Bob recto a la barbilla con flequillo de cortina recto
+        s.back = or(rect(10.2, 18, 37.8, 33.5), ell(CX, 19, 13.9, 13.2));
+        s.front = or(cap(1.7, under(20.8, 0.2), 26), capsule([[13.4, 17], [13.4, 33]], 2.7), capsule([[34.6, 17], [34.6, 33]], 2.7));
+        s.bangs = true; s.flow = 'down'; s.shine = true; break;
+      case 'marilyn': {
+        // Rizos cortos y esponjosos a la altura de la oreja, con un bucle sobre la frente
+        const blobs = [];
+        for (let a2 = 0; a2 <= 14; a2++) { const t = Math.PI * (0.78 + a2 / 14 * 1.44); blobs.push(ell(CX + Math.cos(t) * 13.8, CY - 1.5 + Math.sin(t) * 13.8, 3.2, 2.9)); }
+        blobs.push(ell(10.8, 28, 3, 2.8), ell(37.2, 28, 3, 2.8));
+        s.back = or(ell(CX, 19, 14.8, 14), or.apply(null, blobs));
+        s.front = or(cap(2.2, under(16.6, 2, 1.2), 26), ell(19.6, 15.6, 3.6, 2.6), ell(26.6, 14.4, 3.8, 2.8), ell(31.6, 16.6, 2.8, 2.4));
+        s.curly = true; break;
+      }
+      case 'elvis':
+        // Tupé alto y brillante y patillas largas
+        s.front = or(cap(1.4, under(16.6, 2.6), 24.5), ell(25, 9.2, 10.8, 6.4), ell(19.6, 12.2, 7.2, 4.2), rect(13, 21, 15.6, 31.5), rect(32.4, 21, 35, 31.5));
+        s.flow = 'crown'; s.shine = true; break;
+      case 'beatles':
+        // Casco de flequillo hasta las cejas, tapando las orejas
+        s.back = or(ell(CX, 19, 14.6, 14), rect(10.2, 18, 37.8, 29.5));
+        s.front = or(cap(2, under(20.6, 0.5), 27), capsule([[12.6, 17], [12.6, 28.5]], 2.8), capsule([[35.4, 17], [35.4, 28.5]], 2.8));
+        s.bangs = true; s.flow = 'down'; break;
+      case 'goku':
+        // Pinchos enormes en todas direcciones y tres mechones sobre la frente
+        s.back = or(poly([[9, 22], [0, 7], [15, 11]]), poly([[12, 10], [8, -1], [20, 6]]), poly([[18, 7], [21, -4], [27, 5]]), poly([[25, 5], [34, -3], [33, 8]]),
+          poly([[31, 8], [46, 2], [38, 14]]), poly([[36, 13], [48, 15], [38, 22]]), poly([[10, 16], [0, 19], [11, 25]]), ell(CX, 17, 14.2, 12.6));
+        s.front = or(cap(1.6, under(16.4, 2.2), 24.5), poly([[13.6, 14], [18.2, 23.5], [20.6, 13.6]]), poly([[20.4, 12.6], [23.4, 21.6], [27, 12.6]]), poly([[27.4, 13], [30.6, 21.4], [34.4, 14.6]]));
+        s.flow = 'crown'; break;
+      case 'mullet':
+        // Corto delante y por arriba, largo por detrás hasta los hombros
+        s.back = or(rect(11.4, 20, 36.6, 41), ell(CX, 19, 13.6, 12.8), ell(CX, 41, 12.6, 2.6));
+        s.front = or(cap(1.4, under(16.4, 2.6), 24.5), sideburns, capsule([[13, 21], [12.6, 36]], 1.8), capsule([[35, 21], [35.4, 36]], 1.8));
+        s.flow = 'down'; break;
       default:
         s.front = or(cap(1.3, under(16.6, 2.6), 24.5), sideburns); s.flow = 'crown';
     }
@@ -914,9 +966,12 @@
         P(16, 3, 8, Math.min(18, yEnd - 4), H.base);
         return;
       }
-      for (let y = 2; y <= yEnd; y++) {
-        const t = (y - 2) / Math.max(1, yEnd - 2);
-        let x0 = 21 - w + Math.round(t * 2), x1 = 25 + Math.round(t * 1.5);
+      for (let y = 6; y <= yEnd; y++) {
+        const t = (y - 6) / Math.max(1, yEnd - 6);
+        // Sale redondeado de la nuca y cae algo hacia atrás
+        const top = y < 10 ? 10 - y : 0;
+        let x0 = 21 - w + Math.round(t * 2) + top, x1 = 25 + Math.round(t * 1.5);
+        if (y >= yEnd - 1) { x0 += 1; x1 -= 1; }
         if (tex === 'wave') x0 += Math.round(Math.sin(y / 2.2) * 1.2);
         if (tex === 'curl') { x0 -= (y % 3 === 0 ? 1 : 0); x1 += (y % 3 === 1 ? 1 : 0); }
         P(x0, y, x1 - x0 + 1, 1, H.base);
@@ -928,6 +983,22 @@
     if (layer === 'back') {
       if (LONG_STYLES.test(st)) fall(st === 'ondasmedias' || st === 'rizosmedios' ? 28 : 34, st === 'rizosvolumen' ? 8 : 6, wavy ? 'wave' : curly ? 'curl' : '');
       else if (st === 'media' || st === 'largo') fall(27, 5, '');
+      else if (st === 'rachel') fall(28, 7, '');
+      else if (st === 'mia') fall(21, 4, '');
+      else if (st === 'beatles') fall(18, 3, '');
+      else if (st === 'mullet') fall(30, 4, '');
+      else if (st === 'goku') {
+        [[[19, 2], [8, -6], [16, 8]], [[18, 8], [6, 6], [17, 13]], [[19, 12], [9, 16], [20, 17]], [[24, 0], [20, -9], [29, -1]], [[30, -1], [33, -9], [35, 2]]].forEach(function (t) {
+          const minX = Math.min(t[0][0], t[1][0], t[2][0]), maxX = Math.max(t[0][0], t[1][0], t[2][0]);
+          const minY = Math.min(t[0][1], t[1][1], t[2][1]), maxY = Math.max(t[0][1], t[1][1], t[2][1]);
+          for (let y = minY; y <= maxY; y++) for (let x = minX; x <= maxX; x++) {
+            const s1 = (t[1][0] - t[0][0]) * (y - t[0][1]) - (t[1][1] - t[0][1]) * (x - t[0][0]);
+            const s2 = (t[2][0] - t[1][0]) * (y - t[1][1]) - (t[2][1] - t[1][1]) * (x - t[1][0]);
+            const s3 = (t[0][0] - t[2][0]) * (y - t[2][1]) - (t[0][1] - t[2][1]) * (x - t[2][0]);
+            if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) P(x, y, 1, 1, (x + y) % 6 === 0 ? H.light : H.base);
+          }
+        });
+      }
       else if (st === 'bob') fall(21, 4, '');
       else if (st === 'ondascortas') fall(21, 4, 'wave');
       else if (st === 'coleta') {
@@ -963,12 +1034,28 @@
       }
       return;
     }
-    // Casco básico
-    const cap = function (front) {
-      P(19, 1, 20, 5, H.base); P(21, 0, 15, 1, H.base); P(22, 1, 12, 1, H.light);
-      P(17, 4, 6, 12, H.base); P(18, 6, 2, 9, H.shadow);
-      if (front) { P(36, 4, 5, 4, H.base); P(39, 6, 2, 2, H.shadow); }
-      P(28, 6, 6, 2, H.shadow);
+    // Rizos por el borde del casco, siguiendo la curva de la cabeza
+    const bumps = function (fromA, toA) {
+      for (let k = 0; k <= 10; k++) {
+        const t = (fromA + (toA - fromA) * k / 10) * Math.PI / 180;
+        const bx = Math.round(29.5 + Math.cos(t) * 12.2), by = Math.round(12.5 - Math.sin(t) * 11.6);
+        P(bx - 1, by - 1, 3, 2, k % 2 ? H.light : H.base); P(bx - 1, by + 1, 3, 1, H.shadow);
+      }
+    };
+    // Casco básico: sigue la forma redonda del cráneo, deja ver la oreja
+    const cap = function (front, back, line) {
+      const nape = back || 16, hl = line || 5;
+      for (let y = -1; y <= nape; y++) for (let x = 15; x <= 40; x++) {
+        const d = Math.hypot(x + 0.5 - 29.5, (y + 0.5 - 12.5) * 1.06);
+        if (d > 11.9) continue;
+        const hair = y <= hl || (x <= 22 && y <= nape) || (x <= 26 && y <= 9) || (front && x >= 34 && y <= 7 && x - 34 <= 8 - y);
+        if (!hair) continue;
+        let c = H.base;
+        if (d > 11.1) c = H.shadow;
+        else if (y <= 1 && x >= 23 && x <= 33) c = H.light;
+        else if ((x * 3 + y * 2) % 7 === 0) c = H.shadow;
+        P(x, y, 1, 1, c);
+      }
     };
     switch (st) {
       case 'entradas':
@@ -1004,18 +1091,60 @@
         // Trenza de lado, por delante del hombro
         for (let y = 18; y <= 36; y++) P(29 + (Math.floor(y / 2) % 2), y, 3, 1, Math.floor(y / 2) % 2 ? H.base : H.shadow);
         P(29, 37, 4, 1, '#e0546f'); P(24, 14, 6, 5, H.base); break;
+      case 'rachel': case 'mia': case 'beatles':
+        cap(false);
+        if (st === 'rachel') { P(32, 3, 8, 4, H.base); P(36, 6, 5, 3, H.base); P(34, 4, 4, 1, H.light); }
+        else { for (let y = 3; y <= 8; y++) P(31, y, 10 - Math.max(0, y - 6), 1, y === 8 ? H.shadow : H.base); }
+        {
+          const end = st === 'beatles' ? 17 : st === 'mia' ? 20 : 24;
+          for (let y = 5; y <= end; y++) {
+            const x1 = 28 - Math.max(0, y - 14) * 0.5 - (y > end - 2 ? 1 : 0);
+            for (let x = 19; x <= x1; x++) P(x, y, 1, 1, x === Math.round(x1) ? H.shadow : (x + y) % 5 === 0 ? H.light : H.base);
+          }
+        }
+        break;
+      case 'leia':
+        cap(false);
+        // Moño enrollado sobre la oreja
+        for (let y = 7; y <= 19; y++) for (let x = 18; x <= 31; x++) {
+          const d = Math.hypot(x + 0.5 - 24.5, y + 0.5 - 13.5);
+          if (d <= 6.2) P(x, y, 1, 1, d > 5.5 ? H.shadow : Math.round(d * 1.6) % 3 === 0 ? H.deep : (x + y) % 4 === 0 ? H.light : H.base);
+        }
+        break;
+      case 'marilyn':
+        cap(true); bumps(40, 215);
+        P(33, 2, 5, 3, H.light); P(34, 3, 3, 1, H.base);
+        break;
+      case 'elvis':
+        cap(false);
+        for (let y = -5; y <= 5; y++) for (let x = 26; x <= 42; x++) {
+          const d = Math.hypot((x + 0.5 - 34) / 8.4, (y + 0.5 - 0) / 5.2);
+          if (d <= 1) P(x, y, 1, 1, y < -2 && x > 29 && x < 38 ? H.light : d > 0.85 ? H.shadow : H.base);
+        }
+        P(23, 9, 2, 9, H.base); P(23, 17, 2, 1, H.shadow);   // patilla larga
+        break;
+      case 'goku':
+        cap(true);
+        P(36, 3, 4, 2, H.base); P(39, 5, 2, 3, H.base); P(40, 8, 1, 1, H.base);   // mechón sobre la frente
+        break;
+      case 'mullet':
+        cap(true, 10, 4); break;
       case 'rizado': case 'rizoscortos':
-        cap(true); for (let k = 0; k < 9; k++) P(16 + k * 3, (k % 2) - 1, 3, 3, k % 2 ? H.light : H.base); P(15, 5, 4, 12, H.base);
-        for (let y = 5; y < 17; y += 3) P(14, y, 1, 2, H.shadow); break;
+        cap(true); bumps(60, 200); break;
       default:
         cap(true);
         // Melenas: el pelo tapa la oreja y cae por el lado
         if (LONG_STYLES.test(st) || st === 'media' || st === 'largo' || st === 'bob' || st === 'ondascortas' || st === 'trenzas') {
-          P(21, 5, 9, st === 'bob' || st === 'ondascortas' ? 15 : 18, H.base); P(22, 7, 2, 12, H.shadow);
-          if (curly) for (let y = 6; y < 22; y += 3) P(20, y, 1, 2, H.light);
+          // Mechón que cae por delante de la oreja, redondeado y más fino abajo
+          const end = st === 'bob' || st === 'ondascortas' ? 20 : 24;
+          for (let y = 5; y <= end; y++) {
+            const x0 = 19 + (y > end - 3 ? 1 : 0), x1 = 28 - Math.max(0, y - 14) * 0.5 - (y > end - 2 ? 1 : 0);
+            for (let x = x0; x <= x1; x++) P(x, y, 1, 1, x === Math.round(x1) ? H.shadow : (x + y) % 5 === 0 ? H.light : H.base);
+          }
+          if (curly) for (let y = 6; y < 22; y += 3) P(19, y, 1, 2, H.light);
           if (st === 'ondaslargas') P(30, 1, 1, 1, H.deep);
         }
-        if (st === 'rizosvolumen' || st === 'rizos') { for (let k = 0; k < 8; k++) P(17 + k * 3, (k % 2) - 1, 3, 3, k % 2 ? H.light : H.base); }
+        if (st === 'rizosvolumen' || st === 'rizos') bumps(70, 190);
     }
   }
   Avatar.profileHair = profileHair;
@@ -1079,23 +1208,8 @@
     arm(0, clothR.base, skinR.base, 39);
     // Pelo de detrás (cada peinado), al viento
     profileHair(P, a, hairR, skinR, 0, 0, 'back', true);
-    // Cuello
-    P(26, 23, 5, 5, skinR.shadow);
-    // Cabeza de perfil: cráneo, cara, nariz y barbilla
-    P(20, 4, 20, 20, skinR.base); P(19, 7, 1, 14, skinR.base); P(40, 7, 1, 13, skinR.base);
-    P(22, 3, 16, 1, skinR.base); P(22, 24, 15, 1, skinR.shadow);
-    P(41, 12, 2, 3, skinR.base); P(42, 14, 1, 1, skinR.shadow);       // nariz
-    P(38, 20, 3, 3, skinR.base); P(36, 23, 4, 1, skinR.shadow);       // barbilla
-    P(20, 18, 4, 6, skinR.shadow);                                    // sombra de la nuca
-    // Ojo grande (como el avatar), ceja, mejilla y sonrisa
-    P(34, 10, 3, 4, '#1d1410'); P(35, 11, 2, 2, eyeC); P(35, 10, 1, 1, '#ffffff');
-    P(33, 8, 5, 1, hairR.deep);
-    P(32, 16, 3, 1, mix(skinR.base, '#ff7a8a', 0.35));
-    P(37, 19, 3, 1, mix(skinR.deep, '#7a3a34', 0.55)); P(36, 18, 1, 1, mix(skinR.deep, '#7a3a34', 0.55));
-    // Oreja
-    P(25, 12, 4, 5, skinR.base); P(26, 13, 2, 3, skinR.shadow); P(25, 12, 1, 5, skinR.deep);
-    // Vello facial
-    if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') { P(30, 18, 11, 6, hairR.base); P(36, 18, 4, 1, skinR.base); P(37, 19, 3, 1, '#7a3a34'); }
+    // Cabeza de perfil redondeada
+    profileFace(P, a, skinR, hairR, eyeC, 'happy');
     // Pelo de delante: el de su peinado
     profileHair(P, a, hairR, skinR, 0, 0, 'front', true);
     // Gafas de perfil
@@ -1115,22 +1229,61 @@
     return r;
   };
 
-  /** Cabeza de perfil (cara, ojo, oreja, vello, gafas y sombrero), sin el pelo. */
-  function profileFace(P, a, skinR, hairR, eyeC, mood) {
-    P(26, 23, 5, 5, skinR.shadow);   // cuello
-    P(20, 4, 20, 20, skinR.base); P(19, 7, 1, 14, skinR.base); P(40, 7, 1, 13, skinR.base);
-    P(22, 3, 16, 1, skinR.base); P(22, 24, 15, 1, skinR.shadow);
-    P(41, 12, 2, 3, skinR.base); P(42, 14, 1, 1, skinR.shadow);
-    P(38, 20, 3, 3, skinR.base); P(36, 23, 4, 1, skinR.shadow);
-    P(20, 18, 4, 6, skinR.shadow);
-    if (mood === 'closed') { P(34, 12, 3, 1, '#1d1410'); }
-    else { P(34, 10, 3, 4, '#1d1410'); P(35, 11, 2, 2, eyeC); P(35, 10, 1, 1, '#ffffff'); }
-    P(33, 8, 5, 1, hairR.deep);
-    P(32, 16, 3, 1, mix(skinR.base, '#ff7a8a', 0.35));
-    P(37, 19, 3, 1, mix(skinR.deep, '#7a3a34', 0.55)); P(36, 18, 1, 1, mix(skinR.deep, '#7a3a34', 0.55));
-    P(25, 12, 4, 5, skinR.base); P(26, 13, 2, 3, skinR.shadow); P(25, 12, 1, 5, skinR.deep);
-    if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') { P(30, 18, 11, 6, hairR.base); P(36, 18, 4, 1, skinR.base); P(37, 19, 3, 1, '#7a3a34'); }
-    if (a.facial === 'tresdias') for (let x = 30; x <= 40; x += 2) P(x, 21, 1, 1, mix(skinR.base, hairR.base, 0.5));
+  /* Silueta de la cabeza de perfil (mirando a la derecha): para cada fila,
+   * desde dónde hasta dónde hay cabeza. Cráneo redondo, frente, entrecejo,
+   * nariz, labios, barbilla y la mandíbula que sube hacia la oreja. */
+  const PROFILE_ROWS = {
+    3: [25, 32], 4: [23, 35], 5: [21, 37], 6: [20, 38], 7: [19, 38], 8: [19, 39], 9: [19, 39], 10: [19, 40],
+    11: [19, 40], 12: [19, 41], 13: [19, 42], 14: [19, 42], 15: [20, 40], 16: [20, 40], 17: [20, 40], 18: [21, 39],
+    19: [21, 39], 20: [22, 39], 21: [24, 38], 22: [26, 37], 23: [28, 35]
+  };
+  function inProfile(x, y) { const r = PROFILE_ROWS[y]; return !!r && x >= r[0] && x <= r[1]; }
+  Avatar.inProfile = inProfile;
+  /** Cabeza de perfil (cara, ojo, oreja y vello), sin el pelo. ox/oy desplazan. */
+  function profileFace(P0, a, skinR, hairR, eyeC, mood, ox, oy) {
+    const P = function (x, y, w, h, c) { P0(x + (ox || 0), y + (oy || 0), w, h, c); };
+    const f = a.sex === 'f';
+    // Cuello (detrás de la mandíbula), con sombra bajo la barbilla
+    P(25, 21, 7, 7, skinR.base); P(25, 21, 2, 7, skinR.shadow); P(29, 23, 3, 2, skinR.shadow);
+    // Cabeza, fila a fila, con volumen: luz en la frente y la mejilla, sombra en la nuca y bajo la mandíbula
+    Object.keys(PROFILE_ROWS).forEach(function (k) {
+      const y = +k, r = PROFILE_ROWS[k];
+      for (let x = r[0]; x <= r[1]; x++) {
+        let c = skinR.base;
+        if (x === r[0] || x === r[1]) c = skinR.shadow;
+        else if (x <= r[0] + 2 && y > 8) c = skinR.shadow;
+        else if (y >= 20 && x < 33) c = skinR.shadow;
+        else if (y <= 6 && x > 26 && x < 34) c = skinR.light;
+        else if (y >= 14 && y <= 17 && x >= 30 && x <= 34) c = mix(skinR.base, '#ff8a96', 0.22);   // mejilla
+        P(x, y, 1, 1, c);
+      }
+    });
+    // Contorno suave del perfil de la cara
+    P(39, 8, 1, 1, skinR.deep); P(40, 10, 1, 1, skinR.shadow); P(42, 13, 1, 2, skinR.deep); P(41, 15, 1, 1, skinR.deep);
+    P(40, 18, 1, 1, skinR.shadow); P(39, 20, 1, 1, skinR.deep); P(38, 21, 1, 1, skinR.deep); P(36, 22, 2, 1, skinR.deep); P(34, 23, 2, 1, skinR.deep);
+    P(41, 14, 1, 1, skinR.shadow);                                        // aleta de la nariz
+    // Ojo grande (como el avatar de frente), con pestañas y ceja
+    if (mood === 'closed' || mood === 'blink') { P(33, 12, 4, 1, '#2a1a14'); P(33, 13, 1, 1, '#2a1a14'); }
+    else {
+      P(33, 10, 4, 4, '#ffffff'); P(34, 10, 3, 4, '#1d1410'); P(35, 11, 2, 2, eyeC); P(35, 10, 1, 1, '#ffffff');
+      P(33, 9, 4, 1, '#2a1a14');
+      if (f) { P(37, 9, 1, 1, '#2a1a14'); P(37, 8, 1, 1, '#2a1a14'); }
+    }
+    P(32, 7, 6, 1, hairR.deep); P(31, 8, 1, 1, hairR.deep);               // ceja
+    // Boca: labios y comisura
+    const lip = mix(skinR.deep, f ? '#c0485a' : '#7a3a34', f ? 0.6 : 0.5);
+    P(38, 18, 2, 1, lip); P(37, 18, 1, 1, mix(skinR.deep, '#7a3a34', 0.6)); if (f) P(38, 19, 2, 1, mix(lip, '#ffffff', 0.15));
+    // Oreja redondeada con su hueco
+    P(24, 11, 3, 6, skinR.base); P(23, 12, 1, 4, skinR.base); P(27, 12, 1, 4, skinR.shadow); P(24, 12, 2, 4, skinR.shadow); P(25, 13, 1, 2, skinR.deep);
+    P(23, 11, 1, 1, skinR.shadow); P(23, 16, 1, 1, skinR.shadow);
+    if (a.pin === undefined && f) { /* sin pendiente */ }
+    // Vello facial
+    if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') {
+      const beard = a.facial === 'bigote' ? [[36, 17, 5, 1]] : a.facial === 'perilla' ? [[36, 17, 4, 1], [35, 20, 4, 3]] : [[28, 16, 12, 1], [26, 17, 3, 5], [29, 18, 11, 1], [30, 19, 9, 2], [29, 21, 9, 2], [30, 23, 5, 1]];
+      beard.forEach(function (b) { P(b[0], b[1], b[2], b[3], hairR.base); });
+      P(37, 18, 3, 1, lip);
+    }
+    if (a.facial === 'tresdias') for (let x = 27; x <= 38; x += 2) { P(x, 20 + (x % 4 ? 0 : 1), 1, 1, mix(skinR.base, hairR.base, 0.5)); P(x + 1, 22, 1, 1, mix(skinR.base, hairR.base, 0.4)); }
   }
   function profileExtras(P, a) {
     if (a.glasses || a.roundGlasses) { P(33, 9, 6, 1, '#2a2f40'); P(33, 14, 6, 1, '#2a2f40'); P(33, 9, 1, 6, '#2a2f40'); P(38, 9, 1, 6, '#2a2f40'); P(27, 11, 6, 1, '#2a2f40'); }
@@ -1254,15 +1407,8 @@
     P(72, 0, 6, 7, skinR.shadow); P(72, 0, 6, 1, skinR.base); P(77, 1, 1, 5, skinR.deep); P(72, 6, 6, 1, skinR.deep);
     // Pelo de detrás, al viento (el de su peinado)
     profileHair(P, a, hairR, skinR, 19, -2, 'back', true);
-    // Cabeza de perfil, algo inclinada hacia delante
-    P(39, 2, 18, 19, skinR.base); P(57, 5, 1, 12, skinR.base); P(41, 1, 14, 1, skinR.base);
-    P(58, 10, 2, 3, skinR.base); P(59, 12, 1, 1, skinR.shadow);   // nariz
-    P(39, 15, 5, 6, skinR.shadow);                                 // nuca
-    P(52, 7, 3, 4, '#1d1410'); P(53, 8, 2, 2, eyeC); P(53, 7, 1, 1, '#ffffff');   // ojo, mirando al frente
-    P(51, 5, 5, 1, hairR.deep);
-    P(54, 16, 4, 1, mix(skinR.deep, '#7a3a34', 0.55));             // boca decidida
-    P(43, 9, 4, 5, skinR.base); P(44, 10, 2, 3, skinR.shadow);     // oreja
-    if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') P(48, 15, 10, 6, hairR.base);
+    // Cabeza de perfil redondeada, mirando al frente
+    profileFace(P, a, skinR, hairR, eyeC, 'happy', 19, -2);
     profileHair(P, a, hairR, skinR, 19, -2, 'front', true);
     if (a.glasses || a.roundGlasses) { P(51, 6, 6, 1, '#2a2f40'); P(51, 11, 6, 1, '#2a2f40'); P(51, 6, 1, 6, '#2a2f40'); P(56, 6, 1, 6, '#2a2f40'); P(45, 8, 6, 1, '#2a2f40'); }
     // Bufanda ondeando hacia atrás
@@ -1925,6 +2071,7 @@
     function styleChips(list, current) {
       const box = U.el('div', { class: 'style-picks' });
       list.forEach(function (o) {
+        if (o[2] && !Avatar.unlocked(o[2]) && current !== o[0]) return;   // de la tienda: solo si es tuyo
         const on = current === o[0];
         const b = U.el('button', {
           class: 'style-pick' + (on ? ' is-active' : ''), type: 'button', title: o[1], 'aria-label': o[1],

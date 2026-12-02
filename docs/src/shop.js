@@ -23,6 +23,7 @@
     ['haikyuu', 'Haikyuu', '🏐'],
     ['lotr', 'El Señor de los Anillos', '💍'],
     ['cuartos', 'Cuartos famosos', '🏠'],
+    ['peinados', 'Peinados famosos', '💇'],
     ['deco', 'Decoración', '🪴']
   ];
 
@@ -85,6 +86,15 @@
     { id: 'shop:skin-bolson', theme: 'cuartos', kind: 'skin', skin: 'bolson', name: 'Agujero hobbit', icon: '🚪', price: 900, desc: 'Como Bolsón Cerrado: techo de vigas en arco, ventana redonda y la gran puerta verde con el pomo en el centro.' },
     { id: 'shop:skin-gimnasio', theme: 'cuartos', kind: 'skin', skin: 'gimnasio', name: 'Gimnasio de vóley', icon: '🏐', price: 800, desc: 'Como el de Haikyuu!!: ventanas altas, zócalo de madera, marcador y la pista con sus líneas.' },
     { id: 'shop:skin-sala', theme: 'cuartos', kind: 'skin', skin: 'sala', name: 'Sala común del castillo', icon: '🏰', price: 850, desc: 'Paredes rojas con remates dorados, ventana en arco, chimenea encendida y alfombra roja.' },
+    // Peinados famosos (para cualquiera)
+    { id: 'shop:hair-rachel', theme: 'peinados', kind: 'avatar', key: 'style', val: 'rachel', name: 'The Rachel', icon: '💁', price: 400, desc: 'El corte más copiado de los 90 (Friends): por los hombros, a capas, con volumen y las puntas hacia fuera.' },
+    { id: 'shop:hair-leia', theme: 'peinados', kind: 'avatar', key: 'style', val: 'leia', name: 'Dos moños de princesa', icon: '🌀', price: 350, desc: 'Raya al medio y un moño enrollado sobre cada oreja, como la princesa rebelde de la galaxia.' },
+    { id: 'shop:hair-mia', theme: 'peinados', kind: 'avatar', key: 'style', val: 'mia', name: 'Bob con flequillo recto', icon: '💃', price: 350, desc: 'Bob recto a la barbilla con flequillo de cortina, el de Mia Wallace en Pulp Fiction.' },
+    { id: 'shop:hair-marilyn', theme: 'peinados', kind: 'avatar', key: 'style', val: 'marilyn', name: 'Rizos de diva', icon: '💋', price: 350, desc: 'Rizos cortos y esponjosos con un bucle sobre la frente, al estilo Marilyn Monroe.' },
+    { id: 'shop:hair-elvis', theme: 'peinados', kind: 'avatar', key: 'style', val: 'elvis', name: 'Tupé del rey del rock', icon: '🎸', price: 400, desc: 'Tupé alto y brillante con patillas largas, como Elvis.' },
+    { id: 'shop:hair-beatles', theme: 'peinados', kind: 'avatar', key: 'style', val: 'beatles', name: 'Flequillo casco', icon: '🎵', price: 350, desc: 'El corte de los Beatles en 1964: casco con flequillo hasta las cejas y las orejas tapadas.' },
+    { id: 'shop:hair-goku', theme: 'peinados', kind: 'avatar', key: 'style', val: 'goku', name: 'Pinchos de guerrero', icon: '🐉', price: 450, desc: 'Pinchos enormes en todas direcciones y tres mechones sobre la frente, como Goku.' },
+    { id: 'shop:hair-mullet', theme: 'peinados', kind: 'avatar', key: 'style', val: 'mullet', name: 'Mullet ochentero', icon: '🕺', price: 300, desc: 'Corto por delante, fiesta por detrás: el de MacGyver y los 80.' },
     // Decoración general: plantas
     { id: 'shop:deco-monstera', theme: 'deco', kind: 'room', room: 'monstera', name: 'Monstera', icon: '🌿', price: 300, desc: 'Hojas grandes con sus cortes característicos, en maceta blanca. Va en el rincón de la planta.' },
     { id: 'shop:deco-kentia', theme: 'deco', kind: 'room', room: 'kentia', name: 'Palmera kentia', icon: '🌴', price: 300, desc: 'Hojas largas que se arquean, en maceta gris. Va en el rincón de la planta.' },
@@ -243,6 +253,10 @@
         a.petSweater = on ? '' : it.val;
       } else if (it.outfit) {
         a.outfit = on ? 0 : outfitIndex(it.outfit);
+      } else if (it.key === 'style') {
+        // Peinado: al quitarlo vuelve el que tenías
+        if (on) { a.style = a.prevStyle || ''; delete a.prevStyle; }
+        else { if (!Avatar.STYLES_POP.some(function (x) { return x[0] === a.style; })) a.prevStyle = a.style; a.style = it.val; }
       } else {
         a[it.key] = on ? it.off : it.val;
       }

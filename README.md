@@ -460,7 +460,8 @@ El temporizador no te ata a lo planeado:
   come en la mesa. 😴 *Siesta*: echa una cabezada sobre el libro. 👀 *Descanso visual*: mira por la
   ventana. 🚶 *Paseo* o *Recado*: ha salido. Hay descansos nuevos en la biblioteca (Café, Ejercicio,
   Meditar, Merienda, Siesta y Paseo) y más opciones en «Descanso largo».
-- **Perfil de cada avatar**: de lado (la escoba, el vuelo y los paseos del descanso) cada avatar lleva
+- **Perfil de cada avatar**: de lado (la escoba, el vuelo y los paseos del descanso) la cabeza es redonda,
+  con frente, nariz, labios, barbilla, ojo grande con brillo, ceja y oreja; y cada avatar lleva
   su peinado: melenas, ondas, rizos, afro, coleta, moño, trenzas, bob, pixie, tupé, pinchos, rapado…
 - **Gestos en la mesa** (ciclo de unos 1,5 min, cada avatar a su ritmo): escribe con el bolígrafo
   (sale la línea en el libro), se queda pensando con la mano en la barbilla, coge la taza y da un
@@ -574,6 +575,10 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
   el clima de verdad, sofá rojo), **agujero hobbit** (vigas en arco, ventana redonda y la puerta verde
   redonda), **gimnasio de vóley** (ventanas altas, marcador y la pista) y **sala común del castillo**
   (paredes rojas y doradas, ventana en arco y chimenea encendida). Se cambian en *Tu cuarto → Cuarto*.
+- **Peinados famosos** 💇 (para cualquiera, de frente y de perfil): The Rachel (Friends), dos moños de
+  princesa (Leia), bob con flequillo recto (Mia Wallace), rizos de diva (Marilyn), tupé del rey del rock
+  (Elvis), flequillo casco (Beatles), pinchos de guerrero (Goku) y mullet ochentero. Al quitarlo vuelve
+  el peinado que tenías.
 - **Decoración** 🪴: plantas para el cuarto. En la tienda: monstera, palmera kentia, ficus lira y olivo
   (rincón de la planta), potus colgando de la estantería, orquídea y lavanda en la ventana, y bonsái
   para la mesa. Por nivel: cactus con flor (5), suculentas en la ventana (9), cactus de mesa (13) y
