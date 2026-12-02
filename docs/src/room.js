@@ -159,6 +159,7 @@
     out.session = true;
     out.blockName = b ? b.name : '';
     out.isBreak = !!(b && b.isBreak);
+    out.breakKind = global.Scene && Scene.breakKind ? Scene.breakKind(b) : '';
     out.paused = !!st.pausedAt;
     out.index = st.index + 1;
     out.total = st.blocks.length;

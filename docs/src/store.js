@@ -11,8 +11,16 @@
     { id: 'p_claude', name: 'Repaso con Claude', color: '#e07a3f', minutes: 60, note: 'Repaso dirigido y dudas.' },
     { id: 'p_test', name: 'Simulacro / Test', color: '#e0453f', minutes: 90, note: 'Bloque de preguntas cronometrado.' },
     { id: 'p_lectura', name: 'Lectura ligera', color: '#8b5cf6', minutes: 45, note: '' },
-    { id: 'p_descanso', name: 'Descanso', color: '#0ea5b7', minutes: 15, note: 'Levantarse, agua, ventana.', isBreak: true }
+    { id: 'p_descanso', name: 'Descanso', color: '#0ea5b7', minutes: 15, note: 'Levantarse, agua, ventana.', isBreak: true },
+    // Descansos con su animación (el avatar hace lo que dice el nombre)
+    { id: 'p_cafe', name: 'Café', color: '#a0673a', minutes: 10, note: 'Una taza y unos pasos.', isBreak: true },
+    { id: 'p_ejercicio', name: 'Ejercicio', color: '#19b562', minutes: 15, note: 'Saltos, sentadillas o estiramientos.', isBreak: true },
+    { id: 'p_meditar', name: 'Meditar', color: '#8b5cf6', minutes: 10, note: 'Sentarse, cerrar los ojos y respirar.', isBreak: true },
+    { id: 'p_merienda', name: 'Merienda', color: '#e0a526', minutes: 15, note: 'Algo de comer, lejos del temario.', isBreak: true },
+    { id: 'p_siesta', name: 'Siesta', color: '#3f5fa8', minutes: 20, note: 'Una cabezada corta.', isBreak: true },
+    { id: 'p_paseo', name: 'Paseo', color: '#2fa59a', minutes: 20, note: 'Salir a caminar un rato.', isBreak: true }
   ];
+  const ADDED_PRESETS = ['p_cafe', 'p_ejercicio', 'p_meditar', 'p_merienda', 'p_siesta', 'p_paseo'];
 
   // Ejercicios para las pausas activas, por tipo.
   const EXERCISE_KINDS = [
@@ -391,6 +399,15 @@
       if (!this.data.tombstones || typeof this.data.tombstones !== 'object') this.data.tombstones = {};
       if (!this.data.setStamps || typeof this.data.setStamps !== 'object') this.data.setStamps = {};
       if (!Array.isArray(this.data.presets) || !this.data.presets.length) this.data.presets = deepClone(DEFAULT_PRESETS);
+      // Descansos nuevos para quien ya usaba la app (salvo que los borrara)
+      const presetTombs = ((this.data.tombstones || {}).presets) || {};
+      const presetIds = this.data.presets.map(function (p) { return p.id; });
+      let addedPresets = 0;
+      DEFAULT_PRESETS.forEach(function (p) {
+        if (ADDED_PRESETS.indexOf(p.id) < 0 || presetIds.indexOf(p.id) >= 0 || presetTombs[p.id]) return;
+        Store.data.presets.push(deepClone(p));
+        addedPresets++;
+      });
       if (!Array.isArray(this.data.reasons) || !this.data.reasons.length) this.data.reasons = deepClone(DEFAULT_REASONS);
       if (!Array.isArray(this.data.topics)) this.data.topics = deepClone(DEFAULT_TOPICS);
       if (!Array.isArray(this.data.pauses)) this.data.pauses = deepClone(DEFAULT_PAUSES);
@@ -430,7 +447,7 @@
         if (!Array.isArray(Store.data[k])) Store.data[k] = [];
       });
       // Sin tocar la marca de edición: limpiar no debe hacer ganar estos ajustes al sincronizar.
-      if (dedupeLostTime(this.data) || addedPauses) this.save(true);
+      if (dedupeLostTime(this.data) || addedPauses || addedPresets) this.save(true);
       return this.data;
     },
 

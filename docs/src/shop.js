@@ -20,6 +20,9 @@
     ['hp', 'Mundo mágico', '🪄'],
     ['op', 'One Piece', '🏴‍☠️'],
     ['river', 'River Plate', '⚽'],
+    ['haikyuu', 'Haikyuu', '🏐'],
+    ['lotr', 'El Señor de los Anillos', '💍'],
+    ['cuartos', 'Cuartos famosos', '🏠'],
     ['deco', 'Decoración', '🪴']
   ];
 
@@ -67,6 +70,21 @@
     { id: 'shop:room-camiseta', theme: 'river', kind: 'room', room: 'camiseta', name: 'Camiseta enmarcada', icon: '👕', price: 350, desc: 'La de la banda roja, en un marco. Ocupa el sitio del diploma.' },
     { id: 'shop:room-trofeo', theme: 'river', kind: 'room', room: 'trofeo', name: 'Trofeo', icon: '🏆', price: 300, desc: 'Una copa dorada con cinta roja y blanca para tu mesa.' },
     { id: 'shop:pet-banda', theme: 'river', kind: 'pet', val: 'banda', name: 'Camiseta de la banda para tu mascota', icon: '🐾', price: 250, desc: 'Blanca con la banda roja.' },
+    // Haikyuu
+    { id: 'shop:out-equipo', theme: 'haikyuu', kind: 'avatar', outfit: 'equipo', name: 'Camiseta de vóley negra y naranja', icon: '🏐', price: 450, desc: 'Negra con los hombros naranjas y el 10 en el pecho, como el pequeño gigante.' },
+    { id: 'shop:room-voley', theme: 'haikyuu', kind: 'room', room: 'voley', name: 'Balón de vóley', icon: '🏐', price: 200, desc: 'Amarillo y azul, en el suelo junto a la mesa.' },
+    { id: 'shop:room-vuela', theme: 'haikyuu', kind: 'room', room: 'vuela', name: 'Estandarte «¡Vuela!»', icon: '🐦‍⬛', price: 350, desc: 'Negro con el borde naranja, un cuervo y el lema del equipo. Ocupa el sitio del póster.' },
+    { id: 'shop:room-camiseta10', theme: 'haikyuu', kind: 'room', room: 'camiseta10', name: 'Camiseta del 10 enmarcada', icon: '🖼️', price: 300, desc: 'La negra del 10, en un marco. Ocupa el sitio del diploma.' },
+    // El Señor de los Anillos
+    { id: 'shop:out-capa', theme: 'lotr', kind: 'avatar', outfit: 'capa', name: 'Capa élfica', icon: '🍃', price: 500, desc: 'Verde bosque, con túnica clara y el broche de hoja en el cuello.' },
+    { id: 'shop:room-anillo', theme: 'lotr', kind: 'room', room: 'anillo', name: 'El anillo único', icon: '💍', price: 400, desc: 'En su cojín de terciopelo, sobre la mesa auxiliar. A veces brilla solo…' },
+    { id: 'shop:room-mapatm', theme: 'lotr', kind: 'room', room: 'mapatm', name: 'Mapa de la Tierra Media', icon: '🗺️', price: 350, desc: 'Montañas, el río, el bosque y el volcán al este. Ocupa el sitio del póster.' },
+    { id: 'shop:room-espada', theme: 'lotr', kind: 'room', room: 'espada', name: 'Espada élfica que brilla', icon: '🗡️', price: 350, desc: 'Colgada en la pared; su hoja brilla en azul de vez en cuando. Ocupa el sitio del diploma.' },
+    // Cuartos famosos (cambian todo el fondo del cuarto)
+    { id: 'shop:skin-arnold', theme: 'cuartos', kind: 'skin', skin: 'arnold', name: 'Cuarto con tragaluz', icon: '🌆', price: 900, desc: 'Inspirado en el de Hey Arnold!: todo el techo de cristal (con el cielo y el clima de verdad), paredes de madera rojiza, el sofá rojo y los altavoces.' },
+    { id: 'shop:skin-bolson', theme: 'cuartos', kind: 'skin', skin: 'bolson', name: 'Agujero hobbit', icon: '🚪', price: 900, desc: 'Como Bolsón Cerrado: techo de vigas en arco, ventana redonda y la gran puerta verde con el pomo en el centro.' },
+    { id: 'shop:skin-gimnasio', theme: 'cuartos', kind: 'skin', skin: 'gimnasio', name: 'Gimnasio de vóley', icon: '🏐', price: 800, desc: 'Como el de Haikyuu!!: ventanas altas, zócalo de madera, marcador y la pista con sus líneas.' },
+    { id: 'shop:skin-sala', theme: 'cuartos', kind: 'skin', skin: 'sala', name: 'Sala común del castillo', icon: '🏰', price: 850, desc: 'Paredes rojas con remates dorados, ventana en arco, chimenea encendida y alfombra roja.' },
     // Decoración general: plantas
     { id: 'shop:deco-monstera', theme: 'deco', kind: 'room', room: 'monstera', name: 'Monstera', icon: '🌿', price: 300, desc: 'Hojas grandes con sus cortes característicos, en maceta blanca. Va en el rincón de la planta.' },
     { id: 'shop:deco-kentia', theme: 'deco', kind: 'room', room: 'kentia', name: 'Palmera kentia', icon: '🌴', price: 300, desc: 'Hojas largas que se arquean, en maceta gris. Va en el rincón de la planta.' },
@@ -197,6 +215,7 @@
   Shop.wearing = function (it) {
     const a = avatarCfg();
     if (it.kind === 'room') return Rooms.config().items.indexOf(it.room) >= 0;
+    if (it.kind === 'skin') return Rooms.config().skin === it.skin;
     if (it.kind === 'pet') return a.petSweater === it.val;
     if (it.outfit) return a.outfit === outfitIndex(it.outfit);
     if (it.key === 'scarf' && it.id === 'shop:scarf-casas') return ['casa', 'leon', 'serpiente', 'aguila', 'tejon'].indexOf(a.scarf) >= 0;
@@ -205,6 +224,13 @@
   /** Pone o quita el objeto. Devuelve false si no se puede (p. ej. sin mascota). */
   Shop.toggle = function (it) {
     const on = Shop.wearing(it);
+    if (it.kind === 'skin') {
+      const r = Rooms.config();
+      r.skin = on ? '' : it.skin;
+      Store.setSetting('room', JSON.parse(JSON.stringify(r)));
+      refreshWorld();
+      return true;
+    }
     if (it.kind === 'room') {
       const r = Rooms.config();
       r.items = on ? r.items.filter(function (x) { return x !== it.room; }) : Rooms.place(r.items, it.room);
@@ -235,7 +261,7 @@
     save(s);
     if (global.Sound && Sound.mission) { try { Sound.mission(); } catch (e) { /* noop */ } }
     UI.toast(it.icon + ' ¡' + it.name + ' es tuyo!');
-    if (it.kind !== 'pet' || (Store.data.settings.avatar || {}).pet) Shop.toggle(it);   // y te lo pones
+    if (it.kind !== 'pet' || (Store.data.settings.avatar || {}).pet) Shop.toggle(it);   // y te lo pones (o usas el cuarto)
     return true;
   };
 
@@ -244,6 +270,11 @@
     const box = U.el('div', { class: 'shop-card__art' });
     if (it.kind === 'room') {
       box.innerHTML = Rooms.itemSvg(it.room, 84);
+      return box;
+    }
+    if (it.kind === 'skin') {
+      box.innerHTML = Rooms.skinSvg(it.skin, 120);
+      box.classList.add('shop-card__art--wide');
       return box;
     }
     const base = Avatar.config() || { sex: 'f', skin: 1, hair: 1, eyes: 0, outfit: 0, style: 'melena' };
@@ -328,7 +359,7 @@
             const on = mine && Shop.wearing(it);
             const can = Shop.points() >= it.price;
             const btn = mine
-              ? U.el('button', { class: 'btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary'), type: 'button', text: on ? 'Quitar' : it.kind === 'room' ? 'Poner en el cuarto' : 'Ponérmelo',
+              ? U.el('button', { class: 'btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary'), type: 'button', text: on ? 'Quitar' : it.kind === 'room' ? 'Poner en el cuarto' : it.kind === 'skin' ? 'Usar este cuarto' : 'Ponérmelo',
                 onclick: function () { if (Shop.toggle(it)) { paint(); if (o.onChange) o.onChange(); } } })
               : U.el('button', { class: 'btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost'), type: 'button', text: 'Comprar · ' + it.price.toLocaleString('es-ES') + ' 🪙',
                 'aria-disabled': can ? 'false' : 'true',
@@ -338,7 +369,7 @@
               U.el('div', { class: 'shop-card__body' }, [
                 U.el('strong', { text: it.icon + ' ' + it.name }),
                 U.el('small', { text: it.desc }),
-                U.el('span', { class: 'shop-card__tag', text: mine ? (on ? '✓ Puesto' : 'Es tuyo') : (it.kind === 'room' ? 'Cuarto' : it.kind === 'pet' ? 'Mascota' : 'Avatar') })
+                U.el('span', { class: 'shop-card__tag', text: mine ? (on ? '✓ Puesto' : 'Es tuyo') : (it.kind === 'room' ? 'Cuarto' : it.kind === 'skin' ? 'Cuarto entero' : it.kind === 'pet' ? 'Mascota' : 'Avatar') })
               ]),
               btn
             ]));

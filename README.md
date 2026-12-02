@@ -423,21 +423,27 @@ El temporizador no te ata a lo planeado:
   con bloques limpios y pausas guiadas. Tu pareja lo ve en tu puesto.
 - **⏰ A tu hora**: con el horario activado (Tiempo perdido), la primera sesión de cada franja: si
   empiezas a tu hora (5 min de margen), +30 XP; si llegas tarde, ½ vida por cada 10 min (hasta 2).
-- **⚔️ Reto del día y liga semanal** (en la sala): cada día toca un reto distinto, el mismo para los
-  dos (se elige con la fecha y nunca repite el de ayer): bloques limpios, bloque más largo sin
-  distracciones, más horas de estudio, menos descanso por hora, menos distracciones por hora,
-  empezar antes o bloques completos de 25 min o más. Los que miden «por hora» exigen 2 h de estudio
-  para participar.
+- **⚔️ Reto del día con ruleta y liga semanal** (en la sala): durante el día **nadie sabe qué reto
+  toca**; se sortea **al terminar el día con una ruleta que giráis los dos**. Cada giro es un número
+  al azar que se publica en la sala, y el reto sale de mezclar la fecha con los dos giros: ninguno
+  puede saberlo antes ni elegirlo. No sale ninguno de los **3 últimos** y no sigue ningún patrón
+  semanal. Los días se sortean en orden; uno sin sortear en 7 días se anula.
+  - **Retos** (9): 🧼 pomodoros limpios (cada 25 min seguidos sin pausas ni distracciones cuentan 1:
+    un tramo limpio de 2 h son 4, igual que dos de 50 min), 🎯 tramo limpio más largo, ⏱️ más horas,
+    ✅ pomodoros de estudio (cada 25 min efectivos dentro de un bloque), ☕ menos descanso por hora,
+    🧘 menos distracciones por hora (estos dos, con 2 h mínimo), 🌅 empezar antes, 📵 más tiempo sin
+    móvil (minutos en bloques sin distracciones de móvil o redes) y 📈 más horas con estudio (horas
+    del reloj con 20 min o más: premia repartir el estudio).
   - **Puntuación**: ganar el reto del día da **3 puntos** de liga y **40 monedas**; empate, 1 punto
     cada uno; si nadie llega al mínimo, nadie puntúa. La liga suma de lunes a domingo.
-  - Cada uno calcula su valor con su historial y lo publica en la sala (últimos 8 días): el día se
-    cierra al terminar y se anuncia cuando los dos os habéis conectado.
-  - En la tira de la sala: el reto de hoy con el marcador en vivo, la liga con una casilla por día
-    (verde ganado, rojo perdido, amarillo empate), ⓘ con las reglas, corona 👑 en el cuarto de quien
-    va ganando la liga y el **premio pactado**. Al empezar la semana se anuncia quién ganó.
+  - Cada uno calcula sus números en todos los retos y publica los de los días pasados (los de hoy
+    no). Cuando hay un día por sortear, sale el botón **🎡 Girar la ruleta** (y un aviso cuando tu
+    pareja ya ha girado).
+  - En la tira de la sala: la liga con una casilla por día (verde ganado, rojo perdido, amarillo
+    empate, 🎡 por sortear), ⓘ con las reglas, corona 👑 para quien va ganando y el **premio pactado**.
   - **📊 Ver puntuación** (en la tira de la sala o en *Ajustes → Sala*, aunque no estés conectado):
-    las ligas de las últimas semanas con su resultado y, al tocar una, el detalle de cada día: reto,
-    tu valor, el de tu pareja y los puntos.
+    las ligas de las últimas semanas y el detalle de cada día: reto, tu valor, el de tu pareja y los
+    puntos.
 
 ### Modo habitación
 - **Clima real en la ventana** (opcional, en *Ajustes → Avatar y vidas → Clima en tu ventana*): con
@@ -447,6 +453,15 @@ El temporizador no te ata a lo planeado:
   temperatura aparecen escritas). Se consulta en [Open-Meteo](https://open-meteo.com) (gratis y sin clave) cada 20 min
   con las coordenadas redondeadas (~1 km). En la sala solo se comparte el tipo de cielo y la
   temperatura: tu pareja ve tu clima en tu ventana y tú el suyo, pero nunca la ubicación.
+- **Descansos con su animación**: el avatar hace lo que dice el descanso. ☕ *Café* (o *Descanso*,
+  con la botella de agua): pasea de perfil con la taza, se para junto a la ventana a beber y vuelve.
+  🏃 *Ejercicio* (o la pausa activa): saltos de tijera y sentadillas detrás de la mesa. 🧘 *Meditar*
+  (o las respiraciones): sentado en el suelo con los ojos cerrados. 🍽️ *Almuerzo, comida, merienda*:
+  come en la mesa. 😴 *Siesta*: echa una cabezada sobre el libro. 👀 *Descanso visual*: mira por la
+  ventana. 🚶 *Paseo* o *Recado*: ha salido. Hay descansos nuevos en la biblioteca (Café, Ejercicio,
+  Meditar, Merienda, Siesta y Paseo) y más opciones en «Descanso largo».
+- **Perfil de cada avatar**: de lado (la escoba, el vuelo y los paseos del descanso) cada avatar lleva
+  su peinado: melenas, ondas, rizos, afro, coleta, moño, trenzas, bob, pixie, tupé, pinchos, rapado…
 - **Gestos en la mesa** (ciclo de unos 1,5 min, cada avatar a su ritmo): escribe con el bolígrafo
   (sale la línea en el libro), se queda pensando con la mano en la barbilla, coge la taza y da un
   sorbo, y se estira con los brazos arriba; además de respirar, parpadear y pasar página.
@@ -550,6 +565,15 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
 - **River Plate** ⚽: camiseta blanca con la banda roja (de arriba a la derecha a abajo a la izquierda,
   vista de frente), bufanda roja y blanca, banderín, pelota, póster del Monumental de noche, camiseta
   enmarcada, trofeo para la mesa y camiseta de la banda para la mascota.
+- **Haikyuu** 🏐: camiseta de vóley negra y naranja con el 10, balón de vóley, estandarte «¡Vuela!»
+  con el cuervo y la camiseta del 10 enmarcada.
+- **El Señor de los Anillos** 💍: capa élfica con el broche de hoja, el anillo único en su cojín (para
+  la mesa, con un brillo que va y viene), mapa de la Tierra Media y una espada élfica que brilla azul.
+- **Cuartos famosos** 🏠: cambian todo el fondo del cuarto (pared, suelo, ventana y lo fijo), con tus
+  objetos encima: **cuarto con tragaluz** (inspirado en Hey Arnold!: techo de cristal con el cielo y
+  el clima de verdad, sofá rojo), **agujero hobbit** (vigas en arco, ventana redonda y la puerta verde
+  redonda), **gimnasio de vóley** (ventanas altas, marcador y la pista) y **sala común del castillo**
+  (paredes rojas y doradas, ventana en arco y chimenea encendida). Se cambian en *Tu cuarto → Cuarto*.
 - **Decoración** 🪴: plantas para el cuarto. En la tienda: monstera, palmera kentia, ficus lira y olivo
   (rincón de la planta), potus colgando de la estantería, orquídea y lavanda en la ventana, y bonsái
   para la mesa. Por nivel: cactus con flor (5), suculentas en la ventana (9), cactus de mesa (13) y

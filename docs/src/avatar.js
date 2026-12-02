@@ -36,7 +36,8 @@
     ['chaleco', 'Chaleco rojo pirata', 'shop:out-chaleco'], ['banda', 'Camiseta de la banda roja', 'shop:out-banda'],
     ['levita', 'Levita de caballero (Regencia)', 'shop:out-levita'],
     // Añadidos después (al final para no mover los ya guardados)
-    ['#e98bb3', 'Pijama rosa']
+    ['#e98bb3', 'Pijama rosa'],
+    ['equipo', 'Camiseta de vóley negra y naranja', 'shop:out-equipo'], ['capa', 'Capa élfica', 'shop:out-capa']
   ];
   // Orden en el editor: los colores lisos juntos
   Avatar.OUTFIT_ORDER = [0, 1, 2, 5, 15, 4, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14];
@@ -57,7 +58,9 @@
     levita: { base: '#1f2b4a', pants: '#e3d6b4', sw: 'linear-gradient(90deg,#1f2b4a 36%,#efe2bf 36%,#efe2bf 64%,#1f2b4a 64%)' },
     tunica: { base: '#26262f', pants: '#2c2c35', sw: 'linear-gradient(90deg,#26262f 38%,#f4f4f0 38%,#f4f4f0 44%,#8e1b23 44%,#d4a531 56%,#f4f4f0 56%,#f4f4f0 62%,#26262f 62%)' },
     chaleco: { base: '#c8232f', pants: '#3a5fa8', sw: 'linear-gradient(90deg,#c8232f 38%,#efc29b 38%,#efc29b 62%,#c8232f 62%)' },
-    banda: { base: '#f4f4f2', pants: '#24242a', sw: 'linear-gradient(135deg,#f4f4f2 38%,#d81e2c 38%,#d81e2c 62%,#f4f4f2 62%)' }
+    banda: { base: '#f4f4f2', pants: '#24242a', sw: 'linear-gradient(135deg,#f4f4f2 38%,#d81e2c 38%,#d81e2c 62%,#f4f4f2 62%)' },
+    equipo: { base: '#1f1f26', pants: '#1f1f26', sw: 'linear-gradient(180deg,#1f1f26 30%,#f08a24 30%,#f08a24 42%,#1f1f26 42%)' },
+    capa: { base: '#3e5f3a', pants: '#6b5a40', sw: 'linear-gradient(90deg,#3e5f3a 40%,#c9b98a 40%,#c9b98a 60%,#3e5f3a 60%)' }
   };
   Avatar.THEMED = THEMED;
   // Bufandas: [clave, nombre, colores, id de la tienda]
@@ -884,6 +887,139 @@
     return { skin: r.base, shadow: r.shadow, line: r.deep };
   };
 
+  /* ── Perfil: el pelo de cada peinado visto de lado ──────────
+   * Coordenadas de la cabeza de perfil (mirando a la derecha): cráneo de
+   * x 20–39 e y 4–23, frente en x 40 y nuca en x 19. ox/oy desplazan todo.
+   * layer: 'back' (lo que cae por detrás del cuerpo) o 'front' (casco,
+   * flequillo y lo que va por delante). wind: con el pelo al viento.
+   */
+  const LONG_STYLES = /^(melena|ondas|flequillo|rizos|ondaslargas|ondasmedias|rizosvolumen|rizosmedios)$/;
+  function profileHair(P0, a, hairR, skinR, ox, oy, layer, wind) {
+    const P = function (x, y, w, h, c) { P0(x + ox, y + oy, w, h, c); };
+    const st = a.style;
+    const H = hairR;
+    const curly = /afro|rizo|rizado/.test(st);
+    const wavy = /ondas/.test(st);
+    // Mechones que caen por detrás: largo hasta yEnd, ancho w
+    const fall = function (yEnd, w, tex) {
+      if (wind) {
+        for (let k = 0; k < 22; k++) {
+          const y = 4 + Math.round(k * 0.5) + Math.round(Math.sin(k / 2.3) * 1.6);
+          const h = Math.max(3, Math.round((yEnd - 4) * 0.55) - Math.round(k * 0.6));
+          P(20 - k, y, 1, h, k % 3 === 0 ? H.shadow : H.base);
+          if (tex === 'curl' && k % 2) P(20 - k, y + h, 1, 1, H.base);
+          if (k % 4 === 1) P(20 - k, y + 2, 1, 2, H.light);
+          P(20 - k, y + h - 1, 1, 1, H.deep);
+        }
+        P(16, 3, 8, Math.min(18, yEnd - 4), H.base);
+        return;
+      }
+      for (let y = 2; y <= yEnd; y++) {
+        const t = (y - 2) / Math.max(1, yEnd - 2);
+        let x0 = 21 - w + Math.round(t * 2), x1 = 25 + Math.round(t * 1.5);
+        if (tex === 'wave') x0 += Math.round(Math.sin(y / 2.2) * 1.2);
+        if (tex === 'curl') { x0 -= (y % 3 === 0 ? 1 : 0); x1 += (y % 3 === 1 ? 1 : 0); }
+        P(x0, y, x1 - x0 + 1, 1, H.base);
+        P(x0, y, 1, 1, H.shadow);
+        if ((y + (tex === 'curl' ? x0 : 0)) % 4 === 0) P(x0 + 2, y, 2, 1, tex === 'curl' ? H.light : H.shadow);
+      }
+      P(21 - w + 2, yEnd, w + 2, 1, H.deep);
+    };
+    if (layer === 'back') {
+      if (LONG_STYLES.test(st)) fall(st === 'ondasmedias' || st === 'rizosmedios' ? 28 : 34, st === 'rizosvolumen' ? 8 : 6, wavy ? 'wave' : curly ? 'curl' : '');
+      else if (st === 'media' || st === 'largo') fall(27, 5, '');
+      else if (st === 'bob') fall(21, 4, '');
+      else if (st === 'ondascortas') fall(21, 4, 'wave');
+      else if (st === 'coleta') {
+        // Coleta alta: nace arriba detrás y cae (o vuela)
+        if (wind) { for (let k = 0; k < 18; k++) P(17 - k, 2 + Math.round(Math.sin(k / 2) * 1.5) + Math.round(k * 0.3), 1, Math.max(2, 5 - Math.round(k / 5)), k % 3 ? H.base : H.shadow); }
+        else { for (let y = 3; y <= 26; y++) { const w = y < 8 ? 5 : y > 20 ? 3 : 4; P(15 - Math.round(Math.sin(y / 5)), y, w, 1, y % 4 ? H.base : H.shadow); } P(15, 26, 3, 1, H.deep); }
+      } else if (st === 'trenzas') {
+        // Trenza que cae por la espalda
+        for (let y = 14; y <= 34; y++) P(18 + (Math.floor(y / 2) % 2), y, 3, 1, Math.floor(y / 2) % 2 ? H.base : H.shadow);
+        P(18, 35, 4, 1, '#e0546f');
+      }
+      return;
+    }
+    // ── Por delante: el casco de pelo y los detalles de cada peinado
+    if (st === 'calvo') {
+      P(21, 3, 16, 1, skinR.light); P(23, 4, 6, 1, skinR.hi || skinR.light);
+      P(18, 9, 4, 9, H.base); P(18, 9, 1, 9, H.shadow);   // corona de los lados
+      return;
+    }
+    if (st === 'rapado' || st === 'rapadof') {
+      const c = mix(H.base, skinR.base, 0.45);
+      P(20, 2, 18, 3, c); P(19, 4, 4, 13, c); P(22, 1, 13, 1, c);
+      for (let x = 21; x < 37; x += 2) P(x, 3, 1, 1, mix(H.base, skinR.base, 0.25));
+      return;
+    }
+    if (st === 'afro' || st === 'afrof') {
+      for (let y = -6; y <= 20; y++) for (let x = 10; x <= 41; x++) {
+        const d = Math.pow((x - 27) / 15, 2) + Math.pow((y - 7) / 13, 2);
+        if (d > 1) continue;
+        if (x > 33 && y > 5) continue;        // cara
+        if (x > 22 && x < 30 && y > 10) continue;   // oreja y mejilla
+        P(x, y, 1, 1, (x * 3 + y * 5) % 7 === 0 ? H.light : (x + y) % 5 === 0 ? H.shadow : H.base);
+      }
+      return;
+    }
+    // Casco básico
+    const cap = function (front) {
+      P(19, 1, 20, 5, H.base); P(21, 0, 15, 1, H.base); P(22, 1, 12, 1, H.light);
+      P(17, 4, 6, 12, H.base); P(18, 6, 2, 9, H.shadow);
+      if (front) { P(36, 4, 5, 4, H.base); P(39, 6, 2, 2, H.shadow); }
+      P(28, 6, 6, 2, H.shadow);
+    };
+    switch (st) {
+      case 'entradas':
+        P(19, 1, 14, 5, H.base); P(21, 0, 10, 1, H.base); P(17, 4, 6, 12, H.base); P(18, 6, 2, 9, H.shadow); break;
+      case 'atras':
+        P(19, 1, 20, 4, H.base); P(21, 0, 16, 1, H.base); P(17, 3, 6, 15, H.base);
+        for (let x = 22; x < 38; x += 3) P(x, 2, 2, 1, H.light);
+        P(18, 6, 2, 11, H.shadow); break;
+      case 'degradado': {
+        P(20, 0, 18, 4, H.base); P(22, -1, 13, 1, H.base); P(23, 0, 10, 1, H.light);
+        const f = mix(H.base, skinR.base, 0.5);
+        P(18, 4, 6, 11, f); P(19, 4, 3, 5, H.shadow); P(36, 3, 4, 2, H.base); break;
+      }
+      case 'pinchos':
+        cap(true);
+        for (let k = 0; k < 5; k++) { P(20 + k * 4, -2, 2, 2, H.base); P(21 + k * 4, -3, 1, 1, H.light); }
+        break;
+      case 'tupe':
+        cap(false); P(30, -3, 11, 5, H.base); P(32, -4, 8, 1, H.base); P(33, -3, 5, 1, H.light); P(39, -1, 3, 3, H.shadow); break;
+      case 'raya':
+        cap(false); P(33, 3, 8, 3, H.base); P(36, 5, 5, 2, H.shadow); P(30, 1, 1, 1, H.deep); break;
+      case 'pixie':
+        cap(false); P(32, 4, 9, 4, H.base); P(37, 7, 4, 2, H.base); P(34, 5, 4, 1, H.light); break;
+      case 'flequillo':
+        cap(false); P(32, 4, 9, 5, H.base); P(32, 8, 8, 1, H.shadow); break;
+      case 'monom': case 'monof':
+        cap(true); for (let y = -3; y <= 4; y++) for (let x = 11; x <= 19; x++) { if (Math.pow((x - 15) / 4.2, 2) + Math.pow((y - 0.5) / 3.8, 2) <= 1) P(x, y, 1, 1, (x + y) % 4 === 0 ? H.light : H.base); }
+        P(18, 0, 2, 2, H.shadow); break;
+      case 'coleta':
+        cap(true); P(15, 1, 4, 4, H.base); P(17, 2, 2, 2, '#e0546f'); break;
+      case 'trenza':
+        cap(true);
+        // Trenza de lado, por delante del hombro
+        for (let y = 18; y <= 36; y++) P(29 + (Math.floor(y / 2) % 2), y, 3, 1, Math.floor(y / 2) % 2 ? H.base : H.shadow);
+        P(29, 37, 4, 1, '#e0546f'); P(24, 14, 6, 5, H.base); break;
+      case 'rizado': case 'rizoscortos':
+        cap(true); for (let k = 0; k < 9; k++) P(16 + k * 3, (k % 2) - 1, 3, 3, k % 2 ? H.light : H.base); P(15, 5, 4, 12, H.base);
+        for (let y = 5; y < 17; y += 3) P(14, y, 1, 2, H.shadow); break;
+      default:
+        cap(true);
+        // Melenas: el pelo tapa la oreja y cae por el lado
+        if (LONG_STYLES.test(st) || st === 'media' || st === 'largo' || st === 'bob' || st === 'ondascortas' || st === 'trenzas') {
+          P(21, 5, 9, st === 'bob' || st === 'ondascortas' ? 15 : 18, H.base); P(22, 7, 2, 12, H.shadow);
+          if (curly) for (let y = 6; y < 22; y += 3) P(20, y, 1, 2, H.light);
+          if (st === 'ondaslargas') P(30, 1, 1, 1, H.deep);
+        }
+        if (st === 'rizosvolumen' || st === 'rizos') { for (let k = 0; k < 8; k++) P(17 + k * 3, (k % 2) - 1, 3, 3, k % 2 ? H.light : H.base); }
+    }
+  }
+  Avatar.profileHair = profileHair;
+
   /**
    * Jinete de escoba, de perfil (mirando a la derecha), con las mismas
    * proporciones que el avatar (cabeza grande): caja de 62 × 56. Sentado de lado
@@ -901,9 +1037,6 @@
     const clothR = ramp(cloth);
     const pantsR = ramp(coat ? '#3f72e8' : THEMED[raw] ? THEMED[raw].pants : mix(cloth, '#000000', 0.12));
     const dress = THEMED[raw] && THEMED[raw].dress;
-    const longHair = /^(melena|ondas|flequillo|media|coleta|trenzas|trenza|rizos|ondaslargas|rizosmedios|ondasmedias|rizosvolumen|afrof|largo)$/.test(a.style);
-    const curly = /afro|rizo|rizado/.test(a.style);
-    const bald = a.style === 'calvo' || a.style === 'rapado' || a.style === 'rapadof';
     let r = '';
     const P = function (x, y, w, h, c) { if (c) r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; };
     const hy = function (x) { return 45 - Math.round((x - 10) * 0.08); };   // altura del mango
@@ -944,18 +1077,8 @@
     };
     arm(-2, clothR.shadow, skinR.shadow, 44);
     arm(0, clothR.base, skinR.base, 39);
-    // Pelo largo de detrás, al viento
-    if (longHair) {
-      // Melena ondeando hacia atrás, más fina hacia la punta
-      for (let k = 0; k < 20; k++) {
-        const y = 4 + Math.round(k * 0.55) + Math.round(Math.sin(k / 2.3) * 1.6);
-        const h = Math.max(3, 16 - Math.round(k * 0.65));
-        P(20 - k, y, 1, h, k % 3 === 0 ? hairR.shadow : hairR.base);
-        if (k % 4 === 1) P(20 - k, y + 2, 1, 2, hairR.light);
-        P(20 - k, y + h - 1, 1, 1, hairR.deep);
-      }
-      P(15, 6, 8, 16, hairR.base); P(16, 8, 2, 12, hairR.shadow);
-    }
+    // Pelo de detrás (cada peinado), al viento
+    profileHair(P, a, hairR, skinR, 0, 0, 'back', true);
     // Cuello
     P(26, 23, 5, 5, skinR.shadow);
     // Cabeza de perfil: cráneo, cara, nariz y barbilla
@@ -973,16 +1096,8 @@
     P(25, 12, 4, 5, skinR.base); P(26, 13, 2, 3, skinR.shadow); P(25, 12, 1, 5, skinR.deep);
     // Vello facial
     if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') { P(30, 18, 11, 6, hairR.base); P(36, 18, 4, 1, skinR.base); P(37, 19, 3, 1, '#7a3a34'); }
-    // Pelo: casco por arriba y por detrás, flequillo por delante
-    if (!bald) {
-      P(19, 1, 20, 6, hairR.base); P(21, 0, 15, 1, hairR.base); P(22, 1, 12, 1, hairR.light);
-      P(17, 4, 6, 15, hairR.base); P(18, 6, 2, 10, hairR.shadow);
-      P(36, 4, 5, 4, hairR.base); P(39, 6, 2, 2, hairR.shadow);
-      P(28, 7, 6, 2, hairR.shadow);
-      if (curly) { for (let k = 0; k < 9; k++) P(16 + k * 3, (k % 2), 3, 3, k % 2 ? hairR.light : hairR.base); P(14, 6, 4, 14, hairR.base); }
-    } else {
-      P(21, 3, 16, 2, a.style === 'calvo' ? skinR.light : hairR.shadow); P(19, 6, 3, 10, a.style === 'calvo' ? skinR.base : hairR.shadow);
-    }
+    // Pelo de delante: el de su peinado
+    profileHair(P, a, hairR, skinR, 0, 0, 'front', true);
     // Gafas de perfil
     if (a.glasses || a.roundGlasses) { P(33, 9, 6, 1, '#2a2f40'); P(33, 14, 6, 1, '#2a2f40'); P(33, 9, 1, 6, '#2a2f40'); P(38, 9, 1, 6, '#2a2f40'); P(27, 11, 6, 1, '#2a2f40'); }
     // Bufanda: vuelta al cuello y puntas ondeando hacia atrás
@@ -997,6 +1112,110 @@
     else if (a.hat === 'copa') { P(15, 3, 28, 2, '#23232b'); P(20, -12, 18, 15, '#23232b'); P(20, -1, 18, 2, '#5a3a5a'); P(22, -10, 2, 8, '#3a3a46'); }
     else if (a.hat === 'bonete') { P(18, -2, 22, 7, '#e6d3a3'); P(36, 0, 8, 14, '#e6d3a3'); P(18, 2, 22, 2, '#7d9bd2'); P(37, 20, 2, 5, '#7d9bd2'); P(34, 24, 6, 2, '#7d9bd2'); P(20, -2, 3, 2, '#e86a8a'); }
     else if (a.hat === 'gorro') { P(18, -1, 22, 8, '#2fa59a'); P(14, 3, 5, 6, '#2fa59a'); for (let x = 19; x < 40; x += 3) P(x, 1, 1, 1, '#e8fff9'); }
+    return r;
+  };
+
+  /** Cabeza de perfil (cara, ojo, oreja, vello, gafas y sombrero), sin el pelo. */
+  function profileFace(P, a, skinR, hairR, eyeC, mood) {
+    P(26, 23, 5, 5, skinR.shadow);   // cuello
+    P(20, 4, 20, 20, skinR.base); P(19, 7, 1, 14, skinR.base); P(40, 7, 1, 13, skinR.base);
+    P(22, 3, 16, 1, skinR.base); P(22, 24, 15, 1, skinR.shadow);
+    P(41, 12, 2, 3, skinR.base); P(42, 14, 1, 1, skinR.shadow);
+    P(38, 20, 3, 3, skinR.base); P(36, 23, 4, 1, skinR.shadow);
+    P(20, 18, 4, 6, skinR.shadow);
+    if (mood === 'closed') { P(34, 12, 3, 1, '#1d1410'); }
+    else { P(34, 10, 3, 4, '#1d1410'); P(35, 11, 2, 2, eyeC); P(35, 10, 1, 1, '#ffffff'); }
+    P(33, 8, 5, 1, hairR.deep);
+    P(32, 16, 3, 1, mix(skinR.base, '#ff7a8a', 0.35));
+    P(37, 19, 3, 1, mix(skinR.deep, '#7a3a34', 0.55)); P(36, 18, 1, 1, mix(skinR.deep, '#7a3a34', 0.55));
+    P(25, 12, 4, 5, skinR.base); P(26, 13, 2, 3, skinR.shadow); P(25, 12, 1, 5, skinR.deep);
+    if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') { P(30, 18, 11, 6, hairR.base); P(36, 18, 4, 1, skinR.base); P(37, 19, 3, 1, '#7a3a34'); }
+    if (a.facial === 'tresdias') for (let x = 30; x <= 40; x += 2) P(x, 21, 1, 1, mix(skinR.base, hairR.base, 0.5));
+  }
+  function profileExtras(P, a) {
+    if (a.glasses || a.roundGlasses) { P(33, 9, 6, 1, '#2a2f40'); P(33, 14, 6, 1, '#2a2f40'); P(33, 9, 1, 6, '#2a2f40'); P(38, 9, 1, 6, '#2a2f40'); P(27, 11, 6, 1, '#2a2f40'); }
+    if (a.hat === 'paja') { P(14, 3, 32, 2, '#e8c66a'); P(14, 5, 32, 1, '#c9a44a'); P(20, -4, 18, 7, '#e8c66a'); P(20, -1, 18, 3, '#d0202c'); P(22, -4, 4, 1, '#f4dc8a'); }
+    else if (a.hat === 'mago') { P(13, 3, 32, 2, '#3d3458'); P(17, -3, 20, 6, '#3d3458'); P(17, 0, 20, 2, '#b08a3e'); P(19, -9, 13, 6, '#3d3458'); P(15, -13, 8, 5, '#3d3458'); P(9, -14, 7, 3, '#3d3458'); }
+    else if (a.hat === 'copa') { P(15, 3, 28, 2, '#23232b'); P(20, -12, 18, 15, '#23232b'); P(20, -1, 18, 2, '#5a3a5a'); }
+    else if (a.hat === 'bonete') { P(18, -2, 22, 7, '#e6d3a3'); P(36, 0, 8, 14, '#e6d3a3'); P(18, 2, 22, 2, '#7d9bd2'); P(37, 20, 2, 5, '#7d9bd2'); }
+    else if (a.hat === 'gorro') { P(18, -1, 22, 8, '#2fa59a'); P(14, 3, 5, 6, '#2fa59a'); for (let x = 19; x < 40; x += 3) P(x, 1, 1, 1, '#e8fff9'); }
+  }
+  function clothOf(a) {
+    const raw = (Avatar.OUTFITS[a.outfit] || Avatar.OUTFITS[0])[0];
+    const coat = raw === 'coat' || raw === 'coatname';
+    const cloth = coat ? '#eef1f7' : raw === 'hearts' ? '#ef7aa1' : THEMED[raw] ? THEMED[raw].base : raw;
+    const pantsCol = !THEMED[raw] && optColor(Avatar.PANTS, a.pants);
+    return { raw: raw, coat: coat, clothR: ramp(cloth), pantsR: ramp(pantsCol || (coat ? '#3f72e8' : THEMED[raw] ? THEMED[raw].pants : mix(cloth, '#000000', 0.12))), dress: THEMED[raw] && THEMED[raw].dress };
+  }
+
+  /**
+   * De pie y de perfil (mirando a la derecha), andando en 4 fotogramas, con su
+   * peinado. item: 'taza' (la lleva delante), 'botella', o nada (brazos que
+   * acompañan el paso). pose: 'walk' | 'stand' (quieto, bebiendo si lleva taza).
+   * Caja de unos 60 × 66, con los pies en y = 62.
+   */
+  Avatar.walker = function (cfg, f, item, pose, mood) {
+    const a = normal(cfg);
+    const skinR = ramp(Avatar.SKINS[a.skin] || Avatar.SKINS[1], true);
+    const hairR = ramp((Avatar.HAIRS[a.hair] || Avatar.HAIRS[1])[0]);
+    const eyeC = (Avatar.EYES[a.eyes] || Avatar.EYES[0])[0];
+    const C = clothOf(a);
+    let r = '';
+    const P = function (x, y, w, h, c) { if (c) r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; };
+    const line = function (x0, y0, x1, y1, w, c, cEdge) {
+      const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
+      for (let k = 0; k <= n; k++) { const x = Math.round(x0 + (x1 - x0) * k / n), y = Math.round(y0 + (y1 - y0) * k / n); P(x, y, w, 1, c); if (cEdge) P(x + w - 1, y, 1, 1, cEdge); }
+    };
+    const walk = pose !== 'stand';
+    const ff = walk ? f % 4 : 1;
+    // Pies: [detrás, delante]
+    const feet = [[[20, 62], [34, 62]], [[25, 62], [29, 61]], [[34, 62], [20, 62]], [[29, 61], [25, 62]]][ff];
+    profileHair(P, a, hairR, skinR, 0, 2, 'back', false);
+    // Pierna de detrás (más oscura), luego la de delante
+    const leg = function (foot, R, shoe) {
+      line(26, 46, foot[0] + 1, foot[1] - 2, 5, R.base, R.shadow);
+      P(foot[0], foot[1] - 1, 7, 2, shoe); P(foot[0] + 5, foot[1] - 1, 2, 1, mix(shoe, '#ffffff', 0.15));
+    };
+    leg(feet[0], { base: C.pantsR.shadow, shadow: C.pantsR.deep }, '#2f282d');
+    if (C.dress) { P(19, 40, 16, 20, C.clothR.base); P(19, 59, 16, 1, C.clothR.shadow); for (let x = 21; x < 34; x += 4) P(x, 44, 1, 15, C.clothR.shadow); }
+    else leg(feet[1], C.pantsR, '#43363e');
+    // Brazo de detrás
+    const swing = walk ? [3, 0, -3, 0][ff] : 0;
+    line(26, 30, 26 - swing, 43, 4, C.clothR.shadow);
+    P(25 - swing, 43, 4, 3, skinR.shadow);
+    // Tronco
+    for (let y = 27; y <= 46; y++) { P(21, y, 13, 1, C.clothR.base); P(21, y, 2, 1, C.clothR.light); P(32, y, 2, 1, C.clothR.shadow); }
+    P(21, 27, 13, 1, C.clothR.light); P(20, 30, 1, 14, C.clothR.shadow);
+    if (C.coat) { P(33, 28, 1, 18, '#3f72e8'); P(21, 46, 13, 4, C.clothR.base); P(21, 49, 13, 1, C.clothR.shadow); }
+    if (C.raw === 'banda') for (let k = 0; k < 14; k++) P(31 - Math.floor(k * 0.7), 28 + k, 3, 1, '#d81e2c');
+    if (C.raw === 'tunica') { const hc = houseColors(a); for (let y = 28; y <= 40; y++) P(32, y, 2, 1, (y >> 1) % 2 ? hc[1] : hc[0]); P(21, 46, 13, 8, C.clothR.base); }
+    if (!a.nosteth && !THEMED[C.raw]) { P(33, 28, 1, 6, '#3a4256'); P(33, 34, 2, 2, '#d8dde8'); }
+    if (a.badge) { const bc = optColor(Avatar.BADGES, a.badge); if (bc) { P(31, 28, 1, 8, bc); P(31, 36, 3, 4, '#ffffff'); } }
+    // Cabeza
+    const Q = function (x, y, w, h, c) { P(x, y + 2, w, h, c); };
+    profileFace(Q, a, skinR, hairR, eyeC, mood);
+    profileHair(P, a, hairR, skinR, 0, 2, 'front', false);
+    profileExtras(Q, a);
+    if (a.scarf) {
+      const cols = a.scarf === 'casa' ? houseColors(a) : ((Avatar.SCARVES.filter(function (x) { return x[0] === a.scarf; })[0] || [])[2] || ['#d81e2c', '#f6f6f2']);
+      for (let x = 22; x <= 33; x++) P(x, 27, 1, 3, Math.floor(x / 2) % 2 ? cols[1] : cols[0]);
+      P(30, 30, 3, 8, cols[0]); P(30, 33, 3, 1, cols[1]);
+    }
+    // Brazo de delante: con la taza, doblado (y hasta la boca si está quieto bebiendo)
+    if (item === 'taza' || item === 'botella') {
+      const sip = !walk && f % 2 === 1;
+      const hx = sip ? 39 : 37, hy = sip ? 24 : 37;
+      line(28, 30, 31, 39, 4, C.clothR.base);
+      line(31, 39, hx - 2, hy + 1, 3, sip ? skinR.base : C.clothR.base);
+      P(hx - 2, hy, 3, 3, skinR.base);
+      if (item === 'taza') {
+        P(hx, hy - 3, 5, 6, '#f2f4f8'); P(hx, hy + 2, 5, 1, '#c9d1e0'); P(hx + 5, hy - 2, 1, 3, '#c9d1e0'); P(hx + 1, hy - 3, 3, 1, '#6b4128');
+        if (!sip) r += '<g class="scene-steam"><rect x="' + (hx + 1) + '" y="' + (hy - 6) + '" width="1" height="2" fill="#ffffff" opacity=".6"/><rect x="' + (hx + 3) + '" y="' + (hy - 8) + '" width="1" height="2" fill="#ffffff" opacity=".45"/></g>';
+      } else { P(hx, hy - 6, 3, 9, '#7fc4f0'); P(hx, hy - 7, 3, 1, '#2a5bd7'); P(hx, hy - 3, 3, 3, '#4aa0e0'); }
+    } else {
+      line(28, 30, 28 + swing, 43, 4, C.clothR.base);
+      P(27 + swing, 43, 4, 3, skinR.base);
+    }
     return r;
   };
 
@@ -1015,8 +1234,6 @@
     const cloth = coat ? '#eef1f7' : raw === 'hearts' ? '#ef7aa1' : THEMED[raw] ? THEMED[raw].base : raw;
     const clothR = ramp(cloth);
     const pantsR = ramp(coat ? '#3f72e8' : THEMED[raw] ? THEMED[raw].pants : mix(cloth, '#000000', 0.12));
-    const longHair = /^(melena|ondas|flequillo|media|coleta|trenzas|trenza|rizos|ondaslargas|rizosmedios|ondasmedias|rizosvolumen|afrof|largo)$/.test(a.style);
-    const bald = a.style === 'calvo' || a.style === 'rapado' || a.style === 'rapadof';
     let r = '';
     const P = function (x, y, w, h, c) { if (c) r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; };
     // Piernas estiradas detrás (la de detrás, más oscura) y zapatos
@@ -1035,10 +1252,8 @@
       P(x, y - 1, 1, 1, sk ? skinR.deep : clothR.deep); P(x, y, 1, 3, sk ? skinR.shadow : clothR.shadow); P(x, y + 3, 1, 1, sk ? skinR.deep : clothR.deep);
     }
     P(72, 0, 6, 7, skinR.shadow); P(72, 0, 6, 1, skinR.base); P(77, 1, 1, 5, skinR.deep); P(72, 6, 6, 1, skinR.deep);
-    // Pelo largo al viento, sobre la espalda
-    if (longHair) {
-      for (let k = 0; k < 22; k++) { const y = 3 + Math.round(Math.sin(k / 2.4) * 1.5) + Math.round(k * 0.18); P(38 - k, y, 1, Math.max(3, 9 - Math.round(k * 0.3)), k % 3 === 0 ? hairR.shadow : hairR.base); }
-    }
+    // Pelo de detrás, al viento (el de su peinado)
+    profileHair(P, a, hairR, skinR, 19, -2, 'back', true);
     // Cabeza de perfil, algo inclinada hacia delante
     P(39, 2, 18, 19, skinR.base); P(57, 5, 1, 12, skinR.base); P(41, 1, 14, 1, skinR.base);
     P(58, 10, 2, 3, skinR.base); P(59, 12, 1, 1, skinR.shadow);   // nariz
@@ -1048,11 +1263,7 @@
     P(54, 16, 4, 1, mix(skinR.deep, '#7a3a34', 0.55));             // boca decidida
     P(43, 9, 4, 5, skinR.base); P(44, 10, 2, 3, skinR.shadow);     // oreja
     if (a.facial && a.facial !== 'ninguno' && a.facial !== 'tresdias') P(48, 15, 10, 6, hairR.base);
-    if (!bald) {
-      P(38, 0, 18, 6, hairR.base); P(40, -1, 13, 1, hairR.base); P(40, 0, 10, 1, hairR.light);
-      P(36, 2, 6, 13, hairR.base); P(30, 3, 8, 3, hairR.shadow); P(26, 4, 5, 2, hairR.base);   // al viento
-      P(54, 2, 4, 4, hairR.base);
-    }
+    profileHair(P, a, hairR, skinR, 19, -2, 'front', true);
     if (a.glasses || a.roundGlasses) { P(51, 6, 6, 1, '#2a2f40'); P(51, 11, 6, 1, '#2a2f40'); P(51, 6, 1, 6, '#2a2f40'); P(56, 6, 1, 6, '#2a2f40'); P(45, 8, 6, 1, '#2a2f40'); }
     // Bufanda ondeando hacia atrás
     if (a.scarf) {
@@ -1335,6 +1546,28 @@
       // Escudo genérico bordado en el pecho
       const ex = full ? 17 : 13, ey = full ? 45 : 44;
       [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [1, 2]].forEach(function (p) { at(ex + p[0], ey + p[1], p[1] === 0 ? hc[1] : hc[0]); });
+    } else if (kind === 'equipo') {
+      // Camiseta de vóley: negra, hombros y cuello naranjas y el 10 en el pecho
+      const orange = '#f08a24';
+      for (let x = 0; x < W; x++) for (let y = top; y <= top + 2; y++) if (Math.abs(x - 24) > 5) at(x, y, y === top + 2 ? '#c96a14' : orange);
+      for (let k = 0; k <= 4; k++) { put(px, Math.round(19.8 + k * 0.85), 37 + k, orange); put(px, Math.round(28.2 - k * 0.85), 37 + k, orange); }
+      // «10» en blanco con borde naranja
+      const nx = full ? 20 : 20, ny = full ? 45 : 44;
+      const one = [[0, 0], [1, -1], [1, 0], [1, 1], [1, 2], [1, 3], [1, 4]];
+      const zero = [[3, -1], [4, -1], [5, -1], [3, 0], [5, 0], [3, 1], [5, 1], [3, 2], [5, 2], [3, 3], [5, 3], [3, 4], [4, 4], [5, 4]];
+      one.concat(zero).forEach(function (p) { at(nx + p[0], ny + p[1], '#ffffff'); });
+      for (let y = ny - 2; y <= ny + 5; y++) { at(nx - 1, y, orange); at(nx + 7, y, orange); }
+    } else if (kind === 'capa') {
+      // Capa élfica: túnica clara debajo, capa verde abierta y broche de hoja
+      for (let y = top; y <= bot; y++) {
+        const half = Math.round(2 + (y - top) * 0.3);
+        for (let x = 24 - half; x <= 24 + half; x++) at(x, y, Math.abs(x - 24) === half ? '#a89868' : '#c9b98a');
+        at(24 - half - 1, y, clothR.hi); at(24 + half + 1, y, clothR.deep);
+      }
+      // Broche de hoja (verde con nervio plateado)
+      const bx = 24, by = top + 1;
+      [[0, 0], [-1, 1], [0, 1], [1, 1], [-1, 2], [0, 2], [1, 2], [0, 3]].forEach(function (p) { put(px, bx + p[0], by + p[1], p[1] === 0 || p[1] === 3 ? '#7fb070' : '#4f9a5c'); });
+      put(px, bx, by + 1, '#e8eef0'); put(px, bx, by + 2, '#c0c8cc');
     } else if (kind === 'chaleco') {
       // Chaleco abierto: se ve el pecho
       const y0 = top + 2;

@@ -944,7 +944,7 @@
           : '🍽 Descanso largo (almuerzo, comida…)' }));
         let bname = 'Almuerzo', bmin = 30;
         const names = U.el('div', { class: 'chips' });
-        ['Almuerzo', 'Comida', 'Cena', 'Café', 'Siesta', 'Recado'].forEach(function (n) {
+        ['Almuerzo', 'Comida', 'Cena', 'Café', 'Merienda', 'Siesta', 'Ejercicio', 'Meditar', 'Paseo', 'Recado'].forEach(function (n) {
           names.appendChild(U.el('button', { class: 'chip' + (n === bname ? ' is-active' : ''), type: 'button', text: n,
             onclick: function () { bname = n; names.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('is-active', c.textContent === n); }); } }));
         });

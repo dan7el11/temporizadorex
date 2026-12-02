@@ -600,6 +600,17 @@
     return r;
   }
 
+  /** Plato de comida humeante (en el sitio del libro). */
+  function plate() {
+    return px(22, 63, 18, 2, '#f4f4f8') + px(24, 65, 14, 1, '#c9ced8') + px(25, 61, 12, 2, '#e9a23b') + px(27, 60, 4, 1, '#6ab04c') + px(33, 60, 3, 1, '#d8343f') +
+      '<g class="scene-steam">' + px(28, 56, 1, 2, '#ffffff', ' opacity=".6"') + px(32, 54, 1, 2, '#ffffff', ' opacity=".5"') + '</g>';
+  }
+  /** «Zzz» que suben despacio. */
+  function zzz() {
+    return '<g class="nap-z">' + px(40, 40, 3, 1, '#ffffff') + px(41, 41, 1, 1, '#ffffff') + px(40, 42, 3, 1, '#ffffff') +
+      px(45, 33, 4, 1, '#ffffff') + px(47, 34, 1, 1, '#ffffff') + px(46, 35, 1, 1, '#ffffff') + px(45, 36, 4, 1, '#ffffff') + '</g>';
+  }
+
   /** Manos sobre el libro (por encima de él); la derecha acompaña a la página. */
   function hands(cfg, rightAway) {
     const c = Avatar.palette(cfg);
@@ -696,6 +707,32 @@
       } else {
         body += '<g class="who who--desk">' + base + '</g>';
       }
+    } else if (cfg && mode === 'cafe') {
+      front += breakWalk(cfg, o.brk === 'rest' ? 'botella' : 'taza');
+    } else if (cfg && mode === 'look') {
+      // De pie junto a la ventana (a la izquierda), mirando fuera
+      const S = WALK_S;
+      behind += '<g transform="translate(-6,' + (UH - 4 - 62 * S).toFixed(1) + ') scale(' + S + ')"><g transform="translate(60,0) scale(-1,1)">' + Avatar.walker(cfg, 0, '', 'stand', mood) + '</g></g>';
+    } else if (cfg && mode === 'gym') {
+      // Ejercicio detrás de la mesa: saltos de tijera y sentadillas
+      const b = Avatar.bodyInner(cfg, 'idle', mood);
+      const y0 = UH - b.h - 4;
+      const up = who(cfg, 'idle', mood, SEAT_X + 6, y0);
+      behind += '<g class="gym">' +
+        '<g class="gym-jj"><g class="gym-f0">' + up + '</g><g class="gym-f1">' + who(cfg, 'win', 'happy', SEAT_X + 6, y0 - 3) + '</g></g>' +
+        '<g class="gym-sq"><g class="gym-f0">' + up + '</g><g class="gym-f1">' + who(cfg, 'sit', mood, SEAT_X + 6, y0 + 8) + '</g></g></g>';
+    } else if (cfg && mode === 'zen') {
+      // Meditando en el suelo, delante de la mesa, con los ojos cerrados
+      const b = Avatar.bodyInner(cfg, 'sit', 'blink');
+      front += '<g class="zen"><ellipse cx="' + (sx + 24) + '" cy="' + (UH - 6) + '" rx="20" ry="3" fill="#b48ae8" opacity=".25" class="zen-glow"/>' +
+        '<g class="zen-body">' + who(cfg, 'sit', 'blink', sx, UH - b.h) + '</g>' +
+        '<g class="zen-notes">' + px(sx + 40, UH - b.h - 4, 1, 1, '#ffffff') + px(sx + 6, UH - b.h + 2, 1, 1, '#ffffff') + '</g></g>';
+    } else if (cfg && (mode === 'meal' || mode === 'nap')) {
+      const eat = mode === 'meal';
+      const m2 = eat ? mood : 'blink';
+      body += '<g class="who who--desk">' +
+        '<g class="meal-a">' + who(cfg, 'desk', m2, SEAT_X, SEAT_Y + (eat ? 0 : 3), 50) + '</g>' +
+        (eat ? '<g class="meal-b">' + who(cfg, 'deskSip', mood, SEAT_X, SEAT_Y, 50) + px(SEAT_X + 21, SEAT_Y + 33, 1, 4, '#c9ced8') + px(SEAT_X + 20, SEAT_Y + 32, 3, 1, '#e9c46a') + '</g>' : '') + '</g>';
     } else if (cfg && mode === 'ko') {
       const b = Avatar.bodyInner(cfg, 'idle', 'ko');
       front += '<g class="who who--ko" transform="translate(' + (STAND_X + 36 + b.h / 2) + ',' + (UH - 37) + ') rotate(90)">' + who(cfg, 'idle', 'ko', 0, 0) + '</g>';
@@ -710,11 +747,13 @@
       : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + UW + ' ' + UH + '" width="' + (o.size || 160) +
         '" height="' + Math.round((o.size || 160) * UH / UW) + '" shape-rendering="crispEdges" style="overflow:visible" class="scene-unit scene-unit--' + mode + '" aria-hidden="true">';
     const life = mode === 'desk' && cfg && lifeOn(o, mood);
-    const ph = life ? '--ph:-' + lifePhase(cfg, o) + 's;' : '';
+    const ph = life ? '--ph:-' + lifePhase(cfg, o) + 's;' : mode === 'cafe' && cfg ? '--ph:-' + brkPhase(cfg, o.who) + 's;' : '';
     const svg = (!ph ? open : open.indexOf('style="') >= 0 ? open.replace('style="', 'style="' + ph) : open.replace('class="scene-unit', 'style="' + ph + '" class="scene-unit')) +
       behind + desk(lamp, part) +
       // Sentado: el libro, las manos y lo de la mesa van por delante del cuerpo
-      (mode === 'desk' && cfg ? body + book(true) + (life ? lifeHands(cfg) : hands(cfg, !!o.armPose)) + propsOf(part, o, life) : book(false) + propsOf(part, o) + body) +
+      (mode === 'desk' && cfg ? body + book(true) + (life ? lifeHands(cfg) : hands(cfg, !!o.armPose)) + propsOf(part, o, life)
+        : (mode === 'meal' || mode === 'nap') && cfg ? body + (mode === 'meal' ? plate() : book(false) + zzz()) + hands(cfg, mode === 'meal') + propsOf(part, o)
+        : book(false) + propsOf(part, o) + body) +
       pet(cfg, o) + front + (o.room ? eventArt(cfg, o.event) : '') + '</svg>';
     return svg;
   };
@@ -725,12 +764,62 @@
   };
 
   /** Qué está haciendo alguien según su estado (el mío o el publicado en la sala). */
+  /* ── Descansos: cada tipo tiene su animación ────────────────
+   *   cafe / rest  pasea con la taza (o la botella), se para a beber y vuelve
+   *   gym          hace ejercicio detrás de la mesa (saltos y sentadillas)
+   *   zen          medita sentado en el suelo, con los ojos cerrados
+   *   meal         come en la mesa       nap   se echa una siesta en la mesa
+   *   look         mira por la ventana   out   ha salido (recado, paseo…)
+   */
+  const BREAK_MODES = {
+    cafe: { mode: 'cafe', bubble: '☕' }, rest: { mode: 'cafe', bubble: '💧' }, gym: { mode: 'gym', bubble: '🏃' },
+    zen: { mode: 'zen', bubble: '🧘' }, meal: { mode: 'meal', bubble: '🍽️' }, nap: { mode: 'nap', mood: 'blink', bubble: '😴' },
+    look: { mode: 'look', bubble: '👀' }, out: { mode: 'empty', bubble: '🚶' }
+  };
+  /** Tipo de descanso a partir del bloque (pausa guiada o nombre del descanso). */
+  Scene.breakKind = function (b) {
+    if (!b || !b.isBreak) return '';
+    if (b.pause) return b.pause.mode === 'breath' ? 'zen' : b.pause.mode === 'steps' ? 'gym' : 'look';
+    const n = String(b.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (/cafe|\bte\b|infusion|merienda|mate/.test(n)) return 'cafe';
+    if (/almuerzo|comida|cena|comer|desayuno|snack|picar/.test(n)) return 'meal';
+    if (/siesta|dormir|descansar los ojos/.test(n)) return 'nap';
+    if (/ejercicio|gym|gimnasio|deporte|correr|yoga|estir|pausa activa|flexion/.test(n)) return 'gym';
+    if (/medit|respir|relaj/.test(n)) return 'zen';
+    if (/paseo|recado|caminar|salir|calle|perro/.test(n)) return 'out';
+    if (/ventana|vista|ojos/.test(n)) return 'look';
+    return 'rest';
+  };
+  const BRK_S = 36;
+  const WALK_S = 0.92;   // escala del perfil para que mida como el avatar de frente
+  function brkPhase(cfg, who) {
+    let h = 0;
+    const k = JSON.stringify([cfg && cfg.style, cfg && cfg.skin, who || '']);
+    for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973;
+    return ((Date.now() / 1000 + h) % BRK_S).toFixed(2);
+  }
+  /** Paseo con la taza: entra por la derecha, cruza, se para junto a la ventana a beber y vuelve. */
+  function breakWalk(cfg, item) {
+    const W = function (pose, f, mood) { return Avatar.walker(cfg, f, item, pose, mood); };
+    const walk4 = [0, 1, 2, 3].map(function (f) { return '<g class="pw4 pw4-' + f + '">' + W('walk', f) + '</g>'; }).join('');
+    const S = WALK_S, Y = 84 - 62 * S;
+    const flip = '<g transform="translate(60,0) scale(-1,1)">';
+    return '<g class="brk-walk" style="--by:' + Y.toFixed(1) + 'px">' +
+      '<g class="brk-l"><g transform="scale(' + S + ')">' + flip + walk4 + '</g></g></g>' +
+      '<g class="brk-s"><g transform="scale(' + S + ')">' + flip + '<g class="brk-s0">' + W('stand', 0) + '</g><g class="brk-s1">' + W('stand', 1) + '</g></g></g></g>' +
+      '<g class="brk-r"><g transform="scale(' + S + ')">' + walk4 + '</g></g></g>';
+  }
+
   function modeOf(s) {
     if (!s || !s.session) return { mode: 'empty' };
     if (s.ko) return { mode: 'desk', mood: 'hurt' };
     if (s.gate) return { mode: 'stand', mood: 'happy', bubble: '✔️' };
     if (s.paused) return { mode: 'stand', mood: 'neutral', bubble: '⏸️' };
-    if (s.isBreak) return { mode: 'win', mood: 'happy', bubble: '☕' };
+    if (s.isBreak) {
+      const k = s.breakKind || 'rest';
+      const B = BREAK_MODES[k] || BREAK_MODES.rest;
+      return { mode: B.mode, mood: B.mood || 'happy', bubble: B.bubble, brk: k };
+    }
     return { mode: 'desk', mood: s.happy ? 'happy' : 'neutral', bubble: s.ending ? '🏁' : '' };
   }
 
@@ -967,14 +1056,14 @@
     const b = b0;
     const t = Game.today();
     const me = {
-      session: true, gate: state.gate, paused: !!state.pausedAt, isBreak: !!(b && b.isBreak),
+      session: true, gate: state.gate, paused: !!state.pausedAt, isBreak: !!(b && b.isBreak), breakKind: Scene.breakKind(b),
       ko: t.left <= 0, happy: t.left * 2 > t.max,
       ending: !!(b && !b.isBreak && !state.gate && !state.pausedAt && global.Runner && Runner.remaining() < 60000)
     };
     const peer = global.Room && Room.joined() ? Room.peers()[0] : null;
     const ps = peer && peer.state && peer.state.avatar && peer.state.avatar.sex ? peer.state : null;
     const peerMe = ps ? {
-      session: peer.online && ps.session, paused: ps.paused, isBreak: ps.isBreak,
+      session: peer.online && ps.session, paused: ps.paused, isBreak: ps.isBreak, breakKind: ps.breakKind || '',
       ko: ps.lives && ps.lives.left <= 0, happy: !ps.lives || ps.lives.left * 2 > ps.lives.max
     } : null;
     const part = Scene.daypart();
@@ -1039,7 +1128,7 @@
   function station(cfg, m, name, away, fx) {
     const el = U.el('div', { class: 'study-station' + (away ? ' is-away' : '') + ' is-' + m.mode + (fx ? ' is-peerhit' : '') });
     const art = U.el('div', { class: 'study-station__art' });
-    art.innerHTML = Scene.unit(m.mode === 'empty' ? null : cfg, { mode: m.mode, mood: m.mood, x: m.x, lamp: m.lamp, noProps: m.noProps, placing: m.placing, mess: m.mess, size: 150 });
+    art.innerHTML = Scene.unit(m.mode === 'empty' ? null : cfg, { mode: m.mode, mood: m.mood, x: m.x, lamp: m.lamp, noProps: m.noProps, placing: m.placing, mess: m.mess, brk: m.brk, who: name, size: 150 });
     el.appendChild(art);
     if (fx) el.appendChild(U.el('span', { class: 'study-station__hit', text: fx.badge }));
     else if (m.bubble) el.appendChild(U.el('span', { class: 'study-station__bubble', text: m.bubble }));
