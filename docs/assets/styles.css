@@ -2068,3 +2068,20 @@ body > .gameover{position:fixed}
 .duel__spin{align-self:flex-start}
 .chal__day.is-pending{cursor:pointer;border-color:#ffcf66;animation:pulse 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.wheel__disc{transition:none}.wheel__disc.is-waiting,.chal__day.is-pending{animation:none}}
+
+/* Mascotas: varias a la vez */
+.pets-ed{display:flex;flex-direction:column;gap:10px;width:100%}
+.pets-ed__head{display:flex;flex-direction:column;gap:2px}
+.pets-ed__head small{color:var(--text-dim)}
+.pet-card{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card-2)}
+.pet-card__top{display:flex;gap:10px;align-items:center}
+.pet-card__art{flex:0 0 72px;height:72px;border-radius:12px;background:rgba(127,127,127,.12);display:grid;place-items:center}
+.pet-card__id{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.pet-card__age{color:var(--text-dim)}
+.pet-card__bye{align-self:flex-end}
+.pet-card .avatar-editor__row{margin:0}
+.room-waddle{animation:roomWaddle 14s ease-in-out infinite}
+@keyframes roomWaddle{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}45%{transform:translateX(-10px) translateY(-.5px)}70%{transform:translateX(6px)}85%{transform:translateX(6px) translateY(-.5px)}}
+.room-phial{animation:roomPhial 3.2s ease-in-out infinite}
+@keyframes roomPhial{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.room-waddle,.room-phial{animation:none!important}}

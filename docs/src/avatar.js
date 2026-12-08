@@ -81,6 +81,10 @@
     return bg ? ' avbg avbg--' + bg : '';
   };
   /** ¿Está desbloqueado? (Sin el módulo de progreso, todo lo está.) */
+  /** Cuántas mascotas puedes tener: la primera es gratis y cada plato comprado suma una. */
+  Avatar.petSlots = function () {
+    return 1 + ['shop:bowl-2', 'shop:bowl-3', 'shop:bowl-4'].filter(function (id) { return Avatar.unlocked(id); }).length;
+  };
   Avatar.unlocked = function (id) { return !id || !global.Progress || Progress.unlocked(id); };
   // Peinados por género. [clave, nombre]
   Avatar.STYLES_M = [
@@ -2049,6 +2053,12 @@
       // Al cambiar de sexo, el peinado pasa al primero de su lista.
       if (cfg.sex) cfg.style = normal(cfg).style;
       if (cfg.sex !== 'm') cfg.facial = 'ninguno';
+      if (Array.isArray(cfg.pets)) {
+        // Lo de siempre (la primera mascota) para quien aún tenga una versión antigua
+        const p0 = cfg.pets[0];
+        cfg.pet = p0 ? p0.kind : ''; cfg.petBreed = p0 ? p0.breed : ''; cfg.petName = p0 ? p0.name : '';
+        cfg.petCollar = p0 ? p0.collar : ''; cfg.petBow = p0 ? !!p0.bow : false; cfg.petSweater = p0 ? p0.sweater : '';
+      }
       Store.setSetting('avatar', Object.assign({}, cfg));
       paintAll();
       if (onChange) onChange(cfg);
@@ -2147,6 +2157,87 @@
       return box;
     }
 
+    /** Mascotas: tarjetas con especie, nombre, raza, complementos y edad. */
+    function petsEditor() {
+      if (!Array.isArray(cfg.pets)) cfg.pets = Scene.petsOf(cfg);
+      const box = U.el('div', { class: 'pets-ed' });
+      const slots = Avatar.petSlots();
+      box.appendChild(U.el('div', { class: 'pets-ed__head' }, [
+        U.el('strong', { text: '🐾 Mascotas' }),
+        U.el('small', { text: cfg.pets.length + ' de ' + slots + ' · ' + (slots > 1 ? U.plural(slots, 'plato', 'platos') + ' de comida' : 'la primera es gratis; para más, compra platos en la tienda') })
+      ]));
+      const KINDS = [['gato', '🐈 Gato', 'pet:gato'], ['perro', '🐕 Perro', 'pet:perro'], ['buho', '🦉 Búho', 'pet:buho']];
+      cfg.pets.forEach(function (pt, idx) {
+        const card = U.el('div', { class: 'pet-card' });
+        const age = Scene.petAge(pt);
+        const kinds = U.el('div', { class: 'chips' });
+        KINDS.forEach(function (k) {
+          const lock = k[2] && !Avatar.unlocked(k[2]) ? k[2] : null;
+          kinds.appendChild(U.el('button', { class: 'chip' + (pt.kind === k[0] ? ' is-active' : '') + (lock ? ' is-locked' : ''), type: 'button', text: (lock ? '🔒 ' : '') + k[1],
+            onclick: function () {
+              if (lock) { UI.toast('🔒 ' + k[1].replace(/^\S+ /, '') + ': se desbloquea con ' + Progress.unlockLabel(lock)); return; }
+              if (pt.kind !== k[0]) { pt.kind = k[0]; pt.breed = ''; save(); }
+            } }));
+        });
+        const nm = U.el('input', { type: 'text', class: 'pet-name', maxlength: '14', value: pt.name || '', placeholder: 'Ponle nombre',
+          onchange: function () { pt.name = nm.value.trim().slice(0, 14); save(); } });
+        const prev = U.el('div', { class: 'pet-card__art' });
+        prev.innerHTML = Scene.petPreview(cfg, pt, 64);
+        card.appendChild(U.el('div', { class: 'pet-card__top' }, [prev, U.el('div', { class: 'pet-card__id' }, [
+          nm,
+          U.el('small', { class: 'pet-card__age', text: (age.scale < 1 ? '🐣 ' : '') + age.label + (age.days < 900 ? ' · ' + U.plural(age.days, 'día', 'días') + ' contigo' : '') + (age.nextIn ? ' · ' + age.nextLabel.toLowerCase() + ' en ' + U.plural(age.nextIn, 'día', 'días') : '') }),
+          kinds
+        ])]));
+        const breeds = pt.kind === 'gato' ? Scene.CAT_BREEDS : pt.kind === 'perro' ? Scene.DOG_BREEDS : null;
+        if (breeds) {
+          const bc = U.el('div', { class: 'chips' });
+          breeds.forEach(function (b) {
+            const lock = b[2] && !Avatar.unlocked(b[2]) ? b[2] : null;
+            bc.appendChild(U.el('button', { class: 'chip' + ((pt.breed || breeds[0][0]) === b[0] ? ' is-active' : '') + (lock ? ' is-locked' : ''), type: 'button', text: (lock ? '🔒 ' : '') + b[1],
+              onclick: function () { if (lock) { UI.toast('🔒 ' + b[1] + ': se desbloquea con ' + Progress.unlockLabel(lock)); return; } pt.breed = b[0]; save(); } }));
+          });
+          card.appendChild(row('Raza', bc));
+        }
+        const swPet = function (list, key, lockId) {
+          const sw = U.el('div', { class: 'swatches' });
+          list.forEach(function (c) {
+            if (c[2] && !Avatar.unlocked(c[2])) return;
+            const lock = c[0] && lockId && !Avatar.unlocked(lockId) ? lockId : null;
+            sw.appendChild(U.el('button', {
+              class: 'swatch' + ((pt[key] || '') === c[0] ? ' is-active' : '') + (!c[0] ? ' swatch--none' : '') + (c[0] === 'stripes' ? ' swatch--stripes' : '') + (lock ? ' is-locked' : ''),
+              type: 'button', style: c[3] ? { background: c[3] } : c[0] && c[0] !== 'stripes' ? { background: c[0] } : {}, title: lock ? c[1] + ' · 🔒 ' + Progress.unlockLabel(lock) : c[1], 'aria-label': c[1],
+              onclick: function () { if (lock) { UI.toast('🔒 Chompas: se desbloquean con ' + Progress.unlockLabel(lock)); return; } pt[key] = c[0]; save(); }
+            }));
+          });
+          return sw;
+        };
+        card.appendChild(row('Collar', swPet(Scene.PET_COLLARS, 'collar')));
+        card.appendChild(row('Chompa', swPet(Scene.PET_SWEATERS, 'sweater', 'pet:chompa')));
+        const bowLock = !Avatar.unlocked('pet:lazo');
+        card.appendChild(row('Lazo', U.el('div', { class: 'chips' }, [U.el('button', { class: 'chip' + (pt.bow ? ' is-active' : '') + (bowLock ? ' is-locked' : ''), type: 'button', text: (bowLock ? '🔒 ' : '') + '🎀 Lazo',
+          onclick: function () { if (bowLock) { UI.toast('🔒 Lazo: se desbloquea con ' + Progress.unlockLabel('pet:lazo')); return; } pt.bow = !pt.bow; save(); } })])));
+        card.appendChild(U.el('button', { class: 'btn btn--ghost btn--sm pet-card__bye', type: 'button', text: 'Despedirse',
+          onclick: function () {
+            UI.confirm('¿Despedirte de ' + (pt.name || 'tu mascota') + '?', 'Se va a vivir con alguien que la cuidará muy bien. Su plato queda libre para otra mascota.', 'Despedirse', true)
+              .then(function (ok) { if (!ok) return; cfg.pets.splice(idx, 1); save(); });
+          } }));
+        box.appendChild(card);
+      });
+      if (cfg.pets.length < slots) {
+        box.appendChild(U.el('button', { class: 'btn btn--primary btn--sm', type: 'button', text: cfg.pets.length ? '＋ Adoptar otra mascota' : '＋ Adoptar una mascota',
+          onclick: function () {
+            const kind = Avatar.unlocked('pet:gato') ? 'gato' : Avatar.unlocked('pet:perro') ? 'perro' : Avatar.unlocked('pet:buho') ? 'buho' : null;
+            if (!kind) { UI.toast('🔒 La primera mascota (un gato) se desbloquea con ' + Progress.unlockLabel('pet:gato')); return; }
+            cfg.pets.push({ id: U.uid('pet'), kind: kind, breed: '', name: '', collar: '', bow: false, sweater: '', born: Date.now() });
+            save();
+          } }));
+      } else if (global.Shop) {
+        box.appendChild(U.el('button', { class: 'chip chip--shop', type: 'button', text: '🥣 Para otra mascota, compra un plato de comida en la tienda',
+          onclick: function () { Shop.open({ theme: 'mascotas', onChange: reload }); } }));
+      }
+      return row('Mascotas', box);
+    }
+
     function paintAll() {
       if (cfg.sex) {
         preview.innerHTML = Avatar.svg(cfg, 'happy', 132);
@@ -2216,33 +2307,8 @@
         rows.appendChild(row('Tienda', U.el('button', { class: 'chip chip--shop', type: 'button', text: '🛍️ Abrir la tienda · ' + Shop.points().toLocaleString('es-ES') + ' 🪙',
           onclick: function () { Shop.open({ onChange: reload }); } })));
       }
-      rows.appendChild(row('Mascota', lockChips([
-        ['pet', '', '', 'Ninguna'], ['pet', 'gato', '', '🐈 Gato', 'pet:gato'], ['pet', 'perro', '', '🐕 Perro', 'pet:perro'], ['pet', 'buho', '', '🦉 Búho', 'pet:buho']
-      ])));
-      if (cfg.pet) {
-        // Tu mascota: raza, collar, chompa, lazo y nombre
-        const breeds = cfg.pet === 'gato' ? Scene.CAT_BREEDS : cfg.pet === 'perro' ? Scene.DOG_BREEDS : null;
-        if (breeds) rows.appendChild(row('Raza', lockChips(breeds.map(function (b) { return ['petBreed', b[0], '', b[1], b[2]]; }))));
-        const swPet = function (list, key, lockId) {
-          const sw = U.el('div', { class: 'swatches' });
-          list.forEach(function (c) {
-            if (c[2] && !Avatar.unlocked(c[2])) return;   // de la tienda y aún no es tuyo
-            const lock = c[0] && lockId && !Avatar.unlocked(lockId) ? lockId : null;
-            sw.appendChild(U.el('button', {
-              class: 'swatch' + ((cfg[key] || '') === c[0] ? ' is-active' : '') + (!c[0] ? ' swatch--none' : '') + (c[0] === 'stripes' ? ' swatch--stripes' : '') + (lock ? ' is-locked' : ''),
-              type: 'button', style: c[3] ? { background: c[3] } : c[0] && c[0] !== 'stripes' ? { background: c[0] } : {}, title: lock ? c[1] + ' · 🔒 ' + Progress.unlockLabel(lock) : c[1], 'aria-label': c[1],
-              onclick: function () { if (lock) { UI.toast('🔒 Chompas: se desbloquean con ' + Progress.unlockLabel(lock)); return; } cfg[key] = c[0]; save(); }
-            }));
-          });
-          return sw;
-        };
-        rows.appendChild(row('Collar', swPet(Scene.PET_COLLARS, 'petCollar')));
-        rows.appendChild(row('Chompa', swPet(Scene.PET_SWEATERS, 'petSweater', 'pet:chompa')));
-        rows.appendChild(row('Lazo', lockChips([['petBow', true, false, '🎀 Lazo', 'pet:lazo']], true)));
-        const nm = U.el('input', { type: 'text', class: 'pet-name', maxlength: '14', value: cfg.petName || '', placeholder: 'Ponle nombre',
-          onchange: function () { cfg.petName = nm.value.trim().slice(0, 14); save(); } });
-        rows.appendChild(row('Nombre', nm));
-      }
+      // ── Mascotas: varias a la vez (un plato de comida por mascota) ──
+      rows.appendChild(petsEditor());
       rows.appendChild(row('Fondo', lockChips([
         ['bg', '', '', 'Ninguno'], ['bg', 'biblioteca', '', '📚 Biblioteca', 'bg:biblioteca'], ['bg', 'hospital', '', '🏥 Hospital de noche', 'bg:hospital'], ['bg', 'habitacion', '', '🪟 Habitación', 'bg:habitacion']
       ])));

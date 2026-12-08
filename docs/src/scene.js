@@ -398,13 +398,33 @@
     st.textContent = css;
     document.head.appendChild(st);
   }
-  /** Variante de la mascota (raza y complementos) a partir de la configuración del avatar. */
-  function petVariant(cfg) {
+  /* ── Varias mascotas, cada una con su especie, raza, nombre y edad ──
+   * cfg.pets = [{ id, kind, breed, name, collar, bow, sweater, born }]. Lo
+   * antiguo (cfg.pet, petBreed…) se lee como una sola mascota ya adulta.
+   */
+  Scene.petsOf = function (cfg) {
+    if (!cfg) return [];
+    if (Array.isArray(cfg.pets)) return cfg.pets.filter(function (p) { return p && PETS[p.kind] && p.kind !== 'gatoSit'; }).slice(0, 4);
+    if (!cfg.pet || !PETS[cfg.pet]) return [];
+    return [{ id: 'p1', kind: cfg.pet, breed: cfg.petBreed || '', name: cfg.petName || '', collar: cfg.petCollar || '', bow: !!cfg.petBow, sweater: cfg.petSweater || '', born: 0 }];
+  };
+  /** Edad: cachorro la primera semana, joven hasta las tres, luego adulto. */
+  Scene.PET_STAGES = [[0, 'Cachorro', 0.62], [7, 'Joven', 0.82], [21, 'Adulto', 1]];
+  Scene.petAge = function (p) {
+    const days = p && p.born ? Math.max(0, Math.floor((Date.now() - p.born) / 86400000)) : 999;
+    let st = Scene.PET_STAGES[0];
+    Scene.PET_STAGES.forEach(function (x) { if (days >= x[0]) st = x; });
+    const next = Scene.PET_STAGES[Scene.PET_STAGES.indexOf(st) + 1];
+    return { days: days, label: st[1], scale: st[2], nextIn: next ? next[0] - days : 0, nextLabel: next ? next[1] : '' };
+  };
+  /** Variante de una mascota (raza y complementos). */
+  function petVariant(p, cfg) {
     return {
-      breed: cfg.petBreed || '', collar: cfg.petCollar || '', bow: !!cfg.petBow,
-      sweater: cfg.petSweater === 'casa' ? 'casa-' + (cfg.house || 'leon') : cfg.petSweater || ''
+      breed: p.breed || '', collar: p.collar || '', bow: !!p.bow,
+      sweater: p.sweater === 'casa' ? 'casa-' + ((cfg && cfg.house) || 'leon') : p.sweater || ''
     };
   }
+  const PET_H = { gato: 9, perro: 12, buho: 9 };
   const petCache = {};
 
   /* ── Paseos de la mascota por el cuarto ─────────────────────
@@ -454,10 +474,24 @@
     return { i: 0, seg: plan[0], el: 0 };
   }
   /** Clave del tramo (para volver a dibujar solo al cambiar). */
-  Scene.petKey = function (cfg) {
-    const s = cfg && cfg.pet ? petState(cfg.pet) : null;
-    return s ? cfg.pet + s.i : '';
+  /** Una mascota suelta (para el editor), a su tamaño según la edad. */
+  Scene.petPreview = function (cfg, pt, size) {
+    const p = PETS[pt.kind];
+    if (!p) return '';
+    const v = petVariant(pt, cfg);
+    const age = Scene.petAge(pt);
+    const w = PET_W[pt.kind] || 14, h = PET_H[pt.kind] || 10;
+    const st = p.seq[Math.min(p.seq.length - 1, 22)];
+    const inner = pt.kind === 'gato' ? drawCatSit({ tail: 0, eyes: 'open', look: false, ear: false }, v) : p.draw(st, v);
+    const sc = age.scale;
+    return '<svg viewBox="-3 -9 ' + (w + 6) + ' ' + (h + 12) + '" width="' + size + '" height="' + Math.round(size * (h + 12) / (w + 6)) + '" shape-rendering="crispEdges">' +
+      '<g transform="translate(' + (w / 2) + ',' + h + ') scale(' + sc + ') translate(' + (-w / 2) + ',' + (-h) + ')">' + inner + '</g></svg>';
   };
+  Scene.petKey = function (cfg) {
+    return Scene.petsOf(cfg).map(function (p, i) { const s = petState(p.kind, Date.now() + petOffset(i)); return p.kind + (s ? s.i : '') + Scene.petAge(p).label; }).join('|');
+  };
+  /** Cada mascota va desfasada en su horario, para que no hagan todo a la vez. */
+  function petOffset(i) { return i * 371000; }
 
   // Andando / volando: dos fotogramas que se alternan
   function drawCatWalk(f, v) {
@@ -519,47 +553,59 @@
   }
 
   function pet(cfg, o) {
-    const p = cfg && PETS[cfg.pet];
+    const list = Scene.petsOf(cfg);
+    const seen = {};
+    return list.map(function (pt, i) {
+      const n = seen[pt.kind] = (seen[pt.kind] || 0) + 1;
+      return petOne(cfg, pt, i, n - 1, o);
+    }).join('');
+  }
+  /** Una mascota: rutina en su sitio o de paseo por el cuarto, a su tamaño según la edad. */
+  function petOne(cfg, pt, idx, same, o) {
+    const kind = pt.kind;
+    const p = PETS[kind];
     if (!p) return '';
     ensurePetCss();
-    const v = petVariant(cfg);
-    const key = cfg.pet + JSON.stringify(v);
+    const v = petVariant(pt, cfg);
+    const key = kind + JSON.stringify(v);
     if (!petCache[key]) {
-      petCache[key] = p.uniq.map(function (f, fi) { return '<g class="pf-' + cfg.pet + '-' + fi + '">' + p.draw(f.st, v) + '</g>'; }).join('');
+      petCache[key] = p.uniq.map(function (f, fi) { return '<g class="pf-' + kind + '-' + fi + '">' + p.draw(f.st, v) + '</g>'; }).join('');
     }
-    const title = cfg.petName ? '<title>' + String(cfg.petName).replace(/[<&>]/g, '') + '</title>' : '';
-    const routine = '<g class="scene-pet scene-pet--' + p.cls + '">' + title + petCache[key] + '</g>';
-    const st = o && o.petsOff ? null : petState(cfg.pet);
-    // Fuera del cuarto: no está (en las dos vistas)
+    const age = Scene.petAge(pt);
+    const w = PET_W[kind] || 14, h = PET_H[kind] || 10;
+    // Más pequeño si es cachorro: se escala desde los pies
+    const grow = function (inner) {
+      if (age.scale >= 1) return inner;
+      return '<g transform="translate(' + (w / 2) + ',' + h + ') scale(' + age.scale + ') translate(' + (-w / 2) + ',' + (-h) + ')">' + inner + '</g>';
+    };
+    const title = pt.name ? '<title>' + String(pt.name).replace(/[<&>]/g, '') + (age.scale < 1 ? ' (' + age.label.toLowerCase() + ')' : '') + '</title>' : '';
+    const routine = '<g class="scene-pet scene-pet--' + p.cls + '">' + title + grow(petCache[key]) + '</g>';
+    const st = o && o.petsOff ? null : petState(kind, Date.now() + petOffset(idx));
     if (st && st.seg.away) return '';
-    // Vista pequeña, o sin paseos: en su sitio de siempre
-    if (!o || !o.room || !st) return '<g transform="translate(' + p.x + ',' + p.y + ')">' + routine + '</g>';
+    const dx = same * 9;   // el segundo del mismo tipo, un poco al lado
+    if (!o || !o.room || !st) return '<g transform="translate(' + (p.x + dx) + ',' + p.y + ')">' + routine + '</g>';
     const seg = st.seg;
-    if (seg.needs && (o.items || []).indexOf(seg.needs) < 0) return '<g transform="translate(' + p.x + ',' + p.y + ')">' + routine + '</g>';
+    if (seg.needs && (o.items || []).indexOf(seg.needs) < 0) return '<g transform="translate(' + (p.x + dx) + ',' + p.y + ')">' + routine + '</g>';
     if (seg.stay) {
       let inner = routine;
-      if (seg.sit && cfg.pet === 'gato') {
-        // Sentado junto a la ventana, mirando fuera (hacia la izquierda)
+      if (seg.sit && kind === 'gato') {
         const sp = PETS.gatoSit;
         const sk = 'sit' + JSON.stringify(v);
         if (!petCache[sk]) petCache[sk] = sp.uniq.map(function (f, fi) { return '<g class="pf-gatoSit-' + fi + '">' + drawCatSit(f.st, v) + '</g>'; }).join('');
-        inner = '<g class="scene-pet scene-pet--cat">' + title + '<g transform="translate(13,0) scale(-1,1)">' + petCache[sk] + '</g></g>';
+        inner = '<g class="scene-pet scene-pet--cat">' + title + grow('<g transform="translate(13,0) scale(-1,1)">' + petCache[sk] + '</g>') + '</g>';
       } else if (seg.nap) {
-        // Siesta larga en la alfombra: tumbado, con sus «Zzz»
         const lie = function (z) { return drawDog({ lie: true, z: z }, v); };
-        inner = '<g class="scene-pet scene-pet--dog">' + title + '<g class="pz-0">' + lie(true) + '</g><g class="pz-1">' + lie(false) + '</g></g>';
+        inner = '<g class="scene-pet scene-pet--dog">' + title + grow('<g class="pz-0">' + lie(true) + '</g><g class="pz-1">' + lie(false) + '</g>') + '</g>';
       }
-      return '<g transform="translate(' + seg.stay[0] + ',' + seg.stay[1] + ')">' + inner + '</g>';
+      return '<g transform="translate(' + (seg.stay[0] + dx) + ',' + seg.stay[1] + ')">' + inner + '</g>';
     }
-    // Andando (o volando) de un sitio a otro: el movimiento sigue aunque se redibuje
-    const fr = moveFrames(cfg.pet, v, seg);
+    const fr = moveFrames(kind, v, seg);
     const left = seg.to[0] < seg.from[0];
-    const w = PET_W[cfg.pet] || 14;
     const frames = fr.length === 4
       ? fr.map(function (f, i) { return '<g class="pw4 pw4-' + i + '">' + f + '</g>'; }).join('')
       : '<g class="pw-0">' + fr[0] + '</g><g class="pw-1">' + fr[1] + '</g>';
-    const body = left ? '<g transform="translate(' + w + ',0) scale(-1,1)">' + frames + '</g>' : frames;
-    const style = '--x0:' + seg.from[0] + 'px;--y0:' + seg.from[1] + 'px;--x1:' + seg.to[0] + 'px;--y1:' + seg.to[1] + 'px;' +
+    const body = grow(left ? '<g transform="translate(' + w + ',0) scale(-1,1)">' + frames + '</g>' : frames);
+    const style = '--x0:' + (seg.from[0] + dx) + 'px;--y0:' + seg.from[1] + 'px;--x1:' + (seg.to[0] + dx) + 'px;--y1:' + seg.to[1] + 'px;' +
       'animation-duration:' + seg.d + 's;animation-delay:-' + st.el.toFixed(2) + 's';
     return '<g class="pet-move' + (seg.fly ? ' pet-move--fly' : '') + '" style="' + style + '">' + body + '</g>';
   }
@@ -1115,7 +1161,7 @@
       if (roomView) {
         // Corona para quien va ganando el duelo de la semana
     const lead = global.Coop && Coop.active() ? Coop.duel().leader : '';
-    const petTag = function (c) { return c && c.pet && c.petName ? ' · ' + ({ gato: '🐈', perro: '🐕', buho: '🦉' }[c.pet] || '') + ' ' + c.petName : ''; };
+    const petTag = function (c) { return Scene.petsOf(c).filter(function (p) { return p.name; }).map(function (p) { return ' · ' + ({ gato: '🐈', perro: '🐕', buho: '🦉' }[p.kind] || '') + ' ' + p.name; }).join(''); };
     const list = [Object.assign({ cfg: myCfg, deco: Rooms.config(), weather: global.Weather ? Weather.current() : null, name: 'Tú' + (lead === 'me' ? ' 👑' : '') + petTag(myCfg) }, myRoomMode)];
         if (ps) list.push(Object.assign({ cfg: Object.assign({}, ps.avatar, { tired: ps.tired || 0 }), mess: ps.tired || 0, deco: ps.roomDeco, weather: ps.weather && ps.weather.k ? ps.weather : null, name: (peer.name || 'Pareja') + (lead === 'peer' ? ' 👑' : '') + petTag(ps.avatar), away: !peerMe.session && !fx && !peerEnter, fx: fx }, peerRoomMode));
         Rooms.render(rooms, list);

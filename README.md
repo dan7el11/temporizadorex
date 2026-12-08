@@ -460,6 +460,11 @@ El temporizador no te ata a lo planeado:
   come en la mesa. 😴 *Siesta*: echa una cabezada sobre el libro. 👀 *Descanso visual*: mira por la
   ventana. 🚶 *Paseo* o *Recado*: ha salido. Hay descansos nuevos en la biblioteca (Café, Ejercicio,
   Meditar, Merienda, Siesta y Paseo) y más opciones en «Descanso largo».
+- **Varias mascotas a la vez** 🐾: cada una con su especie (gato, perro o búho), su raza, su nombre y sus
+  complementos. **Llegan de cachorro y crecen**: cachorro la primera semana, joven hasta las tres y luego
+  adulto (se ven más pequeñas y el editor dice cuánto les falta). La primera es gratis; para cada
+  mascota más hay que comprar **otro plato de comida** en la tienda (pestaña Mascotas), y los platos
+  aparecen en el suelo del cuarto. Cada una sigue su propio horario de paseos.
 - **Perfil de cada avatar**: de lado (la escoba, el vuelo y los paseos del descanso) la cabeza es redonda,
   con frente, nariz, labios, barbilla, ojo grande con brillo, ceja y oreja; y cada avatar lleva
   su peinado: melenas, ondas, rizos, afro, coleta, moño, trenzas, bob, pixie, tupé, pinchos, rapado…
@@ -568,17 +573,20 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
   enmarcada, trofeo para la mesa y camiseta de la banda para la mascota.
 - **Haikyuu** 🏐: camiseta de vóley negra y naranja con el 10, balón de vóley, estandarte «¡Vuela!»
   con el cuervo y la camiseta del 10 enmarcada.
-- **El Señor de los Anillos** 💍: capa élfica con el broche de hoja, el anillo único en su cojín (para
-  la mesa, con un brillo que va y viene), mapa de la Tierra Media y una espada élfica que brilla azul.
+- **El Señor de los Anillos** 💍: capa élfica con el broche de hoja, el anillo único en su cojín, mapa de la
+  Tierra Media, espada élfica que brilla azul, frasco con la luz de una estrella (palpita en la mesa),
+  bastón del mago y la puerta élfica, que de noche se ilumina.
 - **Cuartos famosos** 🏠: cambian todo el fondo del cuarto (pared, suelo, ventana y lo fijo), con tus
   objetos encima. Se cambian en *Tu cuarto → Cuarto*. **Cuarto con tragaluz** (Hey Arnold!: tejado
   inclinado de cristal con el cielo y el clima reales, paredes azul violeta, sofá cama azul con la manta
   a cuadros, equipo de música y el mando en la pared), **agujero hobbit**, **gimnasio de vóley** y
   **sala común del castillo**.
-- **Friends** ☕: **apartamento de Mónica** (paredes moradas, puerta con el marco dorado de la mirilla,
-  cocina blanca) y **la cafetería del sofá naranja** (ladrillo, letrero de la taza, lámparas colgantes);
-  y para cualquier cuarto: marco amarillo de la mirilla, taza gigante de la cafetería y pingüino de
-  peluche.
+- **Friends** ☕: **apartamento de Mónica** (paredes moradas con molduras, ventanal de cuarterones con la
+  barandilla del balcón, cocina blanca con remate turquesa y cazuelas colgadas, nevera con imanes y la
+  puerta con el marco dorado de la mirilla) y **la cafetería del sofá naranja** (rótulo con su nombre,
+  barra con cafetera, pizarra del menú, lámparas de luz cálida, sofá capitoné con mesita y tazas); y
+  para cualquier cuarto: marco de la mirilla, taza gigante, pingüino de peluche, futbolín y el pollito y
+  el pato, que pasean por el suelo.
 - **Series de médicos** 🩺: **despacho del diagnóstico** (paredes de cristal, pizarra del diagnóstico
   diferencial con el lupus rodeado, guitarra roja), pelota gigante roja y gris, guitarra roja y el perro
   disecado del conserje.

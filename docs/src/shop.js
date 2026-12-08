@@ -26,7 +26,8 @@
     ['medicas', 'Series de médicos', '🩺'],
     ['cuartos', 'Cuartos famosos', '🏠'],
     ['peinados', 'Peinados famosos', '💇'],
-    ['deco', 'Decoración', '🪴']
+    ['deco', 'Decoración', '🪴'],
+    ['mascotas', 'Mascotas', '🐾']
   ];
 
   /*
@@ -83,6 +84,9 @@
     { id: 'shop:room-anillo', theme: 'lotr', kind: 'room', room: 'anillo', name: 'El anillo único', icon: '💍', price: 400, desc: 'En su cojín de terciopelo, sobre la mesa auxiliar. A veces brilla solo…' },
     { id: 'shop:room-mapatm', theme: 'lotr', kind: 'room', room: 'mapatm', name: 'Mapa de la Tierra Media', icon: '🗺️', price: 350, desc: 'Montañas, el río, el bosque y el volcán al este. Ocupa el sitio del póster.' },
     { id: 'shop:room-espada', theme: 'lotr', kind: 'room', room: 'espada', name: 'Espada élfica que brilla', icon: '🗡️', price: 350, desc: 'Colgada en la pared; su hoja brilla en azul de vez en cuando. Ocupa el sitio del diploma.' },
+    { id: 'shop:room-frasco', theme: 'lotr', kind: 'room', room: 'frasco', name: 'Frasco con la luz de una estrella', icon: '✨', price: 300, desc: 'Una luz para los lugares oscuros, cuando todas las demás se apagan. Palpita en tu mesa auxiliar.' },
+    { id: 'shop:room-baston', theme: 'lotr', kind: 'room', room: 'baston', name: 'Bastón del mago', icon: '🪄', price: 300, desc: 'Madera retorcida con una piedra que brilla, apoyado junto a la mesa.' },
+    { id: 'shop:room-puertaelfica', theme: 'lotr', kind: 'room', room: 'puertaelfica', name: 'Puerta élfica', icon: '🌙', price: 400, desc: 'Piedra gris con el árbol y las estrellas: de noche se ilumina. Ocupa el sitio del póster.' },
     // Cuartos famosos (cambian todo el fondo del cuarto)
     { id: 'shop:skin-arnold', theme: 'cuartos', kind: 'skin', skin: 'arnold', name: 'Cuarto con tragaluz', icon: '🌆', price: 900, desc: 'El de Hey Arnold!: el tejado inclinado todo de cristal (con el cielo y el clima de verdad), paredes azul violeta, el sofá cama azul con la manta a cuadros, el equipo de música y el mando en la pared.' },
     // Friends
@@ -91,6 +95,8 @@
     { id: 'shop:room-mirilla', theme: 'friends', kind: 'room', room: 'mirilla', name: 'Marco amarillo de la mirilla', icon: '🟡', price: 300, desc: 'Un trozo de puerta morada con el marco dorado ovalado. Ocupa el sitio del diploma.' },
     { id: 'shop:room-tazaperk', theme: 'friends', kind: 'room', room: 'tazaperk', name: 'Taza gigante de la cafetería', icon: '☕', price: 200, desc: 'Blanca con la franja verde, humeando en tu mesa auxiliar.' },
     { id: 'shop:room-hugsy', theme: 'friends', kind: 'room', room: 'hugsy', name: 'Pingüino de peluche', icon: '🐧', price: 250, desc: 'El compañero de cama que nadie te puede quitar. Para la mesa auxiliar.' },
+    { id: 'shop:room-futbolin', theme: 'friends', kind: 'room', room: 'futbolin', name: 'Futbolín', icon: '⚽', price: 350, desc: 'El de los chicos, con el campo verde y los jugadores rojos y azules. En el suelo, delante de la mesa.' },
+    { id: 'shop:room-patopollito', theme: 'friends', kind: 'room', room: 'patopollito', name: 'El pollito y el pato', icon: '🐥', price: 400, desc: 'Los compañeros de piso más famosos: pasean por el suelo del cuarto.' },
     // Series de médicos
     { id: 'shop:skin-house', theme: 'medicas', kind: 'skin', skin: 'house', name: 'Despacho del diagnóstico', icon: '🩺', price: 950, desc: 'Paredes de cristal con el pasillo detrás, la pizarra del diagnóstico diferencial (con el lupus rodeado) y la guitarra roja.' },
     { id: 'shop:room-bola', theme: 'medicas', kind: 'room', room: 'bola', name: 'Pelota gigante roja y gris', icon: '🔴', price: 250, desc: 'La que se lanza contra la pared para pensar el diagnóstico. En el suelo, a la izquierda.' },
@@ -108,6 +114,10 @@
     { id: 'shop:hair-beatles', theme: 'peinados', kind: 'avatar', key: 'style', val: 'beatles', name: 'Flequillo casco', icon: '🎵', price: 350, desc: 'El corte de los Beatles en 1964: casco con flequillo hasta las cejas y las orejas tapadas.' },
     { id: 'shop:hair-goku', theme: 'peinados', kind: 'avatar', key: 'style', val: 'goku', name: 'Pinchos de guerrero', icon: '🐉', price: 450, desc: 'Pinchos enormes en todas direcciones y tres mechones sobre la frente, como Goku.' },
     { id: 'shop:hair-mullet', theme: 'peinados', kind: 'avatar', key: 'style', val: 'mullet', name: 'Mullet ochentero', icon: '🕺', price: 300, desc: 'Corto por delante, fiesta por detrás: el de MacGyver y los 80.' },
+    // Mascotas: cada plato de comida es una mascota más (la primera es gratis)
+    { id: 'shop:bowl-2', theme: 'mascotas', kind: 'bowl', name: 'Segundo plato de comida', icon: '🥣', price: 500, desc: 'Con otro plato puedes adoptar una segunda mascota (perro, gato o búho), con su nombre y su raza. Llega de cachorro y crece.' },
+    { id: 'shop:bowl-3', theme: 'mascotas', kind: 'bowl', name: 'Tercer plato de comida', icon: '🥣', price: 800, desc: 'Una tercera mascota en casa.' },
+    { id: 'shop:bowl-4', theme: 'mascotas', kind: 'bowl', name: 'Cuarto plato de comida', icon: '🥣', price: 1200, desc: 'La casa llena: una cuarta mascota.' },
     // Decoración general: plantas
     { id: 'shop:deco-monstera', theme: 'deco', kind: 'room', room: 'monstera', name: 'Monstera', icon: '🌿', price: 300, desc: 'Hojas grandes con sus cortes característicos, en maceta blanca. Va en el rincón de la planta.' },
     { id: 'shop:deco-kentia', theme: 'deco', kind: 'room', room: 'kentia', name: 'Palmera kentia', icon: '🌴', price: 300, desc: 'Hojas largas que se arquean, en maceta gris. Va en el rincón de la planta.' },
@@ -239,7 +249,8 @@
     const a = avatarCfg();
     if (it.kind === 'room') return Rooms.config().items.indexOf(it.room) >= 0;
     if (it.kind === 'skin') return Rooms.config().skin === it.skin;
-    if (it.kind === 'pet') return a.petSweater === it.val;
+    if (it.kind === 'pet') { const ps = Scene.petsOf(a); return !!ps[0] && ps[0].sweater === it.val; }
+    if (it.kind === 'bowl') return Shop.owns(it.id);
     if (it.outfit) return a.outfit === outfitIndex(it.outfit);
     if (it.key === 'scarf' && it.id === 'shop:scarf-casas') return ['casa', 'leon', 'serpiente', 'aguila', 'tejon'].indexOf(a.scarf) >= 0;
     return a[it.key] === it.val;
@@ -247,6 +258,7 @@
   /** Pone o quita el objeto. Devuelve false si no se puede (p. ej. sin mascota). */
   Shop.toggle = function (it) {
     const on = Shop.wearing(it);
+    if (it.kind === 'bowl') { UI.toast('🥣 Ya puedes adoptar otra mascota: Ajustes → Avatar → Mascotas'); return true; }
     if (it.kind === 'skin') {
       const r = Rooms.config();
       r.skin = on ? '' : it.skin;
@@ -262,8 +274,10 @@
       const a = avatarCfg();
       if (!a.sex) { UI.toast('Primero crea tu avatar'); return false; }
       if (it.kind === 'pet') {
-        if (!a.pet) { UI.toast('🐾 Primero elige una mascota en tu avatar'); return false; }
-        a.petSweater = on ? '' : it.val;
+        const ps = Scene.petsOf(a).map(function (x) { return Object.assign({}, x); });
+        if (!ps.length) { UI.toast('🐾 Primero adopta una mascota en tu avatar'); return false; }
+        ps[0].sweater = on ? '' : it.val;
+        a.pets = ps; a.petSweater = ps[0].sweater;
       } else if (it.outfit) {
         a.outfit = on ? 0 : outfitIndex(it.outfit);
       } else if (it.key === 'style') {
@@ -288,7 +302,7 @@
     save(s);
     if (global.Sound && Sound.mission) { try { Sound.mission(); } catch (e) { /* noop */ } }
     UI.toast(it.icon + ' ¡' + it.name + ' es tuyo!');
-    if (it.kind !== 'pet' || (Store.data.settings.avatar || {}).pet) Shop.toggle(it);   // y te lo pones (o usas el cuarto)
+    if (it.kind !== 'pet' || Scene.petsOf(Store.data.settings.avatar || {}).length) Shop.toggle(it);   // y te lo pones (o usas el cuarto)
     return true;
   };
 
@@ -299,8 +313,11 @@
       box.innerHTML = Rooms.itemSvg(it.room, 84);
       return box;
     }
+    if (it.kind === 'bowl') {
+      box.innerHTML = '<svg viewBox="0 0 12 8" width="64" height="43" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="4" fill="#e05a72"/><rect x="2" y="7" width="8" height="1" fill="#9a2f45"/><rect x="2" y="2" width="8" height="1" fill="#a0673a"/><rect x="3" y="1" width="2" height="1" fill="#c4893f"/><rect x="6" y="1" width="2" height="1" fill="#8a5a34"/></svg>';
+      return box;
+    }
     if (it.kind === 'skin') {
-      box.innerHTML = Rooms.skinSvg(it.skin, 120);
       box.classList.add('shop-card__art--wide');
       return box;
     }
@@ -352,6 +369,7 @@
    */
   Shop.open = function (opts) {
     const o = opts || {};
+    if (o.theme) lastTheme = o.theme;
     state();
     UI.modal({
       title: '🛍️ Tienda',
@@ -386,7 +404,7 @@
             const on = mine && Shop.wearing(it);
             const can = Shop.points() >= it.price;
             const btn = mine
-              ? U.el('button', { class: 'btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary'), type: 'button', text: on ? 'Quitar' : it.kind === 'room' ? 'Poner en el cuarto' : it.kind === 'skin' ? 'Usar este cuarto' : 'Ponérmelo',
+              ? U.el('button', { class: 'btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary'), type: 'button', text: it.kind === 'bowl' ? '🐾 Adoptar' : on ? 'Quitar' : it.kind === 'room' ? 'Poner en el cuarto' : it.kind === 'skin' ? 'Usar este cuarto' : 'Ponérmelo',
                 onclick: function () { if (Shop.toggle(it)) { paint(); if (o.onChange) o.onChange(); } } })
               : U.el('button', { class: 'btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost'), type: 'button', text: 'Comprar · ' + it.price.toLocaleString('es-ES') + ' 🪙',
                 'aria-disabled': can ? 'false' : 'true',
@@ -396,7 +414,7 @@
               U.el('div', { class: 'shop-card__body' }, [
                 U.el('strong', { text: it.icon + ' ' + it.name }),
                 U.el('small', { text: it.desc }),
-                U.el('span', { class: 'shop-card__tag', text: mine ? (on ? '✓ Puesto' : 'Es tuyo') : (it.kind === 'room' ? 'Cuarto' : it.kind === 'skin' ? 'Cuarto entero' : it.kind === 'pet' ? 'Mascota' : 'Avatar') })
+                U.el('span', { class: 'shop-card__tag', text: mine ? (it.kind === 'bowl' ? 'Es tuyo' : on ? '✓ Puesto' : 'Es tuyo') : (it.kind === 'room' ? 'Cuarto' : it.kind === 'skin' ? 'Cuarto entero' : it.kind === 'pet' || it.kind === 'bowl' ? 'Mascota' : 'Avatar') })
               ]),
               btn
             ]));
