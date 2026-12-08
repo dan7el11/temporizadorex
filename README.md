@@ -571,10 +571,17 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
 - **El Señor de los Anillos** 💍: capa élfica con el broche de hoja, el anillo único en su cojín (para
   la mesa, con un brillo que va y viene), mapa de la Tierra Media y una espada élfica que brilla azul.
 - **Cuartos famosos** 🏠: cambian todo el fondo del cuarto (pared, suelo, ventana y lo fijo), con tus
-  objetos encima: **cuarto con tragaluz** (inspirado en Hey Arnold!: techo de cristal con el cielo y
-  el clima de verdad, sofá rojo), **agujero hobbit** (vigas en arco, ventana redonda y la puerta verde
-  redonda), **gimnasio de vóley** (ventanas altas, marcador y la pista) y **sala común del castillo**
-  (paredes rojas y doradas, ventana en arco y chimenea encendida). Se cambian en *Tu cuarto → Cuarto*.
+  objetos encima. Se cambian en *Tu cuarto → Cuarto*. **Cuarto con tragaluz** (Hey Arnold!: tejado
+  inclinado de cristal con el cielo y el clima reales, paredes azul violeta, sofá cama azul con la manta
+  a cuadros, equipo de música y el mando en la pared), **agujero hobbit**, **gimnasio de vóley** y
+  **sala común del castillo**.
+- **Friends** ☕: **apartamento de Mónica** (paredes moradas, puerta con el marco dorado de la mirilla,
+  cocina blanca) y **la cafetería del sofá naranja** (ladrillo, letrero de la taza, lámparas colgantes);
+  y para cualquier cuarto: marco amarillo de la mirilla, taza gigante de la cafetería y pingüino de
+  peluche.
+- **Series de médicos** 🩺: **despacho del diagnóstico** (paredes de cristal, pizarra del diagnóstico
+  diferencial con el lupus rodeado, guitarra roja), pelota gigante roja y gris, guitarra roja y el perro
+  disecado del conserje.
 - **Peinados famosos** 💇 (para cualquiera, de frente y de perfil): The Rachel (Friends), dos moños de
   princesa (Leia), bob con flequillo recto (Mia Wallace), rizos de diva (Marilyn), tupé del rey del rock
   (Elvis), flequillo casco (Beatles), pinchos de guerrero (Goku) y mullet ochentero. Al quitarlo vuelve

@@ -22,6 +22,8 @@
     ['river', 'River Plate', '⚽'],
     ['haikyuu', 'Haikyuu', '🏐'],
     ['lotr', 'El Señor de los Anillos', '💍'],
+    ['friends', 'Friends', '☕'],
+    ['medicas', 'Series de médicos', '🩺'],
     ['cuartos', 'Cuartos famosos', '🏠'],
     ['peinados', 'Peinados famosos', '💇'],
     ['deco', 'Decoración', '🪴']
@@ -82,7 +84,18 @@
     { id: 'shop:room-mapatm', theme: 'lotr', kind: 'room', room: 'mapatm', name: 'Mapa de la Tierra Media', icon: '🗺️', price: 350, desc: 'Montañas, el río, el bosque y el volcán al este. Ocupa el sitio del póster.' },
     { id: 'shop:room-espada', theme: 'lotr', kind: 'room', room: 'espada', name: 'Espada élfica que brilla', icon: '🗡️', price: 350, desc: 'Colgada en la pared; su hoja brilla en azul de vez en cuando. Ocupa el sitio del diploma.' },
     // Cuartos famosos (cambian todo el fondo del cuarto)
-    { id: 'shop:skin-arnold', theme: 'cuartos', kind: 'skin', skin: 'arnold', name: 'Cuarto con tragaluz', icon: '🌆', price: 900, desc: 'Inspirado en el de Hey Arnold!: todo el techo de cristal (con el cielo y el clima de verdad), paredes de madera rojiza, el sofá rojo y los altavoces.' },
+    { id: 'shop:skin-arnold', theme: 'cuartos', kind: 'skin', skin: 'arnold', name: 'Cuarto con tragaluz', icon: '🌆', price: 900, desc: 'El de Hey Arnold!: el tejado inclinado todo de cristal (con el cielo y el clima de verdad), paredes azul violeta, el sofá cama azul con la manta a cuadros, el equipo de música y el mando en la pared.' },
+    // Friends
+    { id: 'shop:skin-monica', theme: 'friends', kind: 'skin', skin: 'monica', name: 'Apartamento de Mónica', icon: '🟣', price: 950, desc: 'Paredes moradas, la puerta morada con el marco dorado de la mirilla, la cocina blanca y la ventana del balcón.' },
+    { id: 'shop:skin-centralperk', theme: 'friends', kind: 'skin', skin: 'centralperk', name: 'La cafetería del sofá naranja', icon: '🛋️', price: 950, desc: 'Ladrillo visto, el letrero con la taza, lámparas colgantes y el sofá naranja de terciopelo.' },
+    { id: 'shop:room-mirilla', theme: 'friends', kind: 'room', room: 'mirilla', name: 'Marco amarillo de la mirilla', icon: '🟡', price: 300, desc: 'Un trozo de puerta morada con el marco dorado ovalado. Ocupa el sitio del diploma.' },
+    { id: 'shop:room-tazaperk', theme: 'friends', kind: 'room', room: 'tazaperk', name: 'Taza gigante de la cafetería', icon: '☕', price: 200, desc: 'Blanca con la franja verde, humeando en tu mesa auxiliar.' },
+    { id: 'shop:room-hugsy', theme: 'friends', kind: 'room', room: 'hugsy', name: 'Pingüino de peluche', icon: '🐧', price: 250, desc: 'El compañero de cama que nadie te puede quitar. Para la mesa auxiliar.' },
+    // Series de médicos
+    { id: 'shop:skin-house', theme: 'medicas', kind: 'skin', skin: 'house', name: 'Despacho del diagnóstico', icon: '🩺', price: 950, desc: 'Paredes de cristal con el pasillo detrás, la pizarra del diagnóstico diferencial (con el lupus rodeado) y la guitarra roja.' },
+    { id: 'shop:room-bola', theme: 'medicas', kind: 'room', room: 'bola', name: 'Pelota gigante roja y gris', icon: '🔴', price: 250, desc: 'La que se lanza contra la pared para pensar el diagnóstico. En el suelo, a la izquierda.' },
+    { id: 'shop:room-guitarra', theme: 'medicas', kind: 'room', room: 'guitarra', name: 'Guitarra roja', icon: '🎸', price: 300, desc: 'Eléctrica, apoyada en la pared junto a la mesa auxiliar.' },
+    { id: 'shop:room-rowdy', theme: 'medicas', kind: 'room', room: 'rowdy', name: 'Perro disecado del conserje', icon: '🐕', price: 300, desc: 'Dorado, sentado y muy tieso, como en Scrubs. En el suelo, delante de la mesa.' },
     { id: 'shop:skin-bolson', theme: 'cuartos', kind: 'skin', skin: 'bolson', name: 'Agujero hobbit', icon: '🚪', price: 900, desc: 'Como Bolsón Cerrado: techo de vigas en arco, ventana redonda y la gran puerta verde con el pomo en el centro.' },
     { id: 'shop:skin-gimnasio', theme: 'cuartos', kind: 'skin', skin: 'gimnasio', name: 'Gimnasio de vóley', icon: '🏐', price: 800, desc: 'Como el de Haikyuu!!: ventanas altas, zócalo de madera, marcador y la pista con sus líneas.' },
     { id: 'shop:skin-sala', theme: 'cuartos', kind: 'skin', skin: 'sala', name: 'Sala común del castillo', icon: '🏰', price: 850, desc: 'Paredes rojas con remates dorados, ventana en arco, chimenea encendida y alfombra roja.' },
