@@ -86,7 +86,7 @@
     { id: 'shop:room-espada', theme: 'lotr', kind: 'room', room: 'espada', name: 'Espada élfica que brilla', icon: '🗡️', price: 350, desc: 'Colgada en la pared; su hoja brilla en azul de vez en cuando. Ocupa el sitio del diploma.' },
     { id: 'shop:room-frasco', theme: 'lotr', kind: 'room', room: 'frasco', name: 'Frasco con la luz de una estrella', icon: '✨', price: 300, desc: 'Una luz para los lugares oscuros, cuando todas las demás se apagan. Palpita en tu mesa auxiliar.' },
     { id: 'shop:room-baston', theme: 'lotr', kind: 'room', room: 'baston', name: 'Bastón del mago', icon: '🪄', price: 300, desc: 'Madera retorcida con una piedra que brilla, apoyado junto a la mesa.' },
-    { id: 'shop:room-puertaelfica', theme: 'lotr', kind: 'room', room: 'puertaelfica', name: 'Puerta élfica', icon: '🌙', price: 400, desc: 'Piedra gris con el árbol y las estrellas: de noche se ilumina. Ocupa el sitio del póster.' },
+    { id: 'shop:room-puertaelfica', theme: 'lotr', kind: 'room', room: 'puertaelfica', name: 'Puerta de Moria', icon: '🚪', price: 500, desc: 'La puerta de tu cuarto pasa a ser la de las minas: piedra gris con los árboles, el arco, la corona de siete estrellas y la estrella en el centro, en mithril que se enciende de noche. Al llegar a estudiar entras por ella. Va en la pared, en el sitio del diploma.' },
     // Cuartos famosos (cambian todo el fondo del cuarto)
     { id: 'shop:skin-arnold', theme: 'cuartos', kind: 'skin', skin: 'arnold', name: 'Cuarto con tragaluz', icon: '🌆', price: 900, desc: 'El de Hey Arnold!: el tejado inclinado todo de cristal (con el cielo y el clima de verdad), paredes azul violeta, el sofá cama azul con la manta a cuadros, el equipo de música y el mando en la pared.' },
     // Friends
@@ -363,13 +363,30 @@
 
   /* ── La tienda ──────────────────────────────────────────── */
   let lastTheme = 'oyp';
+  let lastSection = 'colecciones';
+  let lastFilter = 'all';
+  // Secciones de la tienda: colecciones (por saga o serie) y lo general
+  Shop.SECTIONS = [
+    ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados'], ['deco', '🪴 Plantas'], ['mascotas', '🐾 Mascotas']
+  ];
+  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'medicas'];
+  function sectionItems(sec, theme) {
+    if (sec === 'colecciones') return Shop.ITEMS.filter(function (x) { return x.theme === theme; });
+    if (sec === 'cuartos') return Shop.ITEMS.filter(function (x) { return x.kind === 'skin'; });
+    if (sec === 'mascotas') return Shop.ITEMS.filter(function (x) { return x.theme === 'mascotas' || x.kind === 'pet'; });
+    return Shop.ITEMS.filter(function (x) { return x.theme === sec; });
+  }
+  const KIND_GROUPS = [['skin', '🏠 Cuarto entero'], ['avatar', '👤 Para tu avatar'], ['room', '🪑 Para tu cuarto'], ['bowl', '🥣 Platos (una mascota más cada uno)'], ['pet', '🐾 Para tu mascota']];
   /**
    * Abre la tienda. opts.onChange: se llama tras comprar o ponerse algo (para
    * que el editor que la abrió recoja los cambios).
    */
   Shop.open = function (opts) {
     const o = opts || {};
-    if (o.theme) lastTheme = o.theme;
+    if (o.theme) {
+      if (COLLECTIONS.indexOf(o.theme) >= 0) { lastSection = 'colecciones'; lastTheme = o.theme; }
+      else lastSection = Shop.SECTIONS.some(function (x) { return x[0] === o.theme; }) ? o.theme : lastSection;
+    }
     state();
     UI.modal({
       title: '🛍️ Tienda',
@@ -377,7 +394,7 @@
       build: function () {
         const wrap = U.el('div', { class: 'shop' });
         const head = U.el('div', { class: 'shop__head' });
-        const tabs = U.el('div', { class: 'chips shop__tabs', role: 'tablist' });
+        const tabs = U.el('div', { class: 'shop__tabs' });
         const grid = U.el('div', { class: 'shop__grid' });
         wrap.appendChild(head); wrap.appendChild(tabs); wrap.appendChild(grid);
 
@@ -390,16 +407,43 @@
             : '1 moneda por cada 2 puntos de experiencia' + (s.since ? ' que ganes desde el ' + U.fmtDate(new Date(s.since + 'T12:00').getTime()) + ' (la experiencia de antes no cuenta)' : '') + '. Llevas ' +
               Math.floor(s.earned || 0).toLocaleString('es-ES') + ' ganadas' + (s.lost ? ' y ' + s.lost.toLocaleString('es-ES') + ' perdidas por quedarte sin vidas' : '') + '. Quedarte sin vidas cuesta ' + Shop.KO_COST + ' monedas.' }));
           U.clear(tabs);
-          Shop.THEMES.forEach(function (t) {
-            const n = Shop.ITEMS.filter(function (x) { return x.theme === t[0]; });
+          // Secciones
+          const nav = U.el('div', { class: 'shop__nav', role: 'tablist' });
+          Shop.SECTIONS.forEach(function (t) {
+            const n = t[0] === 'colecciones' ? Shop.ITEMS.filter(function (x) { return COLLECTIONS.indexOf(x.theme) >= 0; }) : sectionItems(t[0]);
             const have = n.filter(function (x) { return Shop.owns(x.id); }).length;
-            tabs.appendChild(U.el('button', { class: 'chip' + (lastTheme === t[0] ? ' is-active' : ''), type: 'button', role: 'tab',
-              'aria-selected': lastTheme === t[0] ? 'true' : 'false', text: t[2] + ' ' + t[1] + ' · ' + have + '/' + n.length,
-              onclick: function () { lastTheme = t[0]; paint(); } }));
+            nav.appendChild(U.el('button', { class: 'shop__sec' + (lastSection === t[0] ? ' is-active' : ''), type: 'button', role: 'tab', 'aria-selected': lastSection === t[0] ? 'true' : 'false',
+              onclick: function () { lastSection = t[0]; paint(); } }, [U.el('span', { text: t[1] }), U.el('small', { text: have + '/' + n.length })]));
           });
+          tabs.appendChild(nav);
+          // Colecciones: una fila con cada saga o serie
+          if (lastSection === 'colecciones') {
+            const sub = U.el('div', { class: 'chips shop__sub' });
+            Shop.THEMES.filter(function (t) { return COLLECTIONS.indexOf(t[0]) >= 0; }).forEach(function (t) {
+              const n = sectionItems('colecciones', t[0]);
+              const have = n.filter(function (x) { return Shop.owns(x.id); }).length;
+              sub.appendChild(U.el('button', { class: 'chip' + (lastTheme === t[0] ? ' is-active' : ''), type: 'button',
+                text: t[2] + ' ' + t[1] + (have ? ' · ' + have + '/' + n.length : ''), onclick: function () { lastTheme = t[0]; paint(); } }));
+            });
+            tabs.appendChild(sub);
+          }
+          // Filtro
+          const filt = U.el('div', { class: 'chips shop__filter' });
+          [['all', 'Todo'], ['buy', 'Por comprar'], ['mine', 'Lo mío']].forEach(function (f) {
+            filt.appendChild(U.el('button', { class: 'chip chip--sm' + (lastFilter === f[0] ? ' is-active' : ''), type: 'button', text: f[1], onclick: function () { lastFilter = f[0]; paint(); } }));
+          });
+          tabs.appendChild(filt);
           U.clear(grid);
-          if (lastTheme === 'hp') grid.appendChild(houseCard());
-          Shop.ITEMS.filter(function (x) { return x.theme === lastTheme; }).forEach(function (it) {
+          if (lastSection === 'colecciones' && lastTheme === 'hp') grid.appendChild(houseCard());
+          const list = sectionItems(lastSection, lastTheme).filter(function (x) {
+            return lastFilter === 'all' || (lastFilter === 'mine' ? Shop.owns(x.id) : !Shop.owns(x.id));
+          });
+          if (!list.length) grid.appendChild(U.el('p', { class: 'shop__empty', text: lastFilter === 'mine' ? 'Aún no tienes nada de aquí.' : '¡Ya lo tienes todo!' }));
+          KIND_GROUPS.forEach(function (g) {
+            const items = list.filter(function (x) { return x.kind === g[0]; });
+            if (!items.length) return;
+            grid.appendChild(U.el('p', { class: 'shop__group', text: g[1] }));
+            items.forEach(function (it) {
             const mine = Shop.owns(it.id);
             const on = mine && Shop.wearing(it);
             const can = Shop.points() >= it.price;
@@ -418,9 +462,9 @@
               ]),
               btn
             ]));
-          });
+          }); });
           // Plantas que se ganan subiendo de nivel (no se compran)
-          if (lastTheme === 'deco') {
+          if (lastSection === 'deco' && lastFilter !== 'buy') {
             grid.appendChild(U.el('p', { class: 'shop__note', text: '🌱 Y estas se ganan subiendo de nivel:' }));
             Shop.LEVEL_DECO.forEach(function (d) {
               const ok = global.Progress ? Progress.unlocked(d[1]) : true;

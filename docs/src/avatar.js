@@ -2040,12 +2040,15 @@
 
   /* ── Editor ─────────────────────────────────────────────── */
   /** Editor sencillo con vista previa. Guarda cada cambio al momento. */
+  let editorTab = 'cara';
   Avatar.editor = function (onChange) {
     // Sin sexo elegido de antemano: lo decide quien lo crea.
     const cfg = Object.assign({ sex: '', skin: 1, hair: 1, eyes: 0, outfit: 0, glasses: false }, Store.data.settings.avatar || {});
     const wrap = U.el('div', { class: 'avatar-editor' });
     const preview = U.el('div', { class: 'avatar-editor__preview' });
     const rows = U.el('div', { class: 'avatar-editor__rows' });
+    const tabsBox = U.el('div', { class: 'avatar-editor__tabs' });
+    wrap.appendChild(tabsBox);
     wrap.appendChild(preview);
     wrap.appendChild(rows);
 
@@ -2238,7 +2241,22 @@
       return row('Mascotas', box);
     }
 
+    // Pestañas del editor (se recuerda la última)
+    const TABS = [['cara', '👤 Cara y pelo'], ['ropa', '👕 Ropa'], ['extras', '🎒 Complementos'], ['mascotas', '🐾 Mascotas'], ['cuarto', '🏠 Cuarto']];
+    function tabBar() {
+      const bar = U.el('div', { class: 'ed-tabs', role: 'tablist' });
+      TABS.forEach(function (t) {
+        bar.appendChild(U.el('button', { class: 'ed-tab' + (editorTab === t[0] ? ' is-active' : ''), type: 'button', role: 'tab', 'aria-selected': editorTab === t[0] ? 'true' : 'false', text: t[1],
+          onclick: function () { editorTab = t[0]; paintAll(); } }));
+      });
+      if (global.Shop) bar.appendChild(U.el('button', { class: 'ed-tab ed-tab--shop', type: 'button', text: '🛍️ Tienda · ' + Shop.points().toLocaleString('es-ES') + ' 🪙',
+        onclick: function () { Shop.open({ onChange: reload }); } }));
+      return bar;
+    }
+    function section(title) { rows.appendChild(U.el('p', { class: 'ed-sec', text: title })); }
+
     function paintAll() {
+      U.clear(tabsBox);
       if (cfg.sex) {
         preview.innerHTML = Avatar.svg(cfg, 'happy', 132);
         preview.className = 'avatar-editor__preview' + Avatar.bgClass(cfg);
@@ -2247,71 +2265,81 @@
         preview.appendChild(U.el('span', { class: 'avatar-editor__empty', text: 'Elige hombre o mujer para empezar' }));
       }
       U.clear(rows);
-      rows.appendChild(row('Avatar', chips([['m', 'Hombre'], ['f', 'Mujer']], 'sex', cfg.sex)));
-      if (!cfg.sex) return;
+      if (!cfg.sex) { rows.appendChild(row('Avatar', chips([['m', 'Hombre'], ['f', 'Mujer']], 'sex', cfg.sex))); return; }
+      tabsBox.appendChild(tabBar());
+      wrap.classList.toggle('is-room', editorTab === 'cuarto');
       const a = normal(cfg);
-      swatchRow('Piel', Avatar.SKINS, 'skin', 'Tono');
-      rows.appendChild(row('Peinado', styleChips(Avatar.stylesFor(cfg.sex), a.style)));
-      swatchRow('Pelo', Avatar.HAIRS, 'hair');
-      swatchRow('Ojos', Avatar.EYES, 'eyes');
-      if (cfg.sex === 'm') rows.appendChild(row('Vello facial', chips(Avatar.FACIAL, 'facial', a.facial)));
-      swatchRow('Ropa', Avatar.OUTFITS, 'outfit');
-      // Personalizar el uniforme (no la ropa temática de la tienda)
-      const rawO = (Avatar.OUTFITS[cfg.outfit] || Avatar.OUTFITS[0])[0];
-      if (!THEMED[rawO]) {
-        const isCoat = rawO === 'coat' || rawO === 'coatname';
-        if (!isCoat) {
-          rows.appendChild(row('Escote', chips(Avatar.NECKS, 'neck', cfg.neck || 'v')));
-          rows.appendChild(row('Ribete', colorChips(Avatar.TRIMS, 'trim')));
-          rows.appendChild(row('Bolsillo', chips(Avatar.POCKETS, 'pocket', cfg.pocket || '')));
-        }
-        rows.appendChild(row('Camiseta debajo', colorChips(Avatar.UNDERS, 'under')));
-        rows.appendChild(row('Pantalón', colorChips(Avatar.PANTS, 'pants')));
-        rows.appendChild(row('Tarjeta', colorChips(Avatar.BADGES, 'badge')));
-      }
-      rows.appendChild(row('Gafas', chips([[false, 'Sin gafas'], [true, 'Con gafas']], 'glasses', !!cfg.glasses)));
-      rows.appendChild(row('Fonendo', chips([[false, '🩺 Con fonendo'], [true, 'Sin fonendo']], 'nosteth', !!cfg.nosteth)));
-      rows.appendChild(row('Accesorios', lockChips([
-        ['hat', 'gorro', '', '🧢 Gorro de quirófano', 'acc:gorro'],
-        ['mask', true, false, '😷 Mascarilla al cuello', 'acc:mascarilla'],
-        ['pin', true, false, '💗 Pin de corazón', 'acc:pin'],
-        ['steth', 'oro', '', '🩺 Fonendo dorado', 'acc:fonendo']
-      ], true)));
-      // Lo comprado en la tienda
       const owned = function (list) { return list.filter(function (o) { return Avatar.unlocked(o[4]); }); };
-      const shopAcc = owned([
-        ['hat', 'bonete', '', '👒 Bonete con lazo', 'shop:hat-bonete'],
-        ['hat', 'mago', '', '🧙 Sombrero de mago', 'shop:hat-mago'],
-        ['hat', 'paja', '', '👒 Sombrero de paja', 'shop:hat-paja'],
-        ['hat', 'copa', '', '🎩 Sombrero de copa', 'shop:hat-copa'],
-        ['roundGlasses', true, false, '👓 Gafas redondas', 'shop:glasses-redondas']
-      ]);
-      if (shopAcc.length) rows.appendChild(row('De la tienda', lockChips(shopAcc, true)));
-      const scarves = owned(Avatar.SCARVES.filter(function (s) { return s[0] === 'casa' || s[0] === 'river'; }).map(function (s) { return ['scarf', s[0], '', '🧣 ' + s[1], s[3]]; }));
-      if (scarves.length) rows.appendChild(row('Bufanda', lockChips(scarves, true)));
-      // Casa del colegio de magia: colores de la bufanda, la corbata, el estandarte y la chompa
-      const hp = ['shop:scarf-casas', 'shop:out-tunica', 'shop:room-estandarte', 'shop:pet-casa'].some(function (id) { return Avatar.unlocked(id); });
-      if (hp) {
-        const hb = U.el('div', { class: 'chips' });
-        Avatar.HOUSES.forEach(function (h) {
-          const on = (cfg.house || 'leon') === h[0];
-          const chip = U.el('button', { class: 'chip chip--house' + (on ? ' is-active' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false',
-            onclick: function () { cfg.house = h[0]; if (/^(leon|serpiente|aguila|tejon)$/.test(cfg.scarf || '')) cfg.scarf = 'casa'; save(); if (global.Rooms && global.Scene) Scene.invalidate(); } });
-          chip.appendChild(U.el('span', { class: 'chip__swatch', style: { background: 'linear-gradient(90deg,' + h[2][0] + ' 50%,' + h[2][1] + ' 50%)' } }));
-          chip.appendChild(document.createTextNode(h[3] + ' ' + h[1]));
-          hb.appendChild(chip);
-        });
-        rows.appendChild(row('Casa', hb));
+      if (editorTab === 'cara') {
+        rows.appendChild(row('Avatar', chips([['m', 'Hombre'], ['f', 'Mujer']], 'sex', cfg.sex)));
+        swatchRow('Piel', Avatar.SKINS, 'skin', 'Tono');
+        swatchRow('Ojos', Avatar.EYES, 'eyes');
+        rows.appendChild(row('Peinado', styleChips(Avatar.stylesFor(cfg.sex), a.style)));
+        swatchRow('Color del pelo', Avatar.HAIRS, 'hair');
+        if (cfg.sex === 'm') rows.appendChild(row('Vello facial', chips(Avatar.FACIAL, 'facial', a.facial)));
+        rows.appendChild(row('Gafas', chips([[false, 'Sin gafas'], [true, 'Con gafas']], 'glasses', !!cfg.glasses)));
+      } else if (editorTab === 'ropa') {
+        swatchRow('Ropa', Avatar.OUTFITS, 'outfit');
+        const rawO = (Avatar.OUTFITS[cfg.outfit] || Avatar.OUTFITS[0])[0];
+        if (!THEMED[rawO]) {
+          section('Detalles del uniforme');
+          const isCoat = rawO === 'coat' || rawO === 'coatname';
+          if (!isCoat) {
+            rows.appendChild(row('Escote', chips(Avatar.NECKS, 'neck', cfg.neck || 'v')));
+            rows.appendChild(row('Ribete', colorChips(Avatar.TRIMS, 'trim')));
+            rows.appendChild(row('Bolsillo', chips(Avatar.POCKETS, 'pocket', cfg.pocket || '')));
+          }
+          rows.appendChild(row('Camiseta debajo', colorChips(Avatar.UNDERS, 'under')));
+          rows.appendChild(row('Pantalón', colorChips(Avatar.PANTS, 'pants')));
+          rows.appendChild(row('Tarjeta', colorChips(Avatar.BADGES, 'badge')));
+        } else rows.appendChild(U.el('p', { class: 'hint', text: 'La ropa de las colecciones no se personaliza: elige un pijama o la bata para cambiar escote, ribete, bolsillo…' }));
+      } else if (editorTab === 'extras') {
+        section('Médico');
+        rows.appendChild(row('Fonendo', chips([[false, '🩺 Con fonendo'], [true, 'Sin fonendo']], 'nosteth', !!cfg.nosteth)));
+        rows.appendChild(row('Accesorios', lockChips([
+          ['hat', 'gorro', '', '🧢 Gorro de quirófano', 'acc:gorro'],
+          ['mask', true, false, '😷 Mascarilla al cuello', 'acc:mascarilla'],
+          ['pin', true, false, '💗 Pin de corazón', 'acc:pin'],
+          ['steth', 'oro', '', '🩺 Fonendo dorado', 'acc:fonendo']
+        ], true)));
+        const shopAcc = owned([
+          ['hat', 'bonete', '', '👒 Bonete con lazo', 'shop:hat-bonete'],
+          ['hat', 'mago', '', '🧙 Sombrero de mago', 'shop:hat-mago'],
+          ['hat', 'paja', '', '👒 Sombrero de paja', 'shop:hat-paja'],
+          ['hat', 'copa', '', '🎩 Sombrero de copa', 'shop:hat-copa'],
+          ['roundGlasses', true, false, '👓 Gafas redondas', 'shop:glasses-redondas']
+        ]);
+        const scarves = owned(Avatar.SCARVES.filter(function (x) { return x[0] === 'casa' || x[0] === 'river'; }).map(function (x) { return ['scarf', x[0], '', '🧣 ' + x[1], x[3]]; }));
+        const hp = ['shop:scarf-casas', 'shop:out-tunica', 'shop:room-estandarte', 'shop:pet-casa'].some(function (id) { return Avatar.unlocked(id); });
+        if (shopAcc.length || scarves.length || hp) section('De la tienda');
+        if (shopAcc.length) rows.appendChild(row('Sombreros y gafas', lockChips(shopAcc, true)));
+        if (scarves.length) rows.appendChild(row('Bufanda', lockChips(scarves, true)));
+        if (hp) {
+          const hb = U.el('div', { class: 'chips' });
+          Avatar.HOUSES.forEach(function (h) {
+            const on = (cfg.house || 'leon') === h[0];
+            const chip = U.el('button', { class: 'chip chip--house' + (on ? ' is-active' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false',
+              onclick: function () { cfg.house = h[0]; if (/^(leon|serpiente|aguila|tejon)$/.test(cfg.scarf || '')) cfg.scarf = 'casa'; save(); if (global.Rooms && global.Scene) Scene.invalidate(); } });
+            chip.appendChild(U.el('span', { class: 'chip__swatch', style: { background: 'linear-gradient(90deg,' + h[2][0] + ' 50%,' + h[2][1] + ' 50%)' } }));
+            chip.appendChild(document.createTextNode(h[3] + ' ' + h[1]));
+            hb.appendChild(chip);
+          });
+          rows.appendChild(row('Casa', hb));
+        }
+        if (!shopAcc.length && !scarves.length && !hp) rows.appendChild(U.el('p', { class: 'hint', text: 'Sombreros, bufandas y gafas especiales: en la 🛍️ tienda.' }));
+        section('Fondo del retrato');
+        rows.appendChild(row('Fondo', lockChips([
+          ['bg', '', '', 'Ninguno'], ['bg', 'biblioteca', '', '📚 Biblioteca', 'bg:biblioteca'], ['bg', 'hospital', '', '🏥 Hospital de noche', 'bg:hospital'], ['bg', 'habitacion', '', '🪟 Habitación', 'bg:habitacion']
+        ])));
+      } else if (editorTab === 'mascotas') {
+        rows.appendChild(petsEditor());
+      } else if (editorTab === 'cuarto') {
+        if (global.Rooms) rows.appendChild(Rooms.editor());
+        if (global.Weather) {
+          rows.appendChild(U.el('h4', { class: 'room-editor__title', text: '🌦️ Clima en tu ventana' }));
+          rows.appendChild(Weather.panel());
+        }
       }
-      if (global.Shop) {
-        rows.appendChild(row('Tienda', U.el('button', { class: 'chip chip--shop', type: 'button', text: '🛍️ Abrir la tienda · ' + Shop.points().toLocaleString('es-ES') + ' 🪙',
-          onclick: function () { Shop.open({ onChange: reload }); } })));
-      }
-      // ── Mascotas: varias a la vez (un plato de comida por mascota) ──
-      rows.appendChild(petsEditor());
-      rows.appendChild(row('Fondo', lockChips([
-        ['bg', '', '', 'Ninguno'], ['bg', 'biblioteca', '', '📚 Biblioteca', 'bg:biblioteca'], ['bg', 'hospital', '', '🏥 Hospital de noche', 'bg:hospital'], ['bg', 'habitacion', '', '🪟 Habitación', 'bg:habitacion']
-      ])));
     }
     /** Tras comprar o ponerse algo en la tienda: recoge lo guardado. */
     function reload() {

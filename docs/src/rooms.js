@@ -46,7 +46,7 @@
     // Friends y series de médicos
     ['mirilla', '🟡 Marco amarillo de la mirilla', 'shop:room-mirilla'], ['tazaperk', '☕ Taza gigante de la cafetería', 'shop:room-tazaperk'], ['hugsy', '🐧 Pingüino de peluche', 'shop:room-hugsy'],
     ['futbolin', '⚽ Futbolín', 'shop:room-futbolin'], ['patopollito', '🐥 El pollito y el pato', 'shop:room-patopollito'],
-    ['frasco', '✨ Frasco con la luz de una estrella', 'shop:room-frasco'], ['baston', '🪄 Bastón del mago', 'shop:room-baston'], ['puertaelfica', '🌙 Puerta élfica', 'shop:room-puertaelfica'],
+    ['frasco', '✨ Frasco con la luz de una estrella', 'shop:room-frasco'], ['baston', '🪄 Bastón del mago', 'shop:room-baston'], ['puertaelfica', '🚪 Puerta de Moria', 'shop:room-puertaelfica'],
     ['bola', '🔴 Pelota gigante roja y gris', 'shop:room-bola'], ['guitarra', '🎸 Guitarra roja', 'shop:room-guitarra'], ['rowdy', '🐕 Perro disecado del conserje', 'shop:room-rowdy']
   ];
   // En la mesa auxiliar caben 3 cosas: al poner una cuarta se quita la más antigua.
@@ -56,7 +56,7 @@
   Rooms.SLOT = { poster: 'a', pemberley: 'a', amanecer: 'a', bandera: 'a', estadio: 'a', diploma: 'b', estandarte: 'b', mapa: 'b', camiseta: 'b',
     // Rincón del suelo (una planta grande) y lado derecho del alféizar
     planta: 'p', monstera: 'p', cactus: 'p', kentia: 'p', ficus: 'p', sansevieria: 'p', olivo: 'p',
-    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'a' };
+    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'b' };
   // Recorte de cada objeto para verlo suelto (en la tienda): [x, y, ancho, alto]
   const BOX = {
     pemberley: [45, 6, 22, 18], amanecer: [44, 3, 22, 27], rosas: [7, 28, 12, 15], escoba: [0, 46, 16, 52], estandarte: [64, 15, 18, 22],
@@ -66,7 +66,7 @@
     sansevieria: [96, 48, 24, 42], olivo: [93, 42, 27, 48], suculentas: [20, 30, 20, 15], orquidea: [21, 21, 18, 24], lavanda: [20, 26, 20, 19],
     potus: [100, 10, 20, 38], voley: [62, 86, 18, 14], vuela: [46, 2, 20, 30], camiseta10: [64, 14, 20, 20], mapatm: [43, 4, 24, 22], espada: [62, 12, 22, 26],
     mirilla: [64, 12, 20, 24], bola: [0, 80, 22, 20], guitarra: [60, 50, 18, 34], rowdy: [0, 78, 20, 22],
-    futbolin: [74, 80, 30, 20], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [43, 2, 24, 30]
+    futbolin: [74, 80, 30, 20], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60]
   };
   Rooms.DESK.forEach(function (id) { BOX[id] = [72, 64, 24, 20]; });
   const DEFAULT = { wall: 0, floor: 0, curtain: 0, skin: '', items: ['estanteria', 'planta', 'reloj'] };
@@ -463,10 +463,13 @@
     return r + '<clipPath id="' + id + '"><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#' + id + ')">' + fx + '</g>';
   }
 
-  function windowArt(curtain, part, flyEl, wx) {
+  function windowArt(curtain, part, flyEl, wx, opts) {
+    const o = opts || {};
+    const F = o.frame || '#f4efe6';
     let r = '';
     // Marco, cristal con el cielo, cruceta y alféizar
-    r += px(5, 7, 34, 34, '#f4efe6') + px(5, 40, 34, 1, '#cfc6b4');
+    if (o.frame) r += px(5, 7, 34, 34, o.frame);
+    else r += px(5, 7, 34, 34, '#f4efe6') + px(5, 40, 34, 1, '#cfc6b4');
     const sid = 'sky' + Math.floor(Math.random() * 1e7);
     r += '<clipPath id="' + sid + '"><rect x="7" y="9" width="30" height="30"/></clipPath><g clip-path="url(#' + sid + ')">' + sky(part, wx) + '</g>';
     // Gotas en el cristal cuando llueve
@@ -478,16 +481,20 @@
     if (flyEl !== undefined) {
       // Llegada en escoba: las dos hojas se abren hacia dentro, pasa y se cierran
       const pane = function (x0, w) {
-        return px(x0, 9, w, 30, '#ffffff', ' opacity=".12"') + px(x0, 9, w, 1, '#f4efe6') + px(x0, 38, w, 1, '#f4efe6') +
-          px(x0, 9, 1, 30, '#f4efe6') + px(x0 + w - 1, 9, 1, 30, '#f4efe6') + px(x0, 23, w, 2, '#f4efe6') +
+        return px(x0, 9, w, 30, '#ffffff', ' opacity=".12"') + px(x0, 9, w, 1, F) + px(x0, 38, w, 1, F) +
+          px(x0, 9, 1, 30, F) + px(x0 + w - 1, 9, 1, 30, F) + px(x0, 23, w, 2, F) +
           px(x0 + 2, 11, 1, 6, '#ffffff', ' opacity=".5"') + px(x0 + 3, 11, 1, 3, '#ffffff', ' opacity=".5"');
       };
       const d = ' style="animation-delay:-' + flyEl.toFixed(2) + 's"';
       r += '<g class="win-pane win-pane--l"' + d + '>' + pane(7, 15) + '</g><g class="win-pane win-pane--r"' + d + '>' + pane(22, 15) + '</g>';
     } else {
-      r += px(21, 9, 2, 30, '#f4efe6') + px(7, 23, 30, 2, '#f4efe6');
+      r += px(21, 9, 2, 30, F) + px(7, 23, 30, 2, F);
+      // Retícula fina (como el tragaluz)
+      if (o.grid) r += px(13, 9, 1, 30, F) + px(29, 9, 1, 30, F) + px(7, 15, 30, 1, F) + px(7, 31, 30, 1, F);
     }
-    r += px(3, 41, 38, 3, '#e8e0d0') + px(3, 43, 38, 1, '#bfb5a2');
+    if (o.frame) r += px(5, 7, 34, 2, F) + px(5, 39, 34, 2, F) + px(5, 7, 2, 34, F) + px(37, 7, 2, 34, F) + px(7, 9, 30, 30, '#ffffff', ' opacity=".05"');
+    r += px(3, 41, 38, 3, o.sill || '#e8e0d0') + px(3, 43, 38, 1, o.sill ? shade(o.sill, -0.3) : '#bfb5a2');
+    if (o.noCurtains) return r;
     // Cortinas con pliegues
     const c = curtain, cd = shade(curtain, -0.25), cl = shade(curtain, 0.18);
     r += px(1, 4, 42, 2, '#8a6a4a');   // barra
@@ -610,7 +617,8 @@
       // Friso de madera
       r += px(0, 50, RW, 2, '#6e4426') + px(0, 52, RW, 17, '#8a5a34');
       for (let x = 0; x < RW; x += 8) r += px(x, 52, 1, 17, '#6e4426');
-      r += windowArt(curtain, part, flyEl, wx);
+      // La ventana sigue el estilo del tragaluz: marco oscuro, retícula fina y sin cortinas
+      r += windowArt(curtain, part, flyEl, wx, { frame: '#2c2a48', grid: true, noCurtains: true, sill: '#4a3a5a' });
       // Equipo de música en la pared, con altavoces y luces
       r += px(48, 34, 26, 10, '#2b2b33') + px(48, 34, 26, 1, '#4a4a56');
       r += px(50, 36, 5, 6, '#55555f') + px(67, 36, 5, 6, '#55555f') + px(51, 37, 3, 4, '#1b1b22') + px(68, 37, 3, 4, '#1b1b22');
@@ -1245,16 +1253,43 @@
     r += '<g class="room-phial">' + px(60, 44, 5, 5, '#bfe6ff', ' opacity=".35"') + '</g>';
     return r;
   };
-  DECO.puertaelfica = function (part) {
-    // Puerta de piedra con el árbol, las estrellas y el arco: brilla de noche
+  DECO.puertaelfica = function (part, ctx) {
+    // Puerta de Moria: piedra gris con el dibujo de mithril (ithildin) que se
+    // enciende con la luz de la luna: dos columnas con árboles, el arco con la
+    // inscripción, la corona de siete estrellas, el yunque y el martillo, y la
+    // estrella en el centro. De día apenas se ve; de noche, brilla.
     const night = part === 'night' || part === 'evening';
-    const line = night ? '#dff1ff' : '#9aa4b4';
-    let r = px(44, 4, 22, 26, '#6b6874') + px(45, 5, 20, 24, '#77747f');
-    for (let a = 0; a <= 20; a++) { const t = Math.PI * (1 - a / 20); r += px(Math.round(55 + Math.cos(t) * 8), Math.round(13 - Math.sin(t) * 7), 1, 1, line); }
-    r += px(47, 13, 1, 15, line) + px(63, 13, 1, 15, line);
-    r += px(55, 16, 1, 11, line) + px(53, 18, 2, 1, line) + px(56, 18, 2, 1, line) + px(52, 20, 2, 1, line) + px(57, 21, 2, 1, line);
-    [[50, 15], [60, 15], [55, 9], [51, 24], [59, 24]].forEach(function (p) { r += px(p[0], p[1], 1, 1, night ? '#ffffff' : '#c0c8d4'); });
-    if (night) r += '<g class="room-phial">' + px(44, 4, 22, 26, '#bfe6ff', ' opacity=".12"') + '</g>';
+    const L = night ? '#e6f3ff' : '#a9b2c2', D = night ? '#9fd0ff' : '#8f98a8';
+    const X = 62, W = 24, Y = 18;
+    let r = '';
+    // Muro de roca alrededor y la puerta (dos hojas)
+    r += px(X - 2, Y - 2, W + 4, 69 - Y + 2, '#5d5a66');
+    for (let y = Y - 2; y < 69; y += 3) for (let x = X - 2 + ((y / 3) % 2 ? 0 : 2); x < X + W + 2; x += 5) r += px(x, y, 2, 1, '#6c6976');
+    r += px(X, Y, W, 69 - Y, '#4e4b57') + px(X + W / 2, Y + 10, 1, 69 - Y - 10, '#3e3b46');
+    const P = function (x, y, c) { r += px(X + x, Y + y, 1, 1, c || L); };
+    // Columnas con su capitel y un árbol que trepa por cada una
+    for (let y = 18; y <= 50; y++) { P(2, y); P(W - 3, y); if (y % 4 === 0) { P(3, y, D); P(W - 4, y, D); } }
+    [[1, 18], [3, 18], [W - 4, 18], [W - 2, 18], [0, 17], [4, 17], [W - 5, 17], [W - 1, 17]].forEach(function (p) { P(p[0], p[1]); });
+    [[1, 13], [3, 14], [0, 15], [4, 12], [2, 11], [W - 2, 13], [W - 4, 14], [W - 1, 15], [W - 5, 12], [W - 3, 11]].forEach(function (p) { P(p[0], p[1], D); });
+    // Arco con la inscripción (puntos y rayas)
+    for (let a = 0; a <= 28; a++) {
+      const t = Math.PI * (1 - a / 28);
+      P(Math.round(W / 2 + Math.cos(t) * 9.5), Math.round(17 - Math.sin(t) * 9.5));
+      if (a % 2 === 0) P(Math.round(W / 2 + Math.cos(t) * 11), Math.round(17 - Math.sin(t) * 11), D);
+    }
+    // Corona y siete estrellas
+    P(W / 2 - 2, 11); P(W / 2, 10); P(W / 2 + 2, 11); P(W / 2 - 1, 12); P(W / 2 + 1, 12);
+    for (let k = 0; k < 7; k++) { const t = Math.PI * (0.15 + k / 6 * 0.7); P(Math.round(W / 2 + Math.cos(t) * 6), Math.round(13 - Math.sin(t) * 5.4), '#ffffff'); }
+    // Yunque y martillo
+    P(W / 2 - 2, 20); P(W / 2 - 1, 20); P(W / 2, 20); P(W / 2 + 1, 20); P(W / 2 - 1, 21); P(W / 2, 21); P(W / 2 + 2, 18); P(W / 2 + 3, 17);
+    // Estrella de ocho puntas en el centro
+    const sx = W / 2, sy = 30;
+    for (let k = 1; k <= 5; k++) { P(sx, sy - k); P(sx, sy + k); P(sx - k, sy); P(sx + k, sy); if (k <= 3) { P(sx - k, sy - k, D); P(sx + k, sy - k, D); P(sx - k, sy + k, D); P(sx + k, sy + k, D); } }
+    P(sx, sy, '#ffffff');
+    // Peldaño de piedra
+    r += px(X - 3, 67, W + 6, 2, '#6c6976');
+    if (night) r += '<g class="room-phial">' + px(X, Y, W, 69 - Y, '#bfe6ff', ' opacity=".14"') + '</g>';
+    if (ctx && ctx.entering) r += '<g class="room-door-open">' + px(X + 1, Y + 10, W - 2, 69 - Y - 10, '#fff6d8', ' opacity=".35"') + '</g>';
     return r;
   };
   /* ── Series de médicos ─────────────────────────────────── */
@@ -1314,7 +1349,7 @@
   };
   // Orden de pintado: lo de la pared antes que lo del suelo
   const ORDER = ['luces', 'poster', 'pemberley', 'amanecer', 'bandera', 'estadio', 'reloj', 'diploma', 'estandarte', 'mapa', 'camiseta', 'foto', 'banderin', 'estanteria', 'pecera', 'pizarra',
-    'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'puertaelfica', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra'];
+    'puertaelfica', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra'];
   const FLOOR_BACK = ['guitarra', 'baston', 'escoba', 'lampara', 'planta', 'monstera', 'cactus', 'kentia', 'ficus', 'sansevieria', 'olivo'];
   const FLOOR_FRONT = ['futbolin', 'patopollito', 'cofre', 'pelota', 'voley', 'bola', 'rowdy'];
 
@@ -1345,7 +1380,7 @@
       const sl = Rooms.SLOT[items[i]];
       if (sl && used[sl]) items.splice(i, 1); else if (sl) used[sl] = true;
     }
-    const ctx = { house: (cfg && cfg.house) || 'leon' };
+    const ctx = { house: (cfg && cfg.house) || 'leon', entering: !!(unit && (unit.mode === 'step' || unit.mode === 'stand') && unit.noProps) };
     ORDER.forEach(function (id) { if (items.indexOf(id) >= 0) r += DECO[id](part, ctx); });
     // Lo que va en el suelo, detrás del puesto
     FLOOR_BACK.forEach(function (id) { if (items.indexOf(id) >= 0 && !(id === 'escoba' && unit && unit.mode === 'fly')) r += DECO[id](part, ctx); });
@@ -1460,12 +1495,19 @@
       });
       rows.appendChild(row('Suelo', fl));
       rows.appendChild(row('Cortinas', swatches(Rooms.CURTAINS, 'curtain')));
-      const it = U.el('div', { class: 'chips' });
+      // Decoración, agrupada por dónde va
+      const zoneOf = function (id) {
+        if (Rooms.DESK.indexOf(id) >= 0) return 'mesa';
+        if (Rooms.SLOT[id] === 'w' || id === 'rosas') return 'ventana';
+        if (Rooms.SLOT[id] === 'p' || FLOOR_BACK.indexOf(id) >= 0 || FLOOR_FRONT.indexOf(id) >= 0 || id === 'alfombra') return 'suelo';
+        return 'pared';
+      };
+      const zones = { pared: U.el('div', { class: 'chips' }), ventana: U.el('div', { class: 'chips' }), mesa: U.el('div', { class: 'chips' }), suelo: U.el('div', { class: 'chips' }) };
       Rooms.ITEMS.forEach(function (o) {
         if (/^shop:/.test(o[2] || '') && !Avatar.unlocked(o[2])) return;   // de la tienda: solo si es tuyo
         const on = cfg.items.indexOf(o[0]) >= 0;
         const lock = o[2] && !Avatar.unlocked(o[2]) ? o[2] : null;
-        it.appendChild(U.el('button', {
+        zones[zoneOf(o[0])].appendChild(U.el('button', {
           class: 'chip' + (on ? ' is-active' : '') + (lock ? ' is-locked' : ''), type: 'button',
           text: (lock ? '🔒 ' : '') + o[1], title: lock ? 'Se desbloquea con ' + Progress.unlockLabel(lock) : o[1],
           'aria-pressed': on ? 'true' : 'false',
@@ -1477,7 +1519,9 @@
           }
         }));
       });
-      rows.appendChild(row('Decoración', it));
+      [['pared', 'En la pared'], ['ventana', 'En la ventana'], ['mesa', 'Mesa auxiliar (hasta 3)'], ['suelo', 'En el suelo']].forEach(function (z) {
+        if (zones[z[0]].childNodes.length) rows.appendChild(row(z[1], zones[z[0]]));
+      });
       if (global.Shop) {
         rows.appendChild(row('Tienda', U.el('button', { class: 'chip chip--shop', type: 'button', text: '🛍️ Más objetos en la tienda · ' + Shop.points().toLocaleString('es-ES') + ' 🪙',
           onclick: function () { Shop.open({ onChange: function () { Object.assign(cfg, Rooms.config()); paint(); } }); } })));

@@ -446,6 +446,13 @@ El temporizador no te ata a lo planeado:
     puntos.
 
 ### Modo habitación
+- **Personalización por pestañas** (*Ajustes → Avatar y vidas*): 👤 Cara y pelo · 👕 Ropa (y los detalles
+  del uniforme) · 🎒 Complementos (médico, lo de la tienda y el fondo) · 🐾 Mascotas · 🏠 Cuarto (estilo,
+  pared, suelo, cortinas, decoración agrupada por dónde va —pared, ventana, mesa auxiliar, suelo— y el
+  clima), con el botón de la tienda siempre a mano.
+- **Tienda por secciones**: 🎭 Colecciones (una fila con cada saga o serie), 🏠 Cuartos enteros, 💇 Peinados,
+  🪴 Plantas y 🐾 Mascotas; dentro, agrupado en «para tu avatar», «para tu cuarto», «cuarto entero» y
+  «para tu mascota», con filtro Todo / Por comprar / Lo mío.
 - **Clima real en la ventana** (opcional, en *Ajustes → Avatar y vidas → Clima en tu ventana*): con
   tu ubicación (si das permiso) o una ciudad escrita, la ventana enseña el tiempo que hace donde
   estudias: nubes que se mueven, lluvia (inclinada si hay viento, con gotas en el cristal), llovizna,
@@ -575,10 +582,12 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
   con el cuervo y la camiseta del 10 enmarcada.
 - **El Señor de los Anillos** 💍: capa élfica con el broche de hoja, el anillo único en su cojín, mapa de la
   Tierra Media, espada élfica que brilla azul, frasco con la luz de una estrella (palpita en la mesa),
-  bastón del mago y la puerta élfica, que de noche se ilumina.
+  bastón del mago y la **puerta de Moria**: va en la pared como la puerta del cuarto (en el sitio del
+  diploma), con los árboles, el arco, la corona de siete estrellas y la estrella en mithril que se enciende
+  de noche; al llegar a estudiar entras por ella.
 - **Cuartos famosos** 🏠: cambian todo el fondo del cuarto (pared, suelo, ventana y lo fijo), con tus
   objetos encima. Se cambian en *Tu cuarto → Cuarto*. **Cuarto con tragaluz** (Hey Arnold!: tejado
-  inclinado de cristal con el cielo y el clima reales, paredes azul violeta, sofá cama azul con la manta
+  inclinado de cristal con el cielo y el clima reales, ventana a juego (marco oscuro y retícula, sin cortinas), paredes azul violeta, sofá cama azul con la manta
   a cuadros, equipo de música y el mando en la pared), **agujero hobbit**, **gimnasio de vóley** y
   **sala común del castillo**.
 - **Friends** ☕: **apartamento de Mónica** (paredes moradas con molduras, ventanal de cuarterones con la

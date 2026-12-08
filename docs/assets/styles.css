@@ -2085,3 +2085,31 @@ body > .gameover{position:fixed}
 .room-phial{animation:roomPhial 3.2s ease-in-out infinite}
 @keyframes roomPhial{0%,100%{opacity:.45}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.room-waddle,.room-phial{animation:none!important}}
+
+/* Tienda: secciones, colecciones y filtro */
+.shop__nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin-bottom:8px}
+.shop__sec{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--text);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;text-align:left}
+.shop__sec small{font-weight:500;color:var(--text-faint);font-size:.72rem}
+.shop__sec:hover{border-color:var(--text-faint)}
+.shop__sec.is-active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.shop__sub{margin-bottom:6px}
+.shop__filter{margin-bottom:4px}
+.chip--sm{font-size:.74rem;padding:3px 10px}
+.shop__group{grid-column:1/-1;margin:8px 0 0;font-size:.8rem;font-weight:650;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+.shop__empty{grid-column:1/-1;color:var(--text-dim);text-align:center;padding:20px 0}
+
+/* Editor del avatar por pestañas */
+.avatar-editor{align-items:start}
+.avatar-editor__tabs{grid-column:1/-1;width:100%}
+.avatar-editor__preview{position:sticky;top:12px}
+.avatar-editor.is-room{grid-template-columns:minmax(0,1fr)}
+.avatar-editor.is-room .avatar-editor__preview{display:none}
+.ed-tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ed-tab{border:1px solid var(--line);background:var(--card-2);color:var(--text-dim);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.ed-tab:hover{color:var(--text);border-color:var(--text-faint)}
+.ed-tab.is-active{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
+.ed-tab--shop{margin-left:auto;color:#ffcf66;border-color:rgba(255,207,102,.4)}
+.ed-sec{margin:6px 0 0;font-size:.74rem;font-weight:650;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:620px){.ed-tab--shop{margin-left:0}.avatar-editor__preview{position:static}}
+.room-door-open{animation:roomPhial .6s ease-in-out infinite}
+.shop__tabs{display:flex;flex-direction:column;gap:6px;width:100%}
