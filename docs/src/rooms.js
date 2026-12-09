@@ -78,7 +78,8 @@
 
   /** Añade un objeto; si su sitio en la pared está ocupado, quita el que había. */
   Rooms.place = function (items, id) {
-    const sl = Rooms.SLOT[id];
+    // En la pared ya no se quitan unos a otros: cada uno se puede mover a su sitio
+    const sl = Rooms.SLOT[id] === 'a' || Rooms.SLOT[id] === 'b' ? null : Rooms.SLOT[id];
     let out = items.filter(function (x) { return x !== id && (!sl || Rooms.SLOT[x] !== sl); }).concat([id]);
     const desk = out.filter(function (x) { return Rooms.DESK.indexOf(x) >= 0; });
     if (desk.length > 3) out = out.filter(function (x) { return x !== desk[0]; });
@@ -92,6 +93,13 @@
     r.floor = U.clamp(parseInt(r.floor, 10) || 0, 0, Rooms.FLOORS.length - 1);
     r.curtain = U.clamp(parseInt(r.curtain, 10) || 0, 0, Rooms.CURTAINS.length - 1);
     if (!Rooms.SKINS.some(function (k) { return k[0] === r.skin; })) r.skin = '';
+    // Posiciones elegidas a mano: { objeto: [dx, dy] }
+    const pos = {};
+    if (r.pos && typeof r.pos === 'object') Object.keys(r.pos).forEach(function (k) {
+      const v = r.pos[k];
+      if (Array.isArray(v) && v.length === 2) pos[k] = [U.clamp(Math.round(+v[0]) || 0, -120, 120), U.clamp(Math.round(+v[1]) || 0, -100, 100)];
+    });
+    r.pos = pos;
     return r;
   };
 
@@ -1350,6 +1358,8 @@
   // Orden de pintado: lo de la pared antes que lo del suelo
   const ORDER = ['luces', 'poster', 'pemberley', 'amanecer', 'bandera', 'estadio', 'reloj', 'diploma', 'estandarte', 'mapa', 'camiseta', 'foto', 'banderin', 'estanteria', 'pecera', 'pizarra',
     'puertaelfica', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra'];
+  // Lo que se puede colocar a mano (todo lo que cuelga de la pared)
+  Rooms.MOVABLE = ORDER.filter(function (id) { return ['rosas', 'suculentas', 'orquidea', 'lavanda', 'alfombra'].indexOf(id) < 0; });
   const FLOOR_BACK = ['guitarra', 'baston', 'escoba', 'lampara', 'planta', 'monstera', 'cactus', 'kentia', 'ficus', 'sansevieria', 'olivo'];
   const FLOOR_FRONT = ['futbolin', 'patopollito', 'cofre', 'pelota', 'voley', 'bola', 'rowdy'];
 
@@ -1377,11 +1387,18 @@
     // Si dos objetos comparten sitio, gana el último que se puso
     const used = {};
     for (let i = items.length - 1; i >= 0; i--) {
-      const sl = Rooms.SLOT[items[i]];
+      const sl = Rooms.SLOT[items[i]] === 'a' || Rooms.SLOT[items[i]] === 'b' ? null : Rooms.SLOT[items[i]];
       if (sl && used[sl]) items.splice(i, 1); else if (sl) used[sl] = true;
     }
     const ctx = { house: (cfg && cfg.house) || 'leon', entering: !!(unit && (unit.mode === 'step' || unit.mode === 'stand') && unit.noProps) };
-    ORDER.forEach(function (id) { if (items.indexOf(id) >= 0) r += DECO[id](part, ctx); });
+    // Lo de la pared, cada cosa donde la hayas colocado
+    const pos = d.pos || {};
+    ORDER.forEach(function (id) {
+      if (items.indexOf(id) < 0) return;
+      if (Rooms.MOVABLE.indexOf(id) < 0) { r += DECO[id](part, ctx); return; }
+      const p = pos[id] || [0, 0];
+      r += '<g class="deco-w" data-deco="' + id + '"' + (p[0] || p[1] ? ' transform="translate(' + p[0] + ',' + p[1] + ')"' : '') + '>' + DECO[id](part, ctx) + '</g>';
+    });
     // Lo que va en el suelo, detrás del puesto
     FLOOR_BACK.forEach(function (id) { if (items.indexOf(id) >= 0 && !(id === 'escoba' && unit && unit.mode === 'fly')) r += DECO[id](part, ctx); });
     // Mesa auxiliar con lo que tengas encima (hasta 3 cosas)
@@ -1398,13 +1415,13 @@
     FLOOR_FRONT.forEach(function (id) { if (items.indexOf(id) >= 0) r += DECO[id](part, ctx); });
     // Sombra del puesto en el suelo
     r += '<ellipse cx="54" cy="98" rx="46" ry="3" fill="#000" opacity=".12"/>';
-    r += Scene.unit(cfg, Object.assign({ part: part }, unit, { nest: { x: 10, y: 14, w: 100 }, room: !(unit && unit.still), items: items }));
+    r += Scene.unit(cfg, Object.assign({ part: part }, unit, { nest: { x: 10, y: 14, w: 100 }, room: !(unit && unit.still), items: items, pos: d.pos }));
     if (items.indexOf('snitch') >= 0 && !(unit && unit.event && unit.event.kind === 'snitch')) r += DECO.snitch(part);
     // De noche, el cuarto se oscurece un poco (salvo la luz de las lámparas)
     // (más oscuro si la luz aún está apagada: alguien está entrando)
     const off = unit && unit.lamp === false;
-    if (part === 'night') r += px(0, 0, RW, RH, '#0b1030', ' opacity="' + (off ? '.5' : '.22') + '"');
-    if (part === 'evening') r += px(0, 0, RW, RH, '#3b2c6e', ' opacity="' + (off ? '.35' : '.1') + '"');
+    if (part === 'night') r += px(0, 0, RW, RH, '#0b1030', ' pointer-events="none" opacity="' + (off ? '.5' : '.22') + '"');
+    if (part === 'evening') r += px(0, 0, RW, RH, '#3b2c6e', ' pointer-events="none" opacity="' + (off ? '.35' : '.1') + '"');
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + RW + ' ' + RH + '" width="' + (size || 360) + '" height="' + Math.round((size || 360) * RH / RW) +
       '" shape-rendering="crispEdges" class="room-art room-art--' + part + '" aria-hidden="true">' + r + '</svg>';
   };
@@ -1453,9 +1470,55 @@
     const rows = U.el('div', { class: 'avatar-editor__rows' });
     wrap.appendChild(U.el('h4', { class: 'room-editor__title', text: 'Tu cuarto' }));
     wrap.appendChild(U.el('p', { class: 'room-editor__hint', text: 'Toca la escena del temporizador para ver los cuartos en grande, a cada lado del reloj. Parte de la decoración se desbloquea subiendo de nivel.' }));
-    const body = U.el('div', { class: 'room-editor__body' }, [preview, rows]);
+    const tools = U.el('div', { class: 'room-editor__tools' });
+    const left = U.el('div', { class: 'room-editor__left' }, [preview, tools]);
+    const body = U.el('div', { class: 'room-editor__body' }, [left, rows]);
     wrap.appendChild(body);
     const cfg = Rooms.config();
+
+    // Arrastrar lo de la pared (con ratón o con el dedo)
+    let drag = null;
+    preview.addEventListener('pointerdown', function (e) {
+      if (!preview.classList.contains('is-moving')) return;
+      const g = e.target.closest && e.target.closest('[data-deco]');
+      const svg = preview.querySelector('svg');
+      if (!g || !svg) return;
+      e.preventDefault();
+      const id = g.getAttribute('data-deco');
+      const bb = g.getBBox();
+      const rect = svg.getBoundingClientRect();
+      drag = { id: id, g: g, x0: e.clientX, y0: e.clientY, k: 120 / rect.width, base: (cfg.pos && cfg.pos[id]) || [0, 0], bb: bb, cur: null };
+      try { preview.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      g.classList.add('is-dragging');
+    });
+    preview.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      const b = drag.bb;
+      const lim = function (v, lo, hi) { return hi < lo ? 0 : Math.max(lo, Math.min(hi, v)); };
+      // Que no se salga de la pared (de 0 a 120 de ancho y hasta el rodapié)
+      const nx = lim(Math.round(drag.base[0] + (e.clientX - drag.x0) * drag.k), -b.x, 120 - b.x - b.width);
+      const ny = lim(Math.round(drag.base[1] + (e.clientY - drag.y0) * drag.k), -b.y, 69 - b.y - b.height);
+      drag.cur = [nx, ny];
+      drag.g.setAttribute('transform', 'translate(' + nx + ',' + ny + ')');
+    });
+    const endDrag = function () {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!d.cur) { d.g.classList.remove('is-dragging'); return; }
+      cfg.pos = Object.assign({}, cfg.pos);
+      cfg.pos[d.id] = d.cur;
+      save();
+    };
+    preview.addEventListener('pointerup', endDrag);
+    preview.addEventListener('pointercancel', endDrag);
+    preview.addEventListener('dblclick', function (e) {
+      if (!preview.classList.contains('is-moving')) return;
+      const g = e.target.closest && e.target.closest('[data-deco]');
+      if (!g) return;
+      cfg.pos = Object.assign({}, cfg.pos);
+      delete cfg.pos[g.getAttribute('data-deco')];
+      save();
+    });
 
     function save() {
       Store.setSetting('room', JSON.parse(JSON.stringify(cfg)));
@@ -1476,9 +1539,19 @@
       });
       return sw;
     }
+    let moving = false;
     function paint() {
       const av = Avatar.config();
-      preview.innerHTML = Rooms.svg(av, cfg, { mode: 'desk', mood: 'happy' }, 300);
+      preview.innerHTML = Rooms.svg(av, cfg, { mode: 'desk', mood: 'happy' }, moving ? 480 : 300);
+      preview.classList.toggle('is-moving', moving);
+      body.classList.toggle('is-moving', moving);
+      U.clear(tools);
+      tools.appendChild(U.el('button', { class: 'btn btn--sm ' + (moving ? 'btn--primary' : 'btn--ghost'), type: 'button', text: moving ? '✓ Listo' : '✋ Colocar lo de la pared',
+        onclick: function () { moving = !moving; paint(); } }));
+      if (moving) {
+        tools.appendChild(U.el('small', { class: 'hint', text: 'Arrastra los cuadros, la estantería, el reloj, los pósteres… Doble toque en uno para devolverlo a su sitio.' }));
+        if (Object.keys(cfg.pos || {}).length) tools.appendChild(U.el('button', { class: 'btn btn--sm btn--ghost', type: 'button', text: 'Volver todo a su sitio', onclick: function () { cfg.pos = {}; save(); } }));
+      }
       U.clear(rows);
       const ownSkins = Rooms.SKINS.filter(function (k) { return !k[2] || Avatar.unlocked(k[2]); });
       if (ownSkins.length > 1) {

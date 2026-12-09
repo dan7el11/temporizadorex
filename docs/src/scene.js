@@ -488,7 +488,7 @@
       '<g transform="translate(' + (w / 2) + ',' + h + ') scale(' + sc + ') translate(' + (-w / 2) + ',' + (-h) + ')">' + inner + '</g></svg>';
   };
   Scene.petKey = function (cfg) {
-    return Scene.petsOf(cfg).map(function (p, i) { const s = petState(p.kind, Date.now() + petOffset(i)); return p.kind + (s ? s.i : '') + Scene.petAge(p).label; }).join('|');
+    return Scene.encounterKey(cfg) + '#' + Scene.petsOf(cfg).map(function (p, i) { const s = petState(p.kind, Date.now() + petOffset(i)); return p.kind + (s ? s.i : '') + Scene.petAge(p).label; }).join('|');
   };
   /** Cada mascota va desfasada en su horario, para que no hagan todo a la vez. */
   function petOffset(i) { return i * 371000; }
@@ -555,10 +555,110 @@
   function pet(cfg, o) {
     const list = Scene.petsOf(cfg);
     const seen = {};
+    const enc = o && o.room && !o.petsOff ? encounterAt(list) : null;
     return list.map(function (pt, i) {
       const n = seen[pt.kind] = (seen[pt.kind] || 0) + 1;
+      if (enc && (i === enc.a || i === enc.b)) return '';
       return petOne(cfg, pt, i, n - 1, o);
-    }).join('');
+    }).join('') + (enc ? encounterArt(cfg, list, enc) : '');
+  }
+
+  /* ── Encuentros entre mascotas ──────────────────────────────
+   * Cada 4,5 minutos, dos de tus mascotas (por turnos) se juntan en la
+   * alfombra durante medio minuto y hacen algo amistoso, según quiénes son:
+   *   perros: juegan a perseguirse, se saludan nariz con nariz o se echan juntos
+   *   gatos: uno acicala al otro, se saludan o duermen acurrucados
+   *   perro y gato: se dan un toque de nariz, siesta juntos o juegan a pillar
+   *   búho: se posa encima del otro y ulula contento
+   */
+  const ENC_PERIOD = 270, ENC_FROM = 70, ENC_LEN = 30;
+  const ENC_TYPES = { 'perro+perro': ['play', 'boop', 'nap'], 'gato+gato': ['groom', 'nap', 'boop'], 'gato+perro': ['boop', 'nap', 'play'],
+    'buho+gato': ['perch'], 'buho+perro': ['perch'], 'buho+buho': ['boop'] };
+  function encounterAt(list, now) {
+    if (!list || list.length < 2) return null;
+    const t = (now || Date.now()) / 1000;
+    const round = Math.floor(t / ENC_PERIOD), within = t % ENC_PERIOD;
+    if (within < ENC_FROM || within >= ENC_FROM + ENC_LEN) return null;
+    const pairs = [];
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) pairs.push([i, j]);
+    const pr = pairs[round % pairs.length];
+    const kinds = [list[pr[0]].kind, list[pr[1]].kind].sort().join('+');
+    const types = ENC_TYPES[kinds] || ['boop'];
+    return { a: pr[0], b: pr[1], type: types[Math.floor(round / pairs.length) % types.length], el: within - ENC_FROM, key: round + kinds };
+  }
+  Scene.encounterKey = function (cfg) {
+    const e = encounterAt(Scene.petsOf(cfg));
+    return e ? e.key + e.type : '';
+  };
+  function encounterArt(cfg, list, enc) {
+    const A = list[enc.a], B = list[enc.b];
+    const G = 86;   // el suelo de la alfombra
+    const S = function (pt) { return Scene.petAge(pt).scale; };
+    // Una mascota en (x, suelo), escalada por su edad desde los pies, y en espejo si mira a la izquierda
+    const place = function (pt, x, inner, w, h, flip) {
+      const sc = S(pt);
+      const body = flip ? '<g transform="translate(' + w + ',0) scale(-1,1)">' + inner + '</g>' : inner;
+      return '<g transform="translate(' + x.toFixed(1) + ',' + (G - h * sc).toFixed(1) + ') scale(' + sc + ')">' + body + '</g>';
+    };
+    const two = function (cls, f0, f1) { return '<g class="' + cls + '-0">' + f0 + '</g><g class="' + cls + '-1">' + f1 + '</g>'; };
+    const vA = petVariant(A, cfg), vB = petVariant(B, cfg);
+    const sit = function (pt, v) {   // sentado y contento (mueve la cola)
+      if (pt.kind === 'perro') return { w: 12, h: 12, top: 0, svg: two('pw', drawDog({ tail: 'up', tongue: true, eyes: 'open' }, v), drawDog({ tail: 'down', tongue: true, eyes: 'open' }, v)) };
+      if (pt.kind === 'gato') return { w: 13, h: 16, top: 7, svg: '<g transform="translate(0,7)">' + two('pz', drawCatSit({ tail: 0, eyes: 'open', look: false, ear: false }, v), drawCatSit({ tail: 2, eyes: 'closed', look: false, ear: true }, v)) + '</g>' };
+      return { w: 10, h: 10, top: 1, svg: '<g transform="translate(0,1)">' + two('pz', drawOwl({ eyes: 'open', look: 0, wings: 'down', hop: false, hoot: false }, v), drawOwl({ eyes: 'closed', look: 0, wings: 'down', hop: false, hoot: true }, v)) + '</g>' };
+    };
+    const sleep = function (pt, v) {
+      if (pt.kind === 'perro') return { w: 12, h: 12, svg: two('pz', drawDog({ lie: true, z: true }, v), drawDog({ lie: true, z: false }, v)) };
+      const st = { head: 'down', eyes: 'closed', ear: 'up', tail: 'curl', mouth: '', paw: 0, stretch: 0, look: '' };
+      return { w: 17, h: 9, svg: two('pz', drawCat(st, v), drawCat(Object.assign({}, st, { ear: 'twitch' }), v)) };
+    };
+    const heart = function (x, y) {
+      return '<g class="pet-love" transform="translate(' + x + ',' + y + ')">' + px(0, 0, 1, 1, '#ff6b8a') + px(2, 0, 1, 1, '#ff6b8a') + px(0, 1, 3, 1, '#ff6b8a') + px(1, 2, 1, 1, '#ff6b8a') + '</g>';
+    };
+    const zz = function (x, y) { return '<g class="nap-z">' + px(x, y, 3, 1, '#ffffff') + px(x + 1, y + 1, 1, 1, '#ffffff') + px(x, y + 2, 3, 1, '#ffffff') + '</g>'; };
+    let r = '';
+    if (enc.type === 'boop') {
+      // Se acercan y se tocan con la nariz; sale un corazón
+      const a = sit(A, vA), b = sit(B, vB);
+      const xa = 50, xb = xa + a.w * S(A) + 1;
+      r += place(A, xa, a.svg, a.w, a.h, false) + place(B, xb, b.svg, b.w, b.h, true) + heart(xb - 2, G - Math.max(a.h * S(A), b.h * S(B)) - 6);
+    } else if (enc.type === 'nap') {
+      // Siesta juntos, pegaditos
+      const a = sleep(A, vA), b = sleep(B, vB);
+      const xa = 50, xb = xa + a.w * S(A) - 2;
+      r += place(A, xa, a.svg, a.w, a.h, false) + place(B, xb, b.svg, b.w, b.h, true) + zz(xb + 4, G - 18);
+    } else if (enc.type === 'groom') {
+      // Un gato acicala al otro, que cierra los ojos tan a gusto
+      const lick = two('pz', drawCat({ head: 'up', eyes: 'closed', ear: 'up', tail: 'a', mouth: 'lick', paw: 2, stretch: 0, look: '' }, vA),
+        drawCat({ head: 'up', eyes: 'closed', ear: 'up', tail: 'b', mouth: '', paw: 1, stretch: 0, look: '' }, vA));
+      const b = sleep(B, vB);
+      r += place(A, 50, lick, 17, 9, false) + place(B, 50 + 17 * S(A) - 5, b.svg, b.w, b.h, true) + heart(64, G - 16);
+    } else if (enc.type === 'play') {
+      // Se persiguen por la alfombra, ida y vuelta
+      const runner = function (pt, v, lag) {
+        const fr = [0, 1, 2, 3].map(function (f) { return pt.kind === 'perro' ? drawDogWalk(f, v) : drawCatWalk(f, v); });
+        const w = PET_W[pt.kind] || 14, h = PET_H[pt.kind] || 10, sc = S(pt);
+        const frames = fr.map(function (f, i) { return '<g class="pw4 pw4-' + i + '">' + f + '</g>'; }).join('');
+        const y = (G - h * sc).toFixed(1);
+        const inner = function (flip) { return '<g transform="scale(' + sc + ')">' + (flip ? '<g transform="translate(' + w + ',0) scale(-1,1)">' + frames + '</g>' : frames) + '</g>'; };
+        return '<g class="pet-chase pet-chase--r" style="--a:' + (40 - lag) + 'px;--b:' + (92 - lag) + 'px;--y:' + y + 'px">' + inner(false) + '</g>' +
+          '<g class="pet-chase pet-chase--l" style="--a:' + (92 + lag) + 'px;--b:' + (40 + lag) + 'px;--y:' + y + 'px">' + inner(true) + '</g>';
+      };
+      r += runner(B, vB, 0) + runner(A, vA, 16);
+    } else {
+      // El búho se posa encima del otro y ulula contento
+      const owlFirst = A.kind === 'buho';
+      const owl = owlFirst ? A : B, other = owlFirst ? B : A;
+      const vo = owlFirst ? vA : vB, vx = owlFirst ? vB : vA;
+      const base = sit(other, vx);
+      const x0 = 56, so = S(other), sw = S(owl);
+      r += place(other, x0, base.svg, base.w, base.h, false);
+      const oy = G - (base.h - base.top) * so - 9 * sw + 1;
+      r += '<g transform="translate(' + (x0 + (base.w * so - 10 * sw) / 2).toFixed(1) + ',' + oy.toFixed(1) + ') scale(' + sw + ')">' +
+        two('pz', drawOwl({ eyes: 'open', look: 0, wings: 'down', hop: false, hoot: false }, vo), drawOwl({ eyes: 'open', look: 0, wings: 'up', hop: false, hoot: true }, vo)) + '</g>';
+      r += heart(x0 + base.w * so + 2, oy - 2);
+    }
+    return '<g class="pet-encounter">' + r + '</g>';
   }
   /** Una mascota: rutina en su sitio o de paseo por el cuarto, a su tamaño según la edad. */
   function petOne(cfg, pt, idx, same, o) {
@@ -588,6 +688,8 @@
     if (seg.needs && (o.items || []).indexOf(seg.needs) < 0) return '<g transform="translate(' + (p.x + dx) + ',' + p.y + ')">' + routine + '</g>';
     if (seg.stay) {
       let inner = routine;
+      // Si moviste el mueble donde se posa, se posa donde esté ahora
+      const mv = seg.needs && o.pos && o.pos[seg.needs] ? o.pos[seg.needs] : [0, 0];
       if (seg.sit && kind === 'gato') {
         const sp = PETS.gatoSit;
         const sk = 'sit' + JSON.stringify(v);
@@ -597,7 +699,7 @@
         const lie = function (z) { return drawDog({ lie: true, z: z }, v); };
         inner = '<g class="scene-pet scene-pet--dog">' + title + grow('<g class="pz-0">' + lie(true) + '</g><g class="pz-1">' + lie(false) + '</g>') + '</g>';
       }
-      return '<g transform="translate(' + (seg.stay[0] + dx) + ',' + seg.stay[1] + ')">' + inner + '</g>';
+      return '<g transform="translate(' + (seg.stay[0] + dx + mv[0]) + ',' + (seg.stay[1] + mv[1]) + ')">' + inner + '</g>';
     }
     const fr = moveFrames(kind, v, seg);
     const left = seg.to[0] < seg.from[0];

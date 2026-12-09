@@ -446,6 +446,17 @@ El temporizador no te ata a lo planeado:
     puntos.
 
 ### Modo habitación
+- **Colocar lo de la pared a tu gusto**: en *Cuarto → ✋ Colocar lo de la pared*, arrastra (con el ratón
+  o con el dedo) los cuadros, pósteres, la estantería, el reloj, la pecera, la puerta de Moria… a donde
+  quieras, sin salirse de la pared. Doble toque en uno lo devuelve a su sitio, y hay un botón para
+  devolverlo todo. Ahora las cosas de la pared ya no se quitan unas a otras: puedes tener a la vez el
+  póster y el cuadro, o el diploma y la camiseta, y colocarlos donde quieras. Tu pareja ve tu cuarto
+  tal como lo colocaste (y si mueves la estantería, el búho se posa donde esté).
+- **Encuentros entre mascotas** (con dos o más): cada 4,5 minutos, por turnos, dos se juntan en la
+  alfombra medio minuto y hacen algo amistoso según quiénes son. Perros: juegan a perseguirse, se
+  saludan nariz con nariz o se echan juntos. Gatos: uno acicala al otro, se saludan o duermen
+  acurrucados. Perro y gato: toque de nariz con corazón, siesta pegaditos o juego de pillar. Búho: se
+  posa encima del otro y ulula contento.
 - **Personalización por pestañas** (*Ajustes → Avatar y vidas*): 👤 Cara y pelo · 👕 Ropa (y los detalles
   del uniforme) · 🎒 Complementos (médico, lo de la tienda y el fondo) · 🐾 Mascotas · 🏠 Cuarto (estilo,
   pared, suelo, cortinas, decoración agrupada por dónde va —pared, ventana, mesa auxiliar, suelo— y el
