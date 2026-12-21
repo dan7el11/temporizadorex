@@ -626,6 +626,50 @@
     r += px(x + 9, y + 4, 9, 1, '#d8343f') + px(x + 8, y + 2, 4, 1, '#1e1e24') + px(x + 17, y + 2, 1, 3, '#9aa1ad') + px(x + 17, y + 2, 3, 1, '#1e1e24');
     return r;
   }
+  /** Librería de madera entera entre X0 y X1: cornisa, zócalo y cuerpos de baldas con libros. */
+  function bookcase(X0, X1, ladder) {
+    const T = 12, B = 69;
+    let r = px(X0, T, X1 - X0, B - T, '#5c3820');
+    r += px(X0 - 2, T - 2, X1 - X0 + 4, 3, '#6e4426') + px(X0 - 2, T - 2, X1 - X0 + 4, 1, '#8a5a34') + px(X0 - 1, T + 1, X1 - X0 + 2, 1, '#4a2e1a');
+    r += px(X0, B - 3, X1 - X0, 3, '#4a2e1a') + px(X0, B - 3, X1 - X0, 1, '#6e4426');
+    const n = Math.max(1, Math.round((X1 - X0) / 24)), bw = (X1 - X0 - 4 - (n - 1) * 3) / n;
+    const bays = [];
+    for (let b = 0; b < n; b++) { const a0 = Math.round(X0 + 2 + b * (bw + 3)); bays.push([a0, Math.round(a0 + bw - 1)]); }
+    const shelves = [T + 2, 23, 34, 45, 56, B - 3];
+    const cols = ['#c8232f', '#2a5bd7', '#2e9a5a', '#e0a526', '#7a3fa0', '#e06a2a', '#2b3a5a', '#f2ead8', '#3f8aa8', '#a83a5a', '#6b8e3a', '#d8b07a'];
+    bays.forEach(function (bay, bi) {
+      r += px(bay[0], T + 2, bay[1] - bay[0] + 1, B - T - 5, '#3e2614');
+      if (bi < bays.length - 1) r += px(bay[1] + 1, T + 2, 3, B - T - 5, '#5c3820') + px(bay[1] + 1, T + 2, 1, B - T - 5, '#6e4426');
+      for (let si = 0; si < shelves.length - 1; si++) {
+        const top = shelves[si], bot = shelves[si + 1] - 2;
+        if (si < shelves.length - 2) r += px(bay[0], bot + 1, bay[1] - bay[0] + 1, 2, '#6e4426') + px(bay[0], bot + 1, bay[1] - bay[0] + 1, 1, '#8a5a34');
+        const seed = (bay[0] >> 2) + si * 3;
+        let x = bay[0] + 1, k = seed;
+        const special = bay[1] - bay[0] < 12 ? '' : (seed % 5 === 1) ? 'globe' : (seed % 5 === 3) ? 'stack' : '';
+        const sx = special ? bay[1] - 6 : 999;
+        while (x < Math.min(bay[1], sx) - 1) {
+          const w = 2 + (k * 7) % 2, h = Math.min(bot - top, 6 + (k * 5) % 3);
+          const c = cols[(k * 5 + si) % cols.length];
+          r += px(x, bot - h + 1, w, h, c) + px(x, bot - h + 2, w, 1, shade(c, 0.35)) + px(x, bot - 1, w, 1, shade(c, -0.2));
+          x += w + ((k % 6) === 4 ? 1 : 0);
+          k++;
+        }
+        if (special === 'globe') {
+          const gx = bay[1] - 3, gy = bot - 4;
+          r += px(gx - 2, bot, 5, 1, '#c9a227') + px(gx, bot - 1, 1, 1, '#c9a227') + px(gx - 2, gy - 2, 5, 5, '#3f8aa8') + px(gx - 1, gy - 3, 3, 1, '#3f8aa8') + px(gx - 1, gy + 3, 3, 1, '#3f8aa8') + px(gx - 1, gy - 1, 2, 2, '#6b8e3a') + px(gx + 1, gy + 1, 1, 1, '#6b8e3a');
+        } else if (special === 'stack') {
+          [0, 1, 2].forEach(function (q) { const c = cols[(seed + q * 4) % cols.length]; r += px(bay[1] - 6 + (q % 2), bot - q * 2 - 1, 6, 2, c) + px(bay[1] - 6 + (q % 2), bot - q * 2 - 1, 6, 1, shade(c, 0.3)); });
+        }
+      }
+    });
+    if (ladder) {
+      // Escalera de biblioteca apoyada en el último cuerpo
+      const lx = X1 - 16;
+      for (let y = 16; y < 69; y++) { const o = Math.round((69 - y) * 0.09); r += px(lx + o, y, 1, 1, '#a8764a') + px(lx + 8 + o, y, 1, 1, '#a8764a'); if (y % 7 === 0) r += px(lx + o, y, 9, 1, '#8a5a34'); }
+      r += px(lx - 1, 68, 3, 1, '#3a2a1a') + px(lx + 7, 68, 3, 1, '#3a2a1a');
+    }
+    return r;
+  }
   const SKIN_ART = {
     // Cuarto en la azotea de la pensión (Hey Arnold!): el techo inclinado es todo
     // de cristal, con su retícula, y por él se ve el cielo (y el clima de
@@ -836,14 +880,15 @@
     },
     // Apartamento del cómico neoyorquino: paredes crema, la bici colgada, la
     // cocina con las cajas de cereales encima de los armarios y la puerta
-    jerry: function (part, wx, curtain, flyEl) {
+    jerry: function (part, wx, curtain, flyEl, door) {
       let r = px(0, 0, RW, 69, '#ece3cf') + px(0, 0, RW, 2, '#f6f0e2');
       r += windowArt(curtain, part, flyEl, wx);
       // Bici colgada en la pared
       r += bikeArt(44, 12);
-      // Puerta con la cadena (por donde entra el vecino deslizándose)
-      r += px(72, 26, 16, 43, '#f4efe6') + px(73, 27, 14, 42, '#7a4a2a') + px(74, 29, 12, 18, '#86532f') + px(74, 49, 12, 18, '#86532f');
-      r += px(84, 46, 2, 2, '#e0b43a') + px(80, 36, 1, 1, '#c9a227') + px(81, 37, 1, 1, '#9aa1ad') + px(82, 38, 1, 1, '#9aa1ad') + px(83, 37, 1, 1, '#9aa1ad');
+      // Puerta con la cadena (por donde entra el vecino deslizándose); si
+      // has puesto otra puerta de la tienda, esa la sustituye
+      if (!door) r += px(72, 26, 16, 43, '#f4efe6') + px(73, 27, 14, 42, '#7a4a2a') + px(74, 29, 12, 18, '#86532f') + px(74, 49, 12, 18, '#86532f');
+      if (!door) r += px(84, 46, 2, 2, '#e0b43a') + px(80, 36, 1, 1, '#c9a227') + px(81, 37, 1, 1, '#9aa1ad') + px(82, 38, 1, 1, '#9aa1ad') + px(83, 37, 1, 1, '#9aa1ad');
       // Cocina: armarios blancos con las cajas de cereales encima
       r += px(92, 16, 28, 14, '#f6f4ee') + px(92, 29, 28, 1, '#cfc8bb') + px(105, 16, 1, 14, '#cfc8bb') + px(103, 22, 1, 2, '#9aa1ad') + px(107, 22, 1, 2, '#9aa1ad');
       [[93, 7, '#e8c23a', '#c8232f'], [99, 5, '#3f72e8', '#ffffff'], [105, 8, '#e06a2a', '#f6e27a'], [111, 6, '#2e9a5a', '#f2f0ea'], [116, 9, '#c8232f', '#f2f0ea']].forEach(function (b) {
@@ -861,50 +906,16 @@
     // Librería de viajes del barrio: una librería de madera entera, con su
     // cornisa y su zócalo, tres cuerpos de baldas llenos de guías, la
     // escalera apoyada, el letrero azul encima y el escaparate
-    libreria: function (part, wx, curtain, flyEl) {
+    libreria: function (part, wx, curtain, flyEl, door) {
       let r = px(0, 0, RW, 69, '#e8dcc2') + px(0, 0, RW, 1, '#f2e8d4') + px(0, 60, RW, 9, '#d8c8a8') + px(0, 60, RW, 1, '#c4b290');
       // Escaparate con marco azul
       r += windowArt(curtain, part, flyEl, wx, { frame: '#2a4a7a', noCurtains: true });
       // Letrero azul con el nombre, centrado sobre la librería
       r += px(50, 1, 61, 8, '#22406e') + px(51, 2, 59, 6, '#2f5590');
       r += pixText('TRAVEL BOOK CO', 53, 3, '#f2e8c8');
-      // La librería: cornisa, laterales, zócalo y tres cuerpos
-      const X0 = 45, X1 = 116, T = 12, B = 69;
-      r += px(X0, T, X1 - X0, B - T, '#5c3820');
-      r += px(X0 - 2, T - 2, X1 - X0 + 4, 3, '#6e4426') + px(X0 - 2, T - 2, X1 - X0 + 4, 1, '#8a5a34') + px(X0 - 1, T + 1, X1 - X0 + 2, 1, '#4a2e1a');
-      r += px(X0, B - 3, X1 - X0, 3, '#4a2e1a') + px(X0, B - 3, X1 - X0, 1, '#6e4426');
-      const bays = [[X0 + 2, 67], [70, 90], [93, X1 - 2]];
-      const shelves = [T + 2, 23, 34, 45, 56, B - 3];
-      const cols = ['#c8232f', '#2a5bd7', '#2e9a5a', '#e0a526', '#7a3fa0', '#e06a2a', '#2b3a5a', '#f2ead8', '#3f8aa8', '#a83a5a', '#6b8e3a', '#d8b07a'];
-      bays.forEach(function (bay, bi) {
-        r += px(bay[0], T + 2, bay[1] - bay[0] + 1, B - T - 5, '#3e2614');
-        if (bi < 2) r += px(bay[1] + 1, T + 2, 2, B - T - 5, '#5c3820') + px(bay[1] + 1, T + 2, 1, B - T - 5, '#6e4426');
-        for (let si = 0; si < shelves.length - 1; si++) {
-          const top = shelves[si], bot = shelves[si + 1] - 2;   // los libros se apoyan en bot
-          if (si < shelves.length - 2) r += px(bay[0], bot + 1, bay[1] - bay[0] + 1, 2, '#6e4426') + px(bay[0], bot + 1, bay[1] - bay[0] + 1, 1, '#8a5a34');
-          const seed = bi * 7 + si * 3;
-          // En algún hueco: una bola del mundo o un montón de libros tumbados
-          let x = bay[0] + 1, k = seed;
-          const special = (seed % 5 === 1) ? 'globe' : (seed % 5 === 3) ? 'stack' : '';
-          const sx = special ? bay[1] - 6 : 999;
-          while (x < Math.min(bay[1], sx) - 1) {
-            const w = 2 + (k * 7) % 2, h = Math.min(bot - top, 6 + (k * 5) % 3);
-            const c = cols[(k * 5 + si) % cols.length];
-            r += px(x, bot - h + 1, w, h, c) + px(x, bot - h + 2, w, 1, shade(c, 0.35)) + px(x, bot - 1, w, 1, shade(c, -0.2));
-            x += w + ((k % 6) === 4 ? 1 : 0);
-            k++;
-          }
-          if (special === 'globe') {
-            const gx = bay[1] - 3, gy = bot - 4;
-            r += px(gx - 2, bot, 5, 1, '#c9a227') + px(gx, bot - 1, 1, 1, '#c9a227') + px(gx - 2, gy - 2, 5, 5, '#3f8aa8') + px(gx - 1, gy - 3, 3, 1, '#3f8aa8') + px(gx - 1, gy + 3, 3, 1, '#3f8aa8') + px(gx - 1, gy - 1, 2, 2, '#6b8e3a') + px(gx + 1, gy + 1, 1, 1, '#6b8e3a');
-          } else if (special === 'stack') {
-            [0, 1, 2].forEach(function (q) { const c = cols[(seed + q * 4) % cols.length]; r += px(bay[1] - 6 + (q % 2), bot - q * 2 - 1, 6, 2, c) + px(bay[1] - 6 + (q % 2), bot - q * 2 - 1, 6, 1, shade(c, 0.3)); });
-          }
-        }
-      });
-      // Escalera de biblioteca apoyada en el último cuerpo
-      for (let y = 16; y < 69; y++) { const o = Math.round((69 - y) * 0.09); r += px(100 + o, y, 1, 1, '#a8764a') + px(108 + o, y, 1, 1, '#a8764a'); if (y % 7 === 0) r += px(100 + o, y, 9, 1, '#8a5a34'); }
-      r += px(99, 68, 3, 1, '#3a2a1a') + px(107, 68, 3, 1, '#3a2a1a');
+      // La librería; si hay puerta, se parte en dos muebles a sus lados
+      const segs = door ? [[45, door.x0 - 2], [door.x1 + 2, 116]] : [[45, 116]];
+      segs.forEach(function (sg, i) { if (sg[1] - sg[0] >= 10) r += bookcase(sg[0], sg[1], i === segs.length - 1 && sg[1] - sg[0] >= 30); });
       // Una mesita bajo el escaparate con libros expuestos
       r += px(6, 52, 32, 2, '#7a4a2a') + px(8, 54, 2, 15, '#5c3820') + px(34, 54, 2, 15, '#5c3820');
       [[9, '#c8232f'], [17, '#2a5bd7'], [25, '#e0a526']].forEach(function (b) { r += px(b[0], 46, 6, 6, b[1]) + px(b[0] + 1, 47, 4, 2, '#f2ead8') + px(b[0], 51, 6, 1, shade(b[1], -0.3)); });
@@ -1710,7 +1721,10 @@
     const flyEl = unit && (unit.mode === 'fly' || unit.mode === 'rocket') && unit.flyStart ? Math.max(0, (Date.now() - unit.flyStart) / 1000) : undefined;
     const wx = unit && unit.weather && unit.weather.k ? unit.weather : null;
     const skin = d.skin && SKIN_ART[d.skin];
-    let r = skin ? skin(part, wx, Rooms.CURTAINS[d.curtain][0], flyEl) : wallArt(wall) + windowArt(Rooms.CURTAINS[d.curtain][0], part, flyEl, wx) + floorArt(Rooms.FLOORS[d.floor][0], wall);
+    // Si hay una puerta de la tienda, el cuarto le deja hueco (librería, cocina…)
+    const doorId = ['puertaazul', 'puertaelfica'].filter(function (id) { return d.items.indexOf(id) >= 0; })[0];
+    const door = doorId ? { x0: 58 + ((d.pos && d.pos[doorId]) || [0])[0], x1: 90 + ((d.pos && d.pos[doorId]) || [0])[0] } : null;
+    let r = skin ? skin(part, wx, Rooms.CURTAINS[d.curtain][0], flyEl, door) : wallArt(wall) + windowArt(Rooms.CURTAINS[d.curtain][0], part, flyEl, wx) + floorArt(Rooms.FLOORS[d.floor][0], wall);
     const items = d.items.filter(function (id) { return DECO[id]; });
     // Si dos objetos comparten sitio, gana el último que se puso
     const used = {};
