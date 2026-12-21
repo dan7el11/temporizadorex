@@ -47,16 +47,20 @@
     ['mirilla', '🟡 Marco amarillo de la mirilla', 'shop:room-mirilla'], ['tazaperk', '☕ Taza gigante de la cafetería', 'shop:room-tazaperk'], ['hugsy', '🐧 Pingüino de peluche', 'shop:room-hugsy'],
     ['futbolin', '⚽ Futbolín', 'shop:room-futbolin'], ['patopollito', '🐥 El pollito y el pato', 'shop:room-patopollito'],
     ['frasco', '✨ Frasco con la luz de una estrella', 'shop:room-frasco'], ['baston', '🪄 Bastón del mago', 'shop:room-baston'], ['puertaelfica', '🚪 Puerta de Moria', 'shop:room-puertaelfica'],
+    ['twinpeaks', '🌲 Cartel de bienvenida al pueblo', 'shop:room-twinpeaks'], ['zigzag', '⚫ Alfombra de zigzag', 'shop:room-zigzag'], ['cafetarta', '☕ Café y tarta de cerezas', 'shop:room-cafetarta'],
+    ['grabadora', '📼 Grabadora de bolsillo', 'shop:room-grabadora'], ['leno', '🪵 El leño', 'shop:room-leno'],
+    ['lucesabc', '💡 Abecedario con luces', 'shop:room-lucesabc'], ['gofres', '🧇 Plato de gofres', 'shop:room-gofres'], ['walkie', '📻 Walkie-talkie', 'shop:room-walkie'],
+    ['gelatina', '🟨 Grapadora en gelatina', 'shop:room-gelatina'], ['dundie', '🏆 Premio de la oficina', 'shop:room-dundie'], ['tazajefe', '☕ Taza del mejor jefe del mundo', 'shop:room-tazajefe'],
     ['bola', '🔴 Pelota gigante roja y gris', 'shop:room-bola'], ['guitarra', '🎸 Guitarra roja', 'shop:room-guitarra'], ['rowdy', '🐕 Perro disecado del conserje', 'shop:room-rowdy']
   ];
   // En la mesa auxiliar caben 3 cosas: al poner una cuarta se quita la más antigua.
-  Rooms.DESK = ['darcy', 'te', 'cartas', 'varita', 'carne', 'trofeo', 'figuras', 'bonsai', 'cactusmesa', 'anillo', 'tazaperk', 'hugsy', 'frasco'];
+  Rooms.DESK = ['darcy', 'te', 'cartas', 'varita', 'carne', 'trofeo', 'figuras', 'bonsai', 'cactusmesa', 'anillo', 'tazaperk', 'hugsy', 'frasco', 'cafetarta', 'grabadora', 'leno', 'gofres', 'walkie', 'gelatina', 'dundie', 'tazajefe'];
   const DESK_X = [75, 83, 91];
   // Objetos que comparten sitio en la pared: poner uno quita el otro.
   Rooms.SLOT = { poster: 'a', pemberley: 'a', amanecer: 'a', bandera: 'a', estadio: 'a', diploma: 'b', estandarte: 'b', mapa: 'b', camiseta: 'b',
     // Rincón del suelo (una planta grande) y lado derecho del alféizar
     planta: 'p', monstera: 'p', cactus: 'p', kentia: 'p', ficus: 'p', sansevieria: 'p', olivo: 'p',
-    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'b' };
+    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'b', twinpeaks: 'a', lucesabc: 'a', alfombra: 'r', zigzag: 'r' };
   // Recorte de cada objeto para verlo suelto (en la tienda): [x, y, ancho, alto]
   const BOX = {
     pemberley: [45, 6, 22, 18], amanecer: [44, 3, 22, 27], rosas: [7, 28, 12, 15], escoba: [0, 46, 16, 52], estandarte: [64, 15, 18, 22],
@@ -66,7 +70,7 @@
     sansevieria: [96, 48, 24, 42], olivo: [93, 42, 27, 48], suculentas: [20, 30, 20, 15], orquidea: [21, 21, 18, 24], lavanda: [20, 26, 20, 19],
     potus: [100, 10, 20, 38], voley: [62, 86, 18, 14], vuela: [46, 2, 20, 30], camiseta10: [64, 14, 20, 20], mapatm: [43, 4, 24, 22], espada: [62, 12, 22, 26],
     mirilla: [64, 12, 20, 24], bola: [0, 80, 22, 20], guitarra: [60, 50, 18, 34], rowdy: [0, 78, 20, 22],
-    futbolin: [74, 80, 30, 20], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60]
+    futbolin: [74, 80, 30, 20], twinpeaks: [43, 3, 24, 26], lucesabc: [43, 2, 26, 32], zigzag: [14, 84, 92, 16], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60]
   };
   Rooms.DESK.forEach(function (id) { BOX[id] = [72, 64, 24, 20]; });
   const DEFAULT = { wall: 0, floor: 0, curtain: 0, skin: '', items: ['estanteria', 'planta', 'reloj'] };
@@ -74,7 +78,8 @@
   Rooms.SKINS = [['', 'Tu cuarto'], ['arnold', 'Cuarto con tragaluz', 'shop:skin-arnold'], ['bolson', 'Agujero hobbit', 'shop:skin-bolson'],
     ['gimnasio', 'Gimnasio de vóley', 'shop:skin-gimnasio'], ['sala', 'Sala común del castillo', 'shop:skin-sala'],
     ['monica', 'Apartamento de Mónica', 'shop:skin-monica'], ['centralperk', 'La cafetería del sofá naranja', 'shop:skin-centralperk'],
-    ['house', 'Despacho del diagnóstico', 'shop:skin-house']];
+    ['house', 'Despacho del diagnóstico', 'shop:skin-house'],
+    ['redroom', 'La habitación roja', 'shop:skin-redroom'], ['byers', 'El salón del abecedario', 'shop:skin-byers'], ['dunder', 'La oficina de la papelera', 'shop:skin-dunder']];
 
   /** Añade un objeto; si su sitio en la pared está ocupado, quita el que había. */
   Rooms.place = function (items, id) {
@@ -591,7 +596,12 @@
   const FONT = {
     A: ['010', '101', '111', '101', '101'], C: ['011', '100', '100', '100', '011'], E: ['111', '100', '110', '100', '111'],
     K: ['101', '110', '100', '110', '101'], L: ['100', '100', '100', '100', '111'], N: ['101', '111', '111', '111', '101'],
-    P: ['110', '101', '110', '100', '100'], R: ['110', '101', '110', '101', '101'], T: ['111', '010', '010', '010', '010'], ' ': ['000', '000', '000', '000', '000']
+    P: ['110', '101', '110', '100', '100'], R: ['110', '101', '110', '101', '101'], T: ['111', '010', '010', '010', '010'], ' ': ['000', '000', '000', '000', '000'],
+    B: ['110', '101', '110', '101', '110'], D: ['110', '101', '101', '101', '110'], F: ['111', '100', '110', '100', '100'], G: ['011', '100', '101', '101', '011'],
+    H: ['101', '101', '111', '101', '101'], I: ['111', '010', '010', '010', '111'], J: ['001', '001', '001', '101', '010'], M: ['101', '111', '111', '101', '101'],
+    O: ['111', '101', '101', '101', '111'], Q: ['111', '101', '101', '111', '001'], S: ['011', '100', '010', '001', '110'], U: ['101', '101', '101', '101', '111'],
+    V: ['101', '101', '101', '101', '010'], W: ['101', '101', '111', '111', '101'], X: ['101', '101', '010', '101', '101'], Y: ['101', '101', '010', '010', '010'],
+    Z: ['111', '001', '010', '100', '111']
   };
   function pixText(str, x0, y0, c) {
     let r = '';
@@ -722,6 +732,93 @@
     },
     // Despacho del médico más gruñón de la tele: paredes de cristal con el
     // pasillo detrás, la pizarra del diagnóstico diferencial y la guitarra roja.
+    // La habitación roja (Twin Peaks): cortinas rojas por todas partes, el
+    // suelo de zigzag blanco y negro, la estatua de mármol, los sillones
+    // negros y la lámpara de pie. Sin ventana: aquí no hay ni día ni noche.
+    redroom: function (part, wx, curtain, flyEl) {
+      let r = px(0, 0, RW, 72, '#8e0f16');
+      // Pliegues de las cortinas: franjas de luz y sombra que ondulan
+      for (let x = 0; x < RW; x++) {
+        const k = (x % 8);
+        const c = k < 2 ? '#5e070c' : k < 4 ? '#a5141c' : k < 6 ? '#c21c25' : '#8e0f16';
+        r += px(x, 0, 1, 72, c);
+      }
+      r += '<g class="rr-sway">' + px(0, 0, RW, 72, '#ffffff', ' opacity=".03"') + '</g>';
+      // La ventana existe (por si alguien llega volando) pero queda tras la cortina
+      if (flyEl !== undefined) r += windowArt('#8e0f16', part, flyEl, wx, { frame: '#5e070c', noCurtains: true, sill: '#5e070c' });
+      // Suelo de zigzag
+      r += px(0, 72, RW, 28, '#f2efe8');
+      for (let y = 72; y < RH; y++) for (let x = 0; x < RW; x++) {
+        const v = (x + Math.abs(((y - 72) % 8) - 4) * 1) % 8;
+        if (v < 4) r += px(x, y, 1, 1, '#16141a');
+      }
+      // Estatua de mármol (a la izquierda) y lámpara de pie (a la derecha)
+      r += px(10, 58, 8, 14, '#d8d4cc') + px(12, 46, 4, 12, '#ece8e0') + px(11, 42, 6, 5, '#ece8e0') + px(12, 41, 4, 1, '#d8d4cc') + px(9, 52, 3, 6, '#ece8e0') + px(16, 50, 3, 7, '#d8d4cc') + px(8, 70, 12, 2, '#9a958c');
+      r += px(108, 34, 2, 38, '#2b2b2b') + px(103, 26, 12, 9, '#e8d9b0') + px(104, 27, 10, 7, '#f6ecc8') + px(104, 70, 10, 2, '#2b2b2b');
+      // Sillones negros
+      r += px(82, 56, 16, 14, '#1a1a1e') + px(82, 56, 16, 1, '#3a3a40') + px(80, 60, 3, 10, '#121216') + px(97, 60, 3, 10, '#121216') + px(84, 64, 12, 4, '#26262c');
+      return r;
+    },
+    // El salón de los Byers (Stranger Things): friso de madera, papel pintado,
+    // el abecedario pintado en la pared con una bombilla de colores sobre cada
+    // letra (se encienden y apagan) y el sofá de flores.
+    byers: function (part, wx, curtain, flyEl) {
+      const wall = '#d9c9a0';
+      let r = px(0, 0, RW, 69, wall);
+      for (let y = 4; y < 46; y += 6) for (let x = (y / 6) % 2 ? 0 : 4; x < RW; x += 8) r += px(x, y, 2, 2, '#c9a87a') + px(x + 1, y - 1, 1, 1, '#8aa06a');
+      r += px(0, 46, RW, 2, '#5c3820') + px(0, 48, RW, 21, '#8a5a34');
+      for (let x = 0; x < RW; x += 6) r += px(x, 48, 1, 21, '#6e4426');
+      r += windowArt('#8a6a3a', part, flyEl, wx);
+      // Abecedario con las luces
+      const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const cols = ['#ff4a4a', '#4aa0ff', '#ffd24a', '#4ad27a', '#ff8ad0'];
+      ABC.forEach(function (ch, i) {
+        const row = i < 9 ? 0 : i < 18 ? 1 : 2;
+        const col = row === 0 ? i : row === 1 ? i - 9 : i - 18;
+        const x = 47 + col * 8 + (row === 2 ? 4 : 0), y = 12 + row * 11;
+        r += pixText(ch, x, y, '#1a1a1a');
+        r += '<rect class="abc-bulb" style="animation-delay:' + ((i * 0.37) % 5).toFixed(2) + 's" x="' + (x + 1) + '" y="' + (y - 3) + '" width="2" height="2" fill="' + cols[i % 5] + '"/>';
+      });
+      // Cable de las luces que va de bombilla en bombilla
+      for (let row = 0; row < 3; row++) for (let x = 46; x < 118; x++) r += px(x, 8 + row * 11 + (Math.round(Math.sin(x / 2.5)) > 0 ? 1 : 0), 1, 1, '#2a3a2a');
+      // Sofá de flores
+      r += px(82, 52, 36, 7, '#9a6a3a') + px(82, 59, 36, 8, '#b07a44') + px(80, 54, 3, 14, '#7a4f2a') + px(117, 54, 3, 14, '#7a4f2a');
+      for (let x = 84; x < 116; x += 5) r += px(x, 54 + (x % 3), 2, 2, '#d8a04a') + px(x + 1, 61 + (x % 2), 1, 1, '#c44a3a');
+      // Moqueta marrón
+      r += px(0, 72, RW, 28, '#7a5a3a');
+      for (let i = 0; i < 70; i++) r += px((i * 37) % RW, 73 + (i * 13) % 26, 1, 1, i % 2 ? '#6a4a2e' : '#8a6a48');
+      r += px(0, 69, RW, 3, '#4a2e1a');
+      return r;
+    },
+    // Una oficina de papelera de los 2000: paredes beis, techo de placas con
+    // fluorescentes, mamparas de cubículo, el letrero de la empresa, el
+    // dispensador de agua y la moqueta gris.
+    dunder: function (part, wx, curtain, flyEl) {
+      let r = px(0, 0, RW, 69, '#e4dcc8');
+      // Techo de placas y fluorescentes
+      r += px(0, 0, RW, 6, '#f2f0ea');
+      for (let x = 0; x < RW; x += 15) r += px(x, 0, 1, 6, '#cfcabe');
+      [20, 62, 98].forEach(function (x) { r += px(x, 1, 14, 3, '#ffffff') + px(x, 4, 14, 1, '#d8e8f0'); });
+      r += px(0, 6, RW, 1, '#bdb6a6');
+      // Ventana con persianas
+      r += windowArt('#c9c2b0', part, flyEl, wx, { noCurtains: true });
+      if (flyEl === undefined) for (let y = 10; y < 26; y += 2) r += px(7, y, 30, 1, '#e8e4da');
+      r += px(7, 9, 30, 1, '#9a958c');
+      // Letrero de la empresa
+      r += px(46, 12, 60, 9, '#2b3a5a') + px(47, 13, 58, 7, '#34466c');
+      r += pixText('DUNDER MIFFLIN', 48, 14, '#f2f0ea');
+      // Mamparas de cubículo
+      r += px(44, 40, 34, 29, '#8a93a6') + px(44, 40, 34, 2, '#6b7384') + px(78, 40, 2, 29, '#6b7384');
+      for (let x = 46; x < 78; x += 4) r += px(x, 43, 1, 26, '#7d8698');
+      r += px(48, 34, 10, 7, '#2b2f3a') + px(49, 35, 8, 5, '#5ad0ff') + px(52, 41, 2, 1, '#2b2f3a');   // monitor
+      // Dispensador de agua
+      r += px(100, 44, 10, 25, '#eef0f4') + px(100, 44, 10, 1, '#ffffff') + px(101, 30, 8, 14, '#9fd3ff') + px(102, 31, 3, 12, '#c8e8ff') + px(102, 52, 2, 2, '#3f72e8') + px(106, 52, 2, 2, '#d8343f');
+      // Moqueta gris
+      r += px(0, 72, RW, 28, '#8a8d96');
+      for (let i = 0; i < 80; i++) r += px((i * 41) % RW, 73 + (i * 17) % 26, 1, 1, i % 2 ? '#7a7d86' : '#9a9da6');
+      r += px(0, 69, RW, 3, '#5c5f68');
+      return r;
+    },
     house: function (part, wx, curtain, flyEl) {
       let r = px(0, 0, RW, 69, '#d9e2ea');
       // Paneles de cristal con el pasillo azulado detrás
@@ -1300,6 +1397,87 @@
     if (ctx && ctx.entering) r += '<g class="room-door-open">' + px(X + 1, Y + 10, W - 2, 69 - Y - 10, '#fff6d8', ' opacity=".35"') + '</g>';
     return r;
   };
+  /* ── Twin Peaks ─────────────────────────────────────────── */
+  DECO.twinpeaks = function () {
+    // Cartel de madera: montañas, pinos y el nombre del pueblo en dos líneas
+    let r = px(44, 4, 22, 22, '#5c3820') + px(45, 5, 20, 20, '#2f5a3a');
+    r += px(45, 5, 20, 8, '#8fb8d8') + px(47, 9, 6, 4, '#c9d3e6') + px(50, 7, 3, 2, '#ffffff') + px(55, 8, 8, 5, '#a9b4c8') + px(58, 7, 2, 1, '#ffffff');
+    [[46, 10], [51, 11], [56, 10], [61, 11]].forEach(function (t) { r += px(t[0] + 1, t[1], 1, 1, '#1f4a2a') + px(t[0], t[1] + 1, 3, 2, '#1f4a2a') + px(t[0] - 1, t[1] + 3, 5, 1, '#1f4a2a'); });
+    r += pixText('TWIN', 47, 15, '#f2e8c8') + pixText('PEAKS', 45, 21 - 1, '#f2e8c8');
+    r += px(48, 26, 2, 4, '#5c3820') + px(60, 26, 2, 4, '#5c3820');
+    return r;
+  };
+  DECO.zigzag = function () {
+    // Alfombra de zigzag blanca y negra con borde
+    let r = px(16, 88, 88, 10, '#16141a');
+    for (let y = 89; y < 97; y++) for (let x = 17; x < 103; x++) {
+      const v = (x + Math.abs(((y - 89) % 6) - 3)) % 6;
+      if (v < 3) r += px(x, y, 1, 1, '#f2efe8');
+    }
+    return r;
+  };
+  DECO.cafetarta = function (part, ctx) {
+    // Café solo bien caliente y un trozo de tarta de cerezas
+    const x = ctx.dx;
+    let r = px(x - 1, 78, 9, 1, '#e8e8ee') + px(x, 79, 7, 0.6, '#b8b8c4');
+    r += px(x, 75, 4, 3, '#e0c896') + px(x, 74, 4, 1, '#c8984a') + px(x + 1, 75, 1, 1, '#b0202a') + px(x + 3, 76, 1, 1, '#b0202a');
+    r += px(x + 4, 72, 4, 6, '#f6f4ee') + px(x + 5, 72, 2, 1, '#2a1a10') + px(x + 8, 73, 1, 3, '#e8e4da');
+    r += '<g class="scene-steam">' + px(x + 5, 68, 1, 2, '#ffffff', ' opacity=".6"') + px(x + 6, 66, 1, 2, '#ffffff', ' opacity=".5"') + '</g>';
+    return r;
+  };
+  DECO.grabadora = function (part, ctx) {
+    // Grabadora de microcasete (para contarle el día a Diane)
+    const x = ctx.dx;
+    return px(x + 1, 72, 6, 7, '#2b2b33') + px(x + 1, 72, 6, 1, '#4a4a56') + px(x + 2, 74, 4, 2, '#8a919e') + px(x + 2, 74, 1, 1, '#c9ced8') + px(x + 5, 74, 1, 1, '#c9ced8') +
+      px(x + 2, 77, 1, 1, '#d8343f') + px(x + 4, 77, 2, 1, '#55555f') + px(x + 7, 73, 1, 2, '#1a1a1e');
+  };
+  DECO.leno = function (part, ctx) {
+    // El leño, con su corteza y sus anillos
+    const x = ctx.dx;
+    return px(x, 74, 8, 5, '#6e4a2e') + px(x, 74, 8, 1, '#8a6040') + px(x + 1, 76, 5, 1, '#5a3a22') + px(x + 6, 73, 3, 6, '#c8a070') + px(x + 7, 75, 1, 2, '#9a7048') + px(x + 6, 73, 3, 1, '#d8b484');
+  };
+  /* ── Stranger Things ────────────────────────────────────── */
+  DECO.lucesabc = function () {
+    // El abecedario pintado en un trozo de pared, con una bombilla sobre cada letra
+    let r = px(44, 3, 25, 30, '#d9c9a0');
+    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const cols = ['#ff4a4a', '#4aa0ff', '#ffd24a', '#4ad27a', '#ff8ad0'];
+    ABC.forEach(function (ch, i) {
+      const row = Math.floor(i / 6), col = i % 6;
+      const x = 45 + col * 4, y = 6 + row * 6;
+      r += pixText(ch, x, y, '#1a1a1a') + '<rect class="abc-bulb" style="animation-delay:' + ((i * 0.37) % 5).toFixed(2) + 's" x="' + (x + 1) + '" y="' + (y - 2) + '" width="1" height="1" fill="' + cols[i % 5] + '"/>';
+    });
+    return r;
+  };
+  DECO.gofres = function (part, ctx) {
+    // Gofres de los congelados, apilados, con su cuadrícula
+    const x = ctx.dx;
+    let r = px(x - 1, 78, 10, 1, '#e8e8ee');
+    [[x, 75], [x + 1, 73]].forEach(function (g) { r += px(g[0], g[1], 7, 2, '#d8a04a') + px(g[0], g[1], 7, 1, '#e8b860'); for (let k = 1; k < 7; k += 2) r += px(g[0] + k, g[1], 1, 2, '#b07a2a'); });
+    r += px(x + 3, 72, 2, 1, '#fff2b0');
+    return r;
+  };
+  DECO.walkie = function (part, ctx) {
+    // Walkie-talkie con su antena
+    const x = ctx.dx;
+    return px(x + 2, 72, 5, 7, '#2a2c33') + px(x + 2, 72, 5, 1, '#45474f') + px(x + 3, 73, 3, 2, '#5a5d66') + px(x + 3, 76, 3, 1, '#d8343f') + px(x + 3, 77, 1, 1, '#9aa1ad') + px(x + 5, 77, 1, 1, '#9aa1ad') + px(x + 5, 67, 1, 5, '#1a1a1e');
+  };
+  /* ── The Office ─────────────────────────────────────────── */
+  DECO.gelatina = function (part, ctx) {
+    // Una grapadora dentro de un molde de gelatina amarilla
+    const x = ctx.dx;
+    return px(x - 1, 78, 10, 1, '#e8e8ee') + px(x, 71, 8, 7, '#f5d23a', ' opacity=".85"') + px(x, 71, 8, 1, '#ffe88a') + px(x + 1, 74, 6, 2, '#2b2f3a') + px(x + 1, 73, 5, 1, '#4a4f5a') + px(x + 6, 72, 1, 1, '#fff6c0');
+  };
+  DECO.dundie = function (part, ctx) {
+    // Premio de la oficina: figurita dorada sobre una peana
+    const x = ctx.dx;
+    return px(x + 1, 77, 6, 2, '#2b2b33') + px(x + 2, 76, 4, 1, '#4a4a56') + px(x + 3, 72, 2, 4, '#e0b43a') + px(x + 3, 70, 2, 2, '#f2c94c') + px(x + 2, 73, 1, 2, '#c9a227') + px(x + 5, 73, 1, 2, '#c9a227') + px(x + 3, 70, 1, 1, '#fff2b0');
+  };
+  DECO.tazajefe = function (part, ctx) {
+    // La taza del «mejor jefe del mundo»
+    const x = ctx.dx;
+    return px(x + 1, 72, 6, 7, '#f6f4ee') + px(x + 7, 73, 2, 4, '#e8e4da') + px(x + 7, 74, 1, 2, '#f6f4ee') + px(x + 2, 74, 4, 1, '#1a1a1a') + px(x + 2, 76, 3, 1, '#1a1a1a') + px(x + 1, 78, 6, 1, '#cfc8bb') + px(x + 2, 72, 4, 1, '#6b4128');
+  };
   /* ── Series de médicos ─────────────────────────────────── */
   DECO.bola = function () {
     // Pelota gigante de dos colores (rojo y gris), con su sombra
@@ -1357,9 +1535,9 @@
   };
   // Orden de pintado: lo de la pared antes que lo del suelo
   const ORDER = ['luces', 'poster', 'pemberley', 'amanecer', 'bandera', 'estadio', 'reloj', 'diploma', 'estandarte', 'mapa', 'camiseta', 'foto', 'banderin', 'estanteria', 'pecera', 'pizarra',
-    'puertaelfica', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra'];
+    'puertaelfica', 'twinpeaks', 'lucesabc', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra', 'zigzag'];
   // Lo que se puede colocar a mano (todo lo que cuelga de la pared)
-  Rooms.MOVABLE = ORDER.filter(function (id) { return ['rosas', 'suculentas', 'orquidea', 'lavanda', 'alfombra'].indexOf(id) < 0; });
+  Rooms.MOVABLE = ORDER.filter(function (id) { return ['rosas', 'suculentas', 'orquidea', 'lavanda', 'alfombra', 'zigzag'].indexOf(id) < 0; });
   const FLOOR_BACK = ['guitarra', 'baston', 'escoba', 'lampara', 'planta', 'monstera', 'cactus', 'kentia', 'ficus', 'sansevieria', 'olivo'];
   const FLOOR_FRONT = ['futbolin', 'patopollito', 'cofre', 'pelota', 'voley', 'bola', 'rowdy'];
 
@@ -1572,7 +1750,7 @@
       const zoneOf = function (id) {
         if (Rooms.DESK.indexOf(id) >= 0) return 'mesa';
         if (Rooms.SLOT[id] === 'w' || id === 'rosas') return 'ventana';
-        if (Rooms.SLOT[id] === 'p' || FLOOR_BACK.indexOf(id) >= 0 || FLOOR_FRONT.indexOf(id) >= 0 || id === 'alfombra') return 'suelo';
+        if (Rooms.SLOT[id] === 'p' || FLOOR_BACK.indexOf(id) >= 0 || FLOOR_FRONT.indexOf(id) >= 0 || id === 'alfombra' || id === 'zigzag') return 'suelo';
         return 'pared';
       };
       const zones = { pared: U.el('div', { class: 'chips' }), ventana: U.el('div', { class: 'chips' }), mesa: U.el('div', { class: 'chips' }), suelo: U.el('div', { class: 'chips' }) };

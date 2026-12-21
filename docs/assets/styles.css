@@ -2136,3 +2136,8 @@ body > .gameover{position:fixed}
 @keyframes petChaseL{0%,49.9%{opacity:0;transform:translate(var(--a),var(--y))}50%{opacity:1;transform:translate(var(--a),var(--y))}99.9%{opacity:1;transform:translate(var(--b),var(--y))}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pet-love,.pet-chase{animation:none!important}.pet-chase--r{opacity:1;transform:translate(var(--a),var(--y))}}
 .room-editor__body.is-moving .room-editor__preview{width:fit-content;max-width:100%}
+.abc-bulb{animation:abcBulb 5s steps(1) infinite}
+@keyframes abcBulb{0%,62%{opacity:.25}63%,88%{opacity:1}89%,100%{opacity:.25}}
+.rr-sway{animation:rrSway 6s ease-in-out infinite}
+@keyframes rrSway{0%,100%{opacity:.4}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.abc-bulb,.rr-sway{animation:none!important;opacity:1}}

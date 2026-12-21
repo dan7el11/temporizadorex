@@ -37,7 +37,8 @@
     ['levita', 'Levita de caballero (Regencia)', 'shop:out-levita'],
     // Añadidos después (al final para no mover los ya guardados)
     ['#e98bb3', 'Pijama rosa'],
-    ['equipo', 'Camiseta de vóley negra y naranja', 'shop:out-equipo'], ['capa', 'Capa élfica', 'shop:out-capa']
+    ['equipo', 'Camiseta de vóley negra y naranja', 'shop:out-equipo'], ['capa', 'Capa élfica', 'shop:out-capa'],
+    ['agente', 'Traje de agente especial', 'shop:out-agente'], ['hellfire', 'Camiseta del club de rol', 'shop:out-hellfire']
   ];
   // Orden en el editor: los colores lisos juntos
   Avatar.OUTFIT_ORDER = [0, 1, 2, 5, 15, 4, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14];
@@ -60,7 +61,9 @@
     chaleco: { base: '#c8232f', pants: '#3a5fa8', sw: 'linear-gradient(90deg,#c8232f 38%,#efc29b 38%,#efc29b 62%,#c8232f 62%)' },
     banda: { base: '#f4f4f2', pants: '#24242a', sw: 'linear-gradient(135deg,#f4f4f2 38%,#d81e2c 38%,#d81e2c 62%,#f4f4f2 62%)' },
     equipo: { base: '#1f1f26', pants: '#1f1f26', sw: 'linear-gradient(180deg,#1f1f26 30%,#f08a24 30%,#f08a24 42%,#1f1f26 42%)' },
-    capa: { base: '#3e5f3a', pants: '#6b5a40', sw: 'linear-gradient(90deg,#3e5f3a 40%,#c9b98a 40%,#c9b98a 60%,#3e5f3a 60%)' }
+    capa: { base: '#3e5f3a', pants: '#6b5a40', sw: 'linear-gradient(90deg,#3e5f3a 40%,#c9b98a 40%,#c9b98a 60%,#3e5f3a 60%)' },
+    agente: { base: '#23242c', pants: '#23242c', sw: 'linear-gradient(90deg,#23242c 38%,#f6f6f2 38%,#f6f6f2 46%,#14141a 46%,#14141a 54%,#f6f6f2 54%,#f6f6f2 62%,#23242c 62%)' },
+    hellfire: { base: '#1a1a1e', pants: '#3a4a6a', sw: 'radial-gradient(circle at 50% 45%,#d8343f 0 22%,#1a1a1e 23%)' }
   };
   Avatar.THEMED = THEMED;
   // Bufandas: [clave, nombre, colores, id de la tienda]
@@ -1707,6 +1710,24 @@
       const zero = [[3, -1], [4, -1], [5, -1], [3, 0], [5, 0], [3, 1], [5, 1], [3, 2], [5, 2], [3, 3], [5, 3], [3, 4], [4, 4], [5, 4]];
       one.concat(zero).forEach(function (p) { at(nx + p[0], ny + p[1], '#ffffff'); });
       for (let y = ny - 2; y <= ny + 5; y++) { at(nx - 1, y, orange); at(nx + 7, y, orange); }
+    } else if (kind === 'agente') {
+      // Traje oscuro de agente: camisa blanca, corbata negra estrecha y solapas
+      for (let y = top; y <= bot; y++) {
+        const half = Math.round(2 + (y - top) * 0.32);
+        for (let x = 24 - half; x <= 24 + half; x++) at(x, y, Math.abs(x - 24) <= 0 ? '#14141a' : '#f6f6f2');
+        at(24 - half - 1, y, clothR.hi); at(24 + half + 1, y, clothR.line);
+      }
+      put(px, 24, top, '#14141a'); put(px, 23, top, '#14141a'); put(px, 25, top, '#14141a');
+      for (let y = top + 6; y <= bot; y += 4) { put(px, 24 - Math.round(2 + (y - top) * 0.32) - 2, y, '#4a4b56'); }
+    } else if (kind === 'hellfire') {
+      // Camiseta negra con el escudo rojo y blanco del club (y mangas rojas)
+      const ex = full ? 20 : 20, ey = full ? 42 : 41;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) {
+        const dx = x - 4, inside = Math.abs(dx) <= 4 - Math.max(0, y - 4);
+        if (inside) at(ex + x, ey + y, (y === 0 || Math.abs(dx) === 4 - Math.max(0, y - 4)) ? '#f2f0ea' : '#c8232f');
+      }
+      at(ex + 3, ey + 2, '#1a1a1e'); at(ex + 5, ey + 2, '#1a1a1e'); at(ex + 2, ey - 1, '#c8232f'); at(ex + 6, ey - 1, '#c8232f');
+      if (!full) for (let y = 38; y <= 46; y++) for (let x = 0; x < 9; x++) { at(x, y, '#c8232f'); at(47 - x, y, '#c8232f'); }
     } else if (kind === 'capa') {
       // Capa élfica: túnica clara debajo, capa verde abierta y broche de hoja
       for (let y = top; y <= bot; y++) {

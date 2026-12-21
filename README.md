@@ -607,6 +607,15 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
   barra con cafetera, pizarra del menú, lámparas de luz cálida, sofá capitoné con mesita y tazas); y
   para cualquier cuarto: marco de la mirilla, taza gigante, pingüino de peluche, futbolín y el pollito y
   el pato, que pasean por el suelo.
+- **Twin Peaks** 🌲: **la habitación roja** (cortinas rojas, suelo de zigzag, estatua de mármol, sillones
+  negros y lámpara de pie; sin ventana), traje de agente especial, cartel de bienvenida al pueblo, alfombra
+  de zigzag, café y tarta de cerezas, grabadora de bolsillo y el leño.
+- **Stranger Things** 💡: **el salón del abecedario** (friso de madera, papel pintado y el abecedario con
+  una bombilla de colores sobre cada letra que se enciende y se apaga, sofá de flores), camiseta del club
+  de rol, abecedario con luces para cualquier pared, plato de gofres y walkie-talkie.
+- **The Office** 📎: **la oficina de la papelera** (techo de placas con fluorescentes, persianas, letrero,
+  cubículos, dispensador de agua y moqueta gris), grapadora en gelatina, premio de la oficina y la taza
+  del mejor jefe del mundo.
 - **Series de médicos** 🩺: **despacho del diagnóstico** (paredes de cristal, pizarra del diagnóstico
   diferencial con el lupus rodeado, guitarra roja), pelota gigante roja y gris, guitarra roja y el perro
   disecado del conserje.

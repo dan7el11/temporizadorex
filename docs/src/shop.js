@@ -23,6 +23,9 @@
     ['haikyuu', 'Haikyuu', '🏐'],
     ['lotr', 'El Señor de los Anillos', '💍'],
     ['friends', 'Friends', '☕'],
+    ['twinpeaks', 'Twin Peaks', '🌲'],
+    ['stranger', 'Stranger Things', '💡'],
+    ['office', 'The Office', '📎'],
     ['medicas', 'Series de médicos', '🩺'],
     ['cuartos', 'Cuartos famosos', '🏠'],
     ['peinados', 'Peinados famosos', '💇'],
@@ -97,6 +100,25 @@
     { id: 'shop:room-hugsy', theme: 'friends', kind: 'room', room: 'hugsy', name: 'Pingüino de peluche', icon: '🐧', price: 250, desc: 'El compañero de cama que nadie te puede quitar. Para la mesa auxiliar.' },
     { id: 'shop:room-futbolin', theme: 'friends', kind: 'room', room: 'futbolin', name: 'Futbolín', icon: '⚽', price: 350, desc: 'El de los chicos, con el campo verde y los jugadores rojos y azules. En el suelo, delante de la mesa.' },
     { id: 'shop:room-patopollito', theme: 'friends', kind: 'room', room: 'patopollito', name: 'El pollito y el pato', icon: '🐥', price: 400, desc: 'Los compañeros de piso más famosos: pasean por el suelo del cuarto.' },
+    // Twin Peaks
+    { id: 'shop:skin-redroom', theme: 'twinpeaks', kind: 'skin', skin: 'redroom', name: 'La habitación roja', icon: '🟥', price: 1000, desc: 'Cortinas rojas por todas partes, el suelo de zigzag blanco y negro, la estatua de mármol, los sillones negros y la lámpara de pie. Aquí no hay ventana, ni día ni noche.' },
+    { id: 'shop:out-agente', theme: 'twinpeaks', kind: 'avatar', outfit: 'agente', name: 'Traje de agente especial', icon: '🕴️', price: 450, desc: 'Traje oscuro, camisa blanca y corbata negra estrecha, impecable para investigar.' },
+    { id: 'shop:room-twinpeaks', theme: 'twinpeaks', kind: 'room', room: 'twinpeaks', name: 'Cartel de bienvenida al pueblo', icon: '🌲', price: 350, desc: 'De madera, con las montañas, los pinos y el nombre del pueblo. En la pared.' },
+    { id: 'shop:room-zigzag', theme: 'twinpeaks', kind: 'room', room: 'zigzag', name: 'Alfombra de zigzag', icon: '⚫', price: 300, desc: 'Blanca y negra, como el suelo de la habitación roja. Sustituye a la alfombra.' },
+    { id: 'shop:room-cafetarta', theme: 'twinpeaks', kind: 'room', room: 'cafetarta', name: 'Café y tarta de cerezas', icon: '🍒', price: 250, desc: 'Un café condenadamente bueno, bien caliente, y un trozo de tarta de cerezas. Para la mesa auxiliar.' },
+    { id: 'shop:room-grabadora', theme: 'twinpeaks', kind: 'room', room: 'grabadora', name: 'Grabadora de bolsillo', icon: '📼', price: 200, desc: 'Para dictarle a Diane cómo va el estudio. Para la mesa auxiliar.' },
+    { id: 'shop:room-leno', theme: 'twinpeaks', kind: 'room', room: 'leno', name: 'El leño', icon: '🪵', price: 250, desc: 'Un leño que sabe cosas. Para la mesa auxiliar.' },
+    // Stranger Things
+    { id: 'shop:skin-byers', theme: 'stranger', kind: 'skin', skin: 'byers', name: 'El salón del abecedario', icon: '🎄', price: 1000, desc: 'Friso de madera, papel pintado y el abecedario pintado en la pared con una bombilla de colores sobre cada letra, que se encienden y se apagan. Con el sofá de flores.' },
+    { id: 'shop:out-hellfire', theme: 'stranger', kind: 'avatar', outfit: 'hellfire', name: 'Camiseta del club de rol', icon: '🎲', price: 400, desc: 'Negra, con las mangas rojas y el escudo rojo y blanco del club.' },
+    { id: 'shop:room-lucesabc', theme: 'stranger', kind: 'room', room: 'lucesabc', name: 'Abecedario con luces', icon: '💡', price: 400, desc: 'Un trozo de pared con las letras pintadas y sus bombillas que parpadean. En la pared.' },
+    { id: 'shop:room-gofres', theme: 'stranger', kind: 'room', room: 'gofres', name: 'Plato de gofres', icon: '🧇', price: 200, desc: 'Gofres congelados, recién tostados. Para la mesa auxiliar.' },
+    { id: 'shop:room-walkie', theme: 'stranger', kind: 'room', room: 'walkie', name: 'Walkie-talkie', icon: '📻', price: 200, desc: 'Para hablar con la pandilla. Cambio. Para la mesa auxiliar.' },
+    // The Office
+    { id: 'shop:skin-dunder', theme: 'office', kind: 'skin', skin: 'dunder', name: 'La oficina de la papelera', icon: '🏢', price: 900, desc: 'Paredes beis, techo de placas con fluorescentes, ventana con persianas, el letrero de la empresa, mamparas de cubículo, dispensador de agua y moqueta gris.' },
+    { id: 'shop:room-gelatina', theme: 'office', kind: 'room', room: 'gelatina', name: 'Grapadora en gelatina', icon: '🟨', price: 250, desc: 'La broma clásica a tu compañero de mesa. Para la mesa auxiliar.' },
+    { id: 'shop:room-dundie', theme: 'office', kind: 'room', room: 'dundie', name: 'Premio de la oficina', icon: '🏆', price: 250, desc: 'La figurita dorada de los premios anuales de la oficina. Para la mesa auxiliar.' },
+    { id: 'shop:room-tazajefe', theme: 'office', kind: 'room', room: 'tazajefe', name: 'Taza del mejor jefe del mundo', icon: '☕', price: 200, desc: 'Blanca, con la frase en letras negras. Para la mesa auxiliar.' },
     // Series de médicos
     { id: 'shop:skin-house', theme: 'medicas', kind: 'skin', skin: 'house', name: 'Despacho del diagnóstico', icon: '🩺', price: 950, desc: 'Paredes de cristal con el pasillo detrás, la pizarra del diagnóstico diferencial (con el lupus rodeado) y la guitarra roja.' },
     { id: 'shop:room-bola', theme: 'medicas', kind: 'room', room: 'bola', name: 'Pelota gigante roja y gris', icon: '🔴', price: 250, desc: 'La que se lanza contra la pared para pensar el diagnóstico. En el suelo, a la izquierda.' },
@@ -369,7 +391,7 @@
   Shop.SECTIONS = [
     ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados'], ['deco', '🪴 Plantas'], ['mascotas', '🐾 Mascotas']
   ];
-  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'medicas'];
+  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'twinpeaks', 'stranger', 'office', 'medicas'];
   function sectionItems(sec, theme) {
     if (sec === 'colecciones') return Shop.ITEMS.filter(function (x) { return x.theme === theme; });
     if (sec === 'cuartos') return Shop.ITEMS.filter(function (x) { return x.kind === 'skin'; });
