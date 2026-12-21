@@ -625,8 +625,8 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
 - **Seinfeld** 🥨: **el apartamento del cómico** (paredes crema, la bici colgada, la cocina con las
   cajas de cereales encima de los armarios y la puerta), camisa con chorreras, bici colgada para cualquier
   pared, cajas de cereales, figurita del superhéroe y la parte de arriba del muffin.
-- **Notting Hill** 📘: **la librería de viajes** (estanterías llenas de guías, letrero azul, escaparate y
-  mostrador), la puerta azul (sustituye a la puerta del cuarto y entras por ella; no a la vez que la de
+- **Notting Hill** 📘: **la librería de viajes** (una librería de madera entera con cornisa, tres cuerpos
+  de baldas, bola del mundo, escalera, letrero azul, escaparate y mesita con libros), la puerta azul (sustituye a la puerta del cuarto y entras por ella; no a la vez que la de
   Moria), póster de la película de ciencia ficción, zumo de naranja y guía de viaje.
 - **Series de médicos** 🩺: **despacho del diagnóstico** (paredes de cristal, pizarra del diagnóstico
   diferencial con el lupus rodeado, guitarra roja), pelota gigante roja y gris, guitarra roja y el perro

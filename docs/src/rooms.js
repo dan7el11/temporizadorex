@@ -858,34 +858,60 @@
       r += px(0, 69, RW, 3, '#6e4426');
       return r;
     },
-    // Librería de viajes del barrio: estanterías hasta el techo llenas de
-    // guías, el letrero azul, el escaparate y el mostrador con la caja
+    // Librería de viajes del barrio: una librería de madera entera, con su
+    // cornisa y su zócalo, tres cuerpos de baldas llenos de guías, la
+    // escalera apoyada, el letrero azul encima y el escaparate
     libreria: function (part, wx, curtain, flyEl) {
-      let r = px(0, 0, RW, 69, '#e8dcc2');
-      // Escaparate con marco azul y el letrero encima
+      let r = px(0, 0, RW, 69, '#e8dcc2') + px(0, 0, RW, 1, '#f2e8d4') + px(0, 60, RW, 9, '#d8c8a8') + px(0, 60, RW, 1, '#c4b290');
+      // Escaparate con marco azul
       r += windowArt(curtain, part, flyEl, wx, { frame: '#2a4a7a', noCurtains: true });
-      // Estanterías llenas de libros
-      r += px(42, 10, 78, 59, '#5c3820');
-      const cols = ['#c8232f', '#2a5bd7', '#2e9a5a', '#e0a526', '#7a3fa0', '#e06a2a', '#2b2f3a', '#f2f0ea', '#3f8aa8', '#a83a5a'];
-      for (let sy = 12, row = 0; sy < 66; sy += 10, row++) {
-        r += px(43, sy + 8, 76, 2, '#3e2614');
-        for (let x = 44, k = row * 3; x < 118; k++) {
-          const w = 2 + (k * 7) % 3, h = 5 + (k * 5) % 4;
-          if (x + w > 118) break;
-          if ((k * 11) % 17 === 0) { r += px(x, sy + 8 - 2, 6, 2, cols[(k + 3) % 10]); x += 7; continue; }   // libros tumbados
-          r += px(x, sy + 8 - h, w, h, cols[k % 10]) + px(x, sy + 8 - h + 1, w, 1, shade(cols[k % 10], 0.3));
-          x += w + ((k * 3) % 5 === 0 ? 1 : 0);
+      // Letrero azul con el nombre, centrado sobre la librería
+      r += px(50, 1, 61, 8, '#22406e') + px(51, 2, 59, 6, '#2f5590');
+      r += pixText('TRAVEL BOOK CO', 53, 3, '#f2e8c8');
+      // La librería: cornisa, laterales, zócalo y tres cuerpos
+      const X0 = 45, X1 = 116, T = 12, B = 69;
+      r += px(X0, T, X1 - X0, B - T, '#5c3820');
+      r += px(X0 - 2, T - 2, X1 - X0 + 4, 3, '#6e4426') + px(X0 - 2, T - 2, X1 - X0 + 4, 1, '#8a5a34') + px(X0 - 1, T + 1, X1 - X0 + 2, 1, '#4a2e1a');
+      r += px(X0, B - 3, X1 - X0, 3, '#4a2e1a') + px(X0, B - 3, X1 - X0, 1, '#6e4426');
+      const bays = [[X0 + 2, 67], [70, 90], [93, X1 - 2]];
+      const shelves = [T + 2, 23, 34, 45, 56, B - 3];
+      const cols = ['#c8232f', '#2a5bd7', '#2e9a5a', '#e0a526', '#7a3fa0', '#e06a2a', '#2b3a5a', '#f2ead8', '#3f8aa8', '#a83a5a', '#6b8e3a', '#d8b07a'];
+      bays.forEach(function (bay, bi) {
+        r += px(bay[0], T + 2, bay[1] - bay[0] + 1, B - T - 5, '#3e2614');
+        if (bi < 2) r += px(bay[1] + 1, T + 2, 2, B - T - 5, '#5c3820') + px(bay[1] + 1, T + 2, 1, B - T - 5, '#6e4426');
+        for (let si = 0; si < shelves.length - 1; si++) {
+          const top = shelves[si], bot = shelves[si + 1] - 2;   // los libros se apoyan en bot
+          if (si < shelves.length - 2) r += px(bay[0], bot + 1, bay[1] - bay[0] + 1, 2, '#6e4426') + px(bay[0], bot + 1, bay[1] - bay[0] + 1, 1, '#8a5a34');
+          const seed = bi * 7 + si * 3;
+          // En algún hueco: una bola del mundo o un montón de libros tumbados
+          let x = bay[0] + 1, k = seed;
+          const special = (seed % 5 === 1) ? 'globe' : (seed % 5 === 3) ? 'stack' : '';
+          const sx = special ? bay[1] - 6 : 999;
+          while (x < Math.min(bay[1], sx) - 1) {
+            const w = 2 + (k * 7) % 2, h = Math.min(bot - top, 6 + (k * 5) % 3);
+            const c = cols[(k * 5 + si) % cols.length];
+            r += px(x, bot - h + 1, w, h, c) + px(x, bot - h + 2, w, 1, shade(c, 0.35)) + px(x, bot - 1, w, 1, shade(c, -0.2));
+            x += w + ((k % 6) === 4 ? 1 : 0);
+            k++;
+          }
+          if (special === 'globe') {
+            const gx = bay[1] - 3, gy = bot - 4;
+            r += px(gx - 2, bot, 5, 1, '#c9a227') + px(gx, bot - 1, 1, 1, '#c9a227') + px(gx - 2, gy - 2, 5, 5, '#3f8aa8') + px(gx - 1, gy - 3, 3, 1, '#3f8aa8') + px(gx - 1, gy + 3, 3, 1, '#3f8aa8') + px(gx - 1, gy - 1, 2, 2, '#6b8e3a') + px(gx + 1, gy + 1, 1, 1, '#6b8e3a');
+          } else if (special === 'stack') {
+            [0, 1, 2].forEach(function (q) { const c = cols[(seed + q * 4) % cols.length]; r += px(bay[1] - 6 + (q % 2), bot - q * 2 - 1, 6, 2, c) + px(bay[1] - 6 + (q % 2), bot - q * 2 - 1, 6, 1, shade(c, 0.3)); });
+          }
         }
-      }
-      // Letrero azul con el nombre
-      r += px(48, 1, 64, 8, '#2a4a7a') + px(49, 2, 62, 6, '#33589a');
-      r += pixText('TRAVEL BOOK CO', 50, 3, '#f2e8c8');
-      // Mostrador con la caja registradora
-      r += px(94, 50, 26, 19, '#7a4a2a') + px(94, 50, 26, 2, '#9a6a40') + px(96, 54, 22, 1, '#5c3820');
-      r += px(104, 43, 10, 7, '#3a3c44') + px(105, 44, 8, 2, '#9fd3a8') + px(105, 47, 8, 2, '#5a5d66');
+      });
+      // Escalera de biblioteca apoyada en el último cuerpo
+      for (let y = 16; y < 69; y++) { const o = Math.round((69 - y) * 0.09); r += px(100 + o, y, 1, 1, '#a8764a') + px(108 + o, y, 1, 1, '#a8764a'); if (y % 7 === 0) r += px(100 + o, y, 9, 1, '#8a5a34'); }
+      r += px(99, 68, 3, 1, '#3a2a1a') + px(107, 68, 3, 1, '#3a2a1a');
+      // Una mesita bajo el escaparate con libros expuestos
+      r += px(6, 52, 32, 2, '#7a4a2a') + px(8, 54, 2, 15, '#5c3820') + px(34, 54, 2, 15, '#5c3820');
+      [[9, '#c8232f'], [17, '#2a5bd7'], [25, '#e0a526']].forEach(function (b) { r += px(b[0], 46, 6, 6, b[1]) + px(b[0] + 1, 47, 4, 2, '#f2ead8') + px(b[0], 51, 6, 1, shade(b[1], -0.3)); });
       // Suelo de madera
       r += px(0, 72, RW, 28, '#9a6a40');
       for (let y = 72; y < RH; y += 4) r += px(0, y, RW, 1, '#7a4e2c');
+      for (let y = 72, q = 0; y < RH; y += 4, q++) for (let x = (q % 3) * 9; x < RW; x += 27) r += px(x, y, 1, 4, '#7a4e2c');
       r += px(0, 69, RW, 3, '#4a2e1a');
       return r;
     },
