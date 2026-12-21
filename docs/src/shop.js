@@ -26,6 +26,8 @@
     ['twinpeaks', 'Twin Peaks', '🌲'],
     ['stranger', 'Stranger Things', '💡'],
     ['office', 'The Office', '📎'],
+    ['seinfeld', 'Seinfeld', '🥨'],
+    ['nottinghill', 'Notting Hill', '📘'],
     ['medicas', 'Series de médicos', '🩺'],
     ['cuartos', 'Cuartos famosos', '🏠'],
     ['peinados', 'Peinados famosos', '💇'],
@@ -119,6 +121,19 @@
     { id: 'shop:room-gelatina', theme: 'office', kind: 'room', room: 'gelatina', name: 'Grapadora en gelatina', icon: '🟨', price: 250, desc: 'La broma clásica a tu compañero de mesa. Para la mesa auxiliar.' },
     { id: 'shop:room-dundie', theme: 'office', kind: 'room', room: 'dundie', name: 'Premio de la oficina', icon: '🏆', price: 250, desc: 'La figurita dorada de los premios anuales de la oficina. Para la mesa auxiliar.' },
     { id: 'shop:room-tazajefe', theme: 'office', kind: 'room', room: 'tazajefe', name: 'Taza del mejor jefe del mundo', icon: '☕', price: 200, desc: 'Blanca, con la frase en letras negras. Para la mesa auxiliar.' },
+    // Seinfeld
+    { id: 'shop:skin-jerry', theme: 'seinfeld', kind: 'skin', skin: 'jerry', name: 'El apartamento del cómico', icon: '🥣', price: 1000, desc: 'Paredes crema, la bici de carretera colgada en la pared, la cocina con las cajas de cereales encima de los armarios y la puerta por la que el vecino entra sin llamar.' },
+    { id: 'shop:out-chorreras', theme: 'seinfeld', kind: 'avatar', outfit: 'chorreras', name: 'Camisa con chorreras', icon: '👚', price: 450, desc: 'Blanca, abullonada y con volantes en el pecho. No querías ponértela, pero aquí estás.' },
+    { id: 'shop:room-bici', theme: 'seinfeld', kind: 'room', room: 'bici', name: 'Bici colgada en la pared', icon: '🚲', price: 350, desc: 'Una bici de carretera roja colgada de un gancho. En la pared.' },
+    { id: 'shop:room-cereales', theme: 'seinfeld', kind: 'room', room: 'cereales', name: 'Cajas de cereales', icon: '🥣', price: 200, desc: 'Para cenar cereales a cualquier hora. Para la mesa auxiliar.' },
+    { id: 'shop:room-superheroe', theme: 'seinfeld', kind: 'room', room: 'superheroe', name: 'Figurita del superhéroe', icon: '🦸', price: 250, desc: 'El de la capa roja, con los brazos en jarras. Para la mesa auxiliar.' },
+    { id: 'shop:room-muffin', theme: 'seinfeld', kind: 'room', room: 'muffin', name: 'La parte de arriba del muffin', icon: '🧁', price: 200, desc: 'Solo la parte de arriba, que es la mejor. Para la mesa auxiliar.' },
+    // Notting Hill
+    { id: 'shop:skin-libreria', theme: 'nottinghill', kind: 'skin', skin: 'libreria', name: 'La librería de viajes', icon: '📚', price: 1000, desc: 'Estanterías hasta el techo llenas de guías, el letrero azul con el nombre, el escaparate y el mostrador con la caja registradora.' },
+    { id: 'shop:room-puertaazul', theme: 'nottinghill', kind: 'room', room: 'puertaazul', name: 'La puerta azul', icon: '🚪', price: 450, desc: 'La puerta de tu cuarto pasa a ser la azul del piso: marco blanco, montante en abanico, aldaba dorada y peldaños. Al llegar a estudiar entras por ella. No se puede tener a la vez que la de Moria.' },
+    { id: 'shop:room-helix', theme: 'nottinghill', kind: 'room', room: 'helix', name: 'Póster de la película de ciencia ficción', icon: '🎞️', price: 300, desc: 'La película de la actriz famosa: fondo negro, espiral azul y el título en dorado. En la pared.' },
+    { id: 'shop:room-zumo', theme: 'nottinghill', kind: 'room', room: 'zumo', name: 'Zumo de naranja', icon: '🍊', price: 150, desc: 'Un vaso lleno; con cuidado al doblar la esquina. Para la mesa auxiliar.' },
+    { id: 'shop:room-guia', theme: 'nottinghill', kind: 'room', room: 'guia', name: 'Guía de viaje', icon: '📘', price: 150, desc: 'Comprada en la librería del barrio, con la foto en la portada. Para la mesa auxiliar.' },
     // Series de médicos
     { id: 'shop:skin-house', theme: 'medicas', kind: 'skin', skin: 'house', name: 'Despacho del diagnóstico', icon: '🩺', price: 950, desc: 'Paredes de cristal con el pasillo detrás, la pizarra del diagnóstico diferencial (con el lupus rodeado) y la guitarra roja.' },
     { id: 'shop:room-bola', theme: 'medicas', kind: 'room', room: 'bola', name: 'Pelota gigante roja y gris', icon: '🔴', price: 250, desc: 'La que se lanza contra la pared para pensar el diagnóstico. En el suelo, a la izquierda.' },
@@ -391,7 +406,7 @@
   Shop.SECTIONS = [
     ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados'], ['deco', '🪴 Plantas'], ['mascotas', '🐾 Mascotas']
   ];
-  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'twinpeaks', 'stranger', 'office', 'medicas'];
+  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'twinpeaks', 'stranger', 'office', 'seinfeld', 'nottinghill', 'medicas'];
   function sectionItems(sec, theme) {
     if (sec === 'colecciones') return Shop.ITEMS.filter(function (x) { return x.theme === theme; });
     if (sec === 'cuartos') return Shop.ITEMS.filter(function (x) { return x.kind === 'skin'; });

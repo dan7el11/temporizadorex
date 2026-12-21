@@ -1154,7 +1154,7 @@
     if (t < 1300) {
       // Entra andando desde la derecha, con pasos
       const k = t / 1300;
-      // Con la puerta de Moria, entra por ella (está en la pared, junto a la mesa)
+      // Con la puerta de Moria o la azul, entra por ella (está en la pared, junto a la mesa)
       const x0 = door ? 64 : 104;
       const x = Math.round(x0 - (x0 - 46) * k);
       return { mode: Math.floor(t / 170) % 2 ? 'stand' : 'step', mood: 'happy', x: x, lamp: dark ? false : undefined, noProps: true };
@@ -1233,8 +1233,8 @@
     const has = function (deco, id) { return !!(deco && Array.isArray(deco.items) && deco.items.indexOf(id) >= 0); };
     const myDeco = roomView0 ? Rooms.config() : null;
     const pirate = function (deco, cfg) { return !!(cfg && cfg.hat === 'paja') || has(deco, 'bandera') || has(deco, 'timon') || has(deco, 'figuras'); };
-    const meEnter = enterFrame(enter.me, part, roomView0 && has(myDeco, 'escoba'), roomView0 && pirate(myDeco, Avatar.config()), roomView0 && has(myDeco, 'puertaelfica'));
-    const peerEnter = fx ? null : enterFrame(enter.peer, part, roomView0 && ps && has(ps.roomDeco, 'escoba'), roomView0 && ps && pirate(ps.roomDeco, ps.avatar), roomView0 && ps && has(ps.roomDeco, 'puertaelfica'));
+    const meEnter = enterFrame(enter.me, part, roomView0 && has(myDeco, 'escoba'), roomView0 && pirate(myDeco, Avatar.config()), roomView0 && (has(myDeco, 'puertaelfica') || has(myDeco, 'puertaazul')));
+    const peerEnter = fx ? null : enterFrame(enter.peer, part, roomView0 && ps && has(ps.roomDeco, 'escoba'), roomView0 && ps && pirate(ps.roomDeco, ps.avatar), roomView0 && ps && (has(ps.roomDeco, 'puertaelfica') || has(ps.roomDeco, 'puertaazul')));
     if (meEnter || peerEnter) setTimeout(function () { Scene.render(lastState); }, 130);
     // Cansancio: el avatar y la mesa lo reflejan (y tu pareja lo ve)
     const tired = global.Progress ? Progress.tired() : 0;

@@ -38,7 +38,7 @@
     // Añadidos después (al final para no mover los ya guardados)
     ['#e98bb3', 'Pijama rosa'],
     ['equipo', 'Camiseta de vóley negra y naranja', 'shop:out-equipo'], ['capa', 'Capa élfica', 'shop:out-capa'],
-    ['agente', 'Traje de agente especial', 'shop:out-agente'], ['hellfire', 'Camiseta del club de rol', 'shop:out-hellfire']
+    ['agente', 'Traje de agente especial', 'shop:out-agente'], ['hellfire', 'Camiseta del club de rol', 'shop:out-hellfire'], ['chorreras', 'Camisa con chorreras', 'shop:out-chorreras']
   ];
   // Orden en el editor: los colores lisos juntos
   Avatar.OUTFIT_ORDER = [0, 1, 2, 5, 15, 4, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14];
@@ -63,7 +63,8 @@
     equipo: { base: '#1f1f26', pants: '#1f1f26', sw: 'linear-gradient(180deg,#1f1f26 30%,#f08a24 30%,#f08a24 42%,#1f1f26 42%)' },
     capa: { base: '#3e5f3a', pants: '#6b5a40', sw: 'linear-gradient(90deg,#3e5f3a 40%,#c9b98a 40%,#c9b98a 60%,#3e5f3a 60%)' },
     agente: { base: '#23242c', pants: '#23242c', sw: 'linear-gradient(90deg,#23242c 38%,#f6f6f2 38%,#f6f6f2 46%,#14141a 46%,#14141a 54%,#f6f6f2 54%,#f6f6f2 62%,#23242c 62%)' },
-    hellfire: { base: '#1a1a1e', pants: '#3a4a6a', sw: 'radial-gradient(circle at 50% 45%,#d8343f 0 22%,#1a1a1e 23%)' }
+    hellfire: { base: '#1a1a1e', pants: '#3a4a6a', sw: 'radial-gradient(circle at 50% 45%,#d8343f 0 22%,#1a1a1e 23%)' },
+    chorreras: { base: '#f6f2e6', pants: '#3a3a46', sw: 'repeating-linear-gradient(180deg,#f6f2e6 0 3px,#ddd5c2 3px 4px)' }
   };
   Avatar.THEMED = THEMED;
   // Bufandas: [clave, nombre, colores, id de la tienda]
@@ -1719,6 +1720,13 @@
       }
       put(px, 24, top, '#14141a'); put(px, 23, top, '#14141a'); put(px, 25, top, '#14141a');
       for (let y = top + 6; y <= bot; y += 4) { put(px, 24 - Math.round(2 + (y - top) * 0.32) - 2, y, '#4a4b56'); }
+    } else if (kind === 'chorreras') {
+      // Camisa abullonada con volantes en el pecho
+      for (let y = top + 1; y <= bot; y++) {
+        const wv = (y - top) % 3;
+        for (let x = 22 - wv; x <= 26 + wv; x++) at(x, y, x === 22 - wv || x === 26 + wv ? '#cfc6b0' : '#fffdf6');
+      }
+      for (let y = top + 3; y <= bot; y += 3) { at(18, y, clothR.line); at(30, y, clothR.line); }
     } else if (kind === 'hellfire') {
       // Camiseta negra con el escudo rojo y blanco del club (y mangas rojas)
       const ex = full ? 20 : 20, ey = full ? 42 : 41;

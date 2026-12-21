@@ -51,16 +51,18 @@
     ['grabadora', '📼 Grabadora de bolsillo', 'shop:room-grabadora'], ['leno', '🪵 El leño', 'shop:room-leno'],
     ['lucesabc', '💡 Abecedario con luces', 'shop:room-lucesabc'], ['gofres', '🧇 Plato de gofres', 'shop:room-gofres'], ['walkie', '📻 Walkie-talkie', 'shop:room-walkie'],
     ['gelatina', '🟨 Grapadora en gelatina', 'shop:room-gelatina'], ['dundie', '🏆 Premio de la oficina', 'shop:room-dundie'], ['tazajefe', '☕ Taza del mejor jefe del mundo', 'shop:room-tazajefe'],
+    ['bici', '🚲 Bici colgada en la pared', 'shop:room-bici'], ['cereales', '🥣 Cajas de cereales', 'shop:room-cereales'], ['superheroe', '🦸 Figurita del superhéroe', 'shop:room-superheroe'], ['muffin', '🧁 La parte de arriba del muffin', 'shop:room-muffin'],
+    ['puertaazul', '🚪 La puerta azul', 'shop:room-puertaazul'], ['helix', '🎞️ Póster de la película de ciencia ficción', 'shop:room-helix'], ['zumo', '🍊 Zumo de naranja', 'shop:room-zumo'], ['guia', '📘 Guía de viaje', 'shop:room-guia'],
     ['bola', '🔴 Pelota gigante roja y gris', 'shop:room-bola'], ['guitarra', '🎸 Guitarra roja', 'shop:room-guitarra'], ['rowdy', '🐕 Perro disecado del conserje', 'shop:room-rowdy']
   ];
   // En la mesa auxiliar caben 3 cosas: al poner una cuarta se quita la más antigua.
-  Rooms.DESK = ['darcy', 'te', 'cartas', 'varita', 'carne', 'trofeo', 'figuras', 'bonsai', 'cactusmesa', 'anillo', 'tazaperk', 'hugsy', 'frasco', 'cafetarta', 'grabadora', 'leno', 'gofres', 'walkie', 'gelatina', 'dundie', 'tazajefe'];
+  Rooms.DESK = ['darcy', 'te', 'cartas', 'varita', 'carne', 'trofeo', 'figuras', 'bonsai', 'cactusmesa', 'anillo', 'tazaperk', 'hugsy', 'frasco', 'cafetarta', 'grabadora', 'leno', 'gofres', 'walkie', 'gelatina', 'dundie', 'tazajefe', 'cereales', 'superheroe', 'muffin', 'zumo', 'guia'];
   const DESK_X = [75, 83, 91];
   // Objetos que comparten sitio en la pared: poner uno quita el otro.
   Rooms.SLOT = { poster: 'a', pemberley: 'a', amanecer: 'a', bandera: 'a', estadio: 'a', diploma: 'b', estandarte: 'b', mapa: 'b', camiseta: 'b',
     // Rincón del suelo (una planta grande) y lado derecho del alféizar
     planta: 'p', monstera: 'p', cactus: 'p', kentia: 'p', ficus: 'p', sansevieria: 'p', olivo: 'p',
-    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'b', twinpeaks: 'a', lucesabc: 'a', alfombra: 'r', zigzag: 'r' };
+    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'd', puertaazul: 'd', bici: 'a', helix: 'a', twinpeaks: 'a', lucesabc: 'a', alfombra: 'r', zigzag: 'r' };
   // Recorte de cada objeto para verlo suelto (en la tienda): [x, y, ancho, alto]
   const BOX = {
     pemberley: [45, 6, 22, 18], amanecer: [44, 3, 22, 27], rosas: [7, 28, 12, 15], escoba: [0, 46, 16, 52], estandarte: [64, 15, 18, 22],
@@ -70,7 +72,7 @@
     sansevieria: [96, 48, 24, 42], olivo: [93, 42, 27, 48], suculentas: [20, 30, 20, 15], orquidea: [21, 21, 18, 24], lavanda: [20, 26, 20, 19],
     potus: [100, 10, 20, 38], voley: [62, 86, 18, 14], vuela: [46, 2, 20, 30], camiseta10: [64, 14, 20, 20], mapatm: [43, 4, 24, 22], espada: [62, 12, 22, 26],
     mirilla: [64, 12, 20, 24], bola: [0, 80, 22, 20], guitarra: [60, 50, 18, 34], rowdy: [0, 78, 20, 22],
-    futbolin: [74, 80, 30, 20], twinpeaks: [43, 3, 24, 26], lucesabc: [43, 2, 26, 32], zigzag: [14, 84, 92, 16], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60]
+    futbolin: [74, 80, 30, 20], twinpeaks: [43, 3, 24, 26], lucesabc: [43, 2, 26, 32], zigzag: [14, 84, 92, 16], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60], puertaazul: [58, 14, 32, 58], bici: [90, 40, 28, 26], helix: [92, 3, 25, 30]
   };
   Rooms.DESK.forEach(function (id) { BOX[id] = [72, 64, 24, 20]; });
   const DEFAULT = { wall: 0, floor: 0, curtain: 0, skin: '', items: ['estanteria', 'planta', 'reloj'] };
@@ -79,7 +81,8 @@
     ['gimnasio', 'Gimnasio de vóley', 'shop:skin-gimnasio'], ['sala', 'Sala común del castillo', 'shop:skin-sala'],
     ['monica', 'Apartamento de Mónica', 'shop:skin-monica'], ['centralperk', 'La cafetería del sofá naranja', 'shop:skin-centralperk'],
     ['house', 'Despacho del diagnóstico', 'shop:skin-house'],
-    ['redroom', 'La habitación roja', 'shop:skin-redroom'], ['byers', 'El salón del abecedario', 'shop:skin-byers'], ['dunder', 'La oficina de la papelera', 'shop:skin-dunder']];
+    ['redroom', 'La habitación roja', 'shop:skin-redroom'], ['byers', 'El salón del abecedario', 'shop:skin-byers'], ['dunder', 'La oficina de la papelera', 'shop:skin-dunder'],
+    ['jerry', 'El apartamento del cómico', 'shop:skin-jerry'], ['libreria', 'La librería de viajes', 'shop:skin-libreria']];
 
   /** Añade un objeto; si su sitio en la pared está ocupado, quita el que había. */
   Rooms.place = function (items, id) {
@@ -611,6 +614,18 @@
     });
     return r;
   }
+  /** Bici de carretera colgada de la pared (esquina superior izquierda en x, y). */
+  function bikeArt(x, y) {
+    let r = px(x + 11, y - 2, 2, 3, '#6b6f7a');   // gancho
+    [[x + 5, y + 10], [x + 19, y + 10]].forEach(function (c) {
+      for (let a = 0; a < 32; a++) { const t = a / 32 * Math.PI * 2; r += px(Math.round(c[0] + Math.cos(t) * 5), Math.round(c[1] + Math.sin(t) * 5), 1, 1, '#1e1e24'); }
+      r += px(c[0], c[1], 1, 1, '#9aa1ad');
+    });
+    // Cuadro, manillar y sillín
+    for (let k = 0; k <= 7; k++) r += px(x + 5 + k, y + 10 - Math.round(k * 0.7), 1, 1, '#d8343f') + px(x + 12 + k, y + 5 + Math.round(k * 0.7), 1, 1, '#d8343f');
+    r += px(x + 9, y + 4, 9, 1, '#d8343f') + px(x + 8, y + 2, 4, 1, '#1e1e24') + px(x + 17, y + 2, 1, 3, '#9aa1ad') + px(x + 17, y + 2, 3, 1, '#1e1e24');
+    return r;
+  }
   const SKIN_ART = {
     // Cuarto en la azotea de la pensión (Hey Arnold!): el techo inclinado es todo
     // de cristal, con su retícula, y por él se ve el cielo (y el clima de
@@ -817,6 +832,61 @@
       r += px(0, 72, RW, 28, '#8a8d96');
       for (let i = 0; i < 80; i++) r += px((i * 41) % RW, 73 + (i * 17) % 26, 1, 1, i % 2 ? '#7a7d86' : '#9a9da6');
       r += px(0, 69, RW, 3, '#5c5f68');
+      return r;
+    },
+    // Apartamento del cómico neoyorquino: paredes crema, la bici colgada, la
+    // cocina con las cajas de cereales encima de los armarios y la puerta
+    jerry: function (part, wx, curtain, flyEl) {
+      let r = px(0, 0, RW, 69, '#ece3cf') + px(0, 0, RW, 2, '#f6f0e2');
+      r += windowArt(curtain, part, flyEl, wx);
+      // Bici colgada en la pared
+      r += bikeArt(44, 12);
+      // Puerta con la cadena (por donde entra el vecino deslizándose)
+      r += px(72, 26, 16, 43, '#f4efe6') + px(73, 27, 14, 42, '#7a4a2a') + px(74, 29, 12, 18, '#86532f') + px(74, 49, 12, 18, '#86532f');
+      r += px(84, 46, 2, 2, '#e0b43a') + px(80, 36, 1, 1, '#c9a227') + px(81, 37, 1, 1, '#9aa1ad') + px(82, 38, 1, 1, '#9aa1ad') + px(83, 37, 1, 1, '#9aa1ad');
+      // Cocina: armarios blancos con las cajas de cereales encima
+      r += px(92, 16, 28, 14, '#f6f4ee') + px(92, 29, 28, 1, '#cfc8bb') + px(105, 16, 1, 14, '#cfc8bb') + px(103, 22, 1, 2, '#9aa1ad') + px(107, 22, 1, 2, '#9aa1ad');
+      [[93, 7, '#e8c23a', '#c8232f'], [99, 5, '#3f72e8', '#ffffff'], [105, 8, '#e06a2a', '#f6e27a'], [111, 6, '#2e9a5a', '#f2f0ea'], [116, 9, '#c8232f', '#f2f0ea']].forEach(function (b) {
+        r += px(b[0], b[1], 5, 16 - b[1], b[2]) + px(b[0] + 1, b[1] + 2, 3, 2, b[3]) + px(b[0], b[1], 5, 1, shade(b[2], 0.25));
+      });
+      r += px(92, 46, 28, 23, '#f6f4ee') + px(92, 46, 28, 3, '#9a8a74') + px(105, 49, 1, 20, '#cfc8bb') + px(103, 55, 1, 3, '#9aa1ad') + px(107, 55, 1, 3, '#9aa1ad');
+      r += px(95, 40, 6, 6, '#b8b2a6') + px(96, 41, 4, 4, '#2b2f3a') + px(112, 42, 5, 4, '#f6f4ee') + px(113, 40, 3, 2, '#c8232f');   // tostadora y taza
+      // Suelo de tarima
+      r += px(0, 72, RW, 28, '#a8764a');
+      for (let y = 72; y < RH; y += 5) r += px(0, y, RW, 1, '#8a5c36');
+      for (let y = 72, k = 0; y < RH; y += 5, k++) for (let x = (k % 2) * 14; x < RW; x += 28) r += px(x, y, 1, 5, '#8a5c36');
+      r += px(0, 69, RW, 3, '#6e4426');
+      return r;
+    },
+    // Librería de viajes del barrio: estanterías hasta el techo llenas de
+    // guías, el letrero azul, el escaparate y el mostrador con la caja
+    libreria: function (part, wx, curtain, flyEl) {
+      let r = px(0, 0, RW, 69, '#e8dcc2');
+      // Escaparate con marco azul y el letrero encima
+      r += windowArt(curtain, part, flyEl, wx, { frame: '#2a4a7a', noCurtains: true });
+      // Estanterías llenas de libros
+      r += px(42, 10, 78, 59, '#5c3820');
+      const cols = ['#c8232f', '#2a5bd7', '#2e9a5a', '#e0a526', '#7a3fa0', '#e06a2a', '#2b2f3a', '#f2f0ea', '#3f8aa8', '#a83a5a'];
+      for (let sy = 12, row = 0; sy < 66; sy += 10, row++) {
+        r += px(43, sy + 8, 76, 2, '#3e2614');
+        for (let x = 44, k = row * 3; x < 118; k++) {
+          const w = 2 + (k * 7) % 3, h = 5 + (k * 5) % 4;
+          if (x + w > 118) break;
+          if ((k * 11) % 17 === 0) { r += px(x, sy + 8 - 2, 6, 2, cols[(k + 3) % 10]); x += 7; continue; }   // libros tumbados
+          r += px(x, sy + 8 - h, w, h, cols[k % 10]) + px(x, sy + 8 - h + 1, w, 1, shade(cols[k % 10], 0.3));
+          x += w + ((k * 3) % 5 === 0 ? 1 : 0);
+        }
+      }
+      // Letrero azul con el nombre
+      r += px(48, 1, 64, 8, '#2a4a7a') + px(49, 2, 62, 6, '#33589a');
+      r += pixText('TRAVEL BOOK CO', 50, 3, '#f2e8c8');
+      // Mostrador con la caja registradora
+      r += px(94, 50, 26, 19, '#7a4a2a') + px(94, 50, 26, 2, '#9a6a40') + px(96, 54, 22, 1, '#5c3820');
+      r += px(104, 43, 10, 7, '#3a3c44') + px(105, 44, 8, 2, '#9fd3a8') + px(105, 47, 8, 2, '#5a5d66');
+      // Suelo de madera
+      r += px(0, 72, RW, 28, '#9a6a40');
+      for (let y = 72; y < RH; y += 4) r += px(0, y, RW, 1, '#7a4e2c');
+      r += px(0, 69, RW, 3, '#4a2e1a');
       return r;
     },
     house: function (part, wx, curtain, flyEl) {
@@ -1478,6 +1548,60 @@
     const x = ctx.dx;
     return px(x + 1, 72, 6, 7, '#f6f4ee') + px(x + 7, 73, 2, 4, '#e8e4da') + px(x + 7, 74, 1, 2, '#f6f4ee') + px(x + 2, 74, 4, 1, '#1a1a1a') + px(x + 2, 76, 3, 1, '#1a1a1a') + px(x + 1, 78, 6, 1, '#cfc8bb') + px(x + 2, 72, 4, 1, '#6b4128');
   };
+  /* ── Seinfeld ───────────────────────────────────────────── */
+  DECO.bici = function () { return bikeArt(92, 44); };
+  DECO.cereales = function (part, ctx) {
+    // Dos cajas de cereales de colores
+    const x = ctx.dx;
+    return px(x, 69, 4, 10, '#e8c23a') + px(x + 1, 71, 2, 2, '#c8232f') + px(x, 69, 4, 1, '#f6e27a') + px(x + 4, 71, 4, 8, '#3f72e8') + px(x + 5, 73, 2, 2, '#ffffff') + px(x + 4, 71, 4, 1, '#7aa2f2');
+  };
+  DECO.superheroe = function (part, ctx) {
+    // Figurita del superhéroe de la capa roja, con los brazos en jarras
+    const x = ctx.dx;
+    return px(x + 1, 78, 7, 1, '#3a3c44') + px(x + 2, 69, 1, 8, '#c8232f') + px(x + 3, 68, 3, 2, '#efc29b') + px(x + 3, 67, 3, 1, '#1a1a1e') + px(x + 3, 70, 3, 4, '#2a5bd7') + px(x + 4, 71, 1, 1, '#f5d23a') + px(x + 2, 71, 1, 2, '#2a5bd7') + px(x + 6, 71, 1, 2, '#2a5bd7') + px(x + 3, 74, 3, 1, '#c8232f') + px(x + 3, 75, 1, 3, '#2a5bd7') + px(x + 5, 75, 1, 3, '#2a5bd7');
+  };
+  DECO.muffin = function (part, ctx) {
+    // Solo la parte de arriba del muffin, que es la mejor
+    const x = ctx.dx;
+    return px(x - 1, 78, 10, 1, '#e8e8ee') + px(x + 1, 74, 6, 4, '#8a5232') + px(x, 75, 8, 2, '#8a5232') + px(x + 1, 74, 6, 1, '#a86a3e') + px(x + 2, 75, 1, 1, '#3a1e10') + px(x + 5, 76, 1, 1, '#3a1e10') + px(x + 3, 77, 1, 1, '#3a1e10');
+  };
+  /* ── Notting Hill ───────────────────────────────────────── */
+  DECO.puertaazul = function (part, ctx) {
+    // La puerta azul del piso: marco blanco, montante de abanico, aldaba y
+    // buzón dorados y los peldaños
+    const X = 62, W = 24, Y = 20;
+    let r = px(X - 3, Y - 4, W + 6, 69 - Y + 4, '#f4efe6') + px(X - 3, Y - 4, W + 6, 1, '#cfc6b4');
+    // Montante en abanico
+    r += px(X, Y - 2, W, 7, '#2b3a4a');
+    for (let k = 0; k <= 6; k++) { const t = Math.PI * (k / 6); r += px(Math.round(X + W / 2 + Math.cos(t) * 10), Math.round(Y + 4 - Math.sin(t) * 5), 1, 1, '#f4efe6'); }
+    r += px(X, Y + 5, W, 1, '#f4efe6');
+    // Puerta con sus cuarterones
+    r += px(X, Y + 6, W, 69 - Y - 6, '#1f5fa8') + px(X, Y + 6, 1, 69 - Y - 6, '#2c72c0');
+    [[3, 10], [13, 10], [3, 26], [13, 26]].forEach(function (q) { r += px(X + q[0], Y + q[1], 8, 13, '#1a5296') + px(X + q[0], Y + q[1], 8, 1, '#3a80cc'); });
+    r += px(X + 10, Y + 21, 4, 2, '#e0b43a') + px(X + 11, Y + 16, 2, 3, '#e0b43a') + px(X + 19, Y + 25, 2, 2, '#e0b43a');
+    r += px(X - 4, 66, W + 8, 3, '#d8d2c4') + px(X - 4, 66, W + 8, 1, '#ece6d8');
+    if (ctx && ctx.entering) r += '<g class="room-door-open">' + px(X + 1, Y + 7, W - 2, 69 - Y - 8, '#fff6d8', ' opacity=".35"') + '</g>';
+    return r;
+  };
+  DECO.helix = function () {
+    // Póster de la película de ciencia ficción: fondo negro, espiral azul y
+    // el título
+    let r = px(93, 4, 23, 28, '#e8e4da') + px(94, 5, 21, 26, '#0f1220');
+    for (let a = 0; a < 44; a++) { const t = a / 44 * Math.PI * 4, rr = 1 + a / 6; r += px(Math.round(104 + Math.cos(t) * rr), Math.round(14 + Math.sin(t) * rr), 1, 1, a > 34 ? '#ffffff' : '#5ad0ff'); }
+    r += px(96, 7, 1, 1, '#ffffff') + px(112, 9, 1, 1, '#ffffff') + px(97, 21, 1, 1, '#ffffff');
+    r += pixText('HELIX', 95, 24, '#f2c94c');
+    return r;
+  };
+  DECO.zumo = function (part, ctx) {
+    // Vaso de zumo de naranja (cuidado, que se derrama)
+    const x = ctx.dx;
+    return px(x + 2, 70, 5, 9, '#e8f2f6', ' opacity=".7"') + px(x + 2, 72, 5, 7, '#f08a24') + px(x + 2, 72, 5, 1, '#f6b04a') + px(x + 3, 73, 1, 4, '#f6c47a') + px(x + 1, 79, 7, 1, '#cfd8dc');
+  };
+  DECO.guia = function (part, ctx) {
+    // Guía de viaje con su cubierta azul y una foto
+    const x = ctx.dx;
+    return px(x, 76, 9, 3, '#2a5bd7') + px(x, 76, 9, 1, '#4a7ae8') + px(x + 1, 78, 8, 1, '#f2f0ea') + px(x + 1, 72, 6, 4, '#f2f0ea') + px(x + 1, 72, 6, 1, '#2a5bd7') + px(x + 2, 73, 4, 2, '#e0a526') + px(x + 3, 74, 2, 1, '#3f8aa8');
+  };
   /* ── Series de médicos ─────────────────────────────────── */
   DECO.bola = function () {
     // Pelota gigante de dos colores (rojo y gris), con su sombra
@@ -1535,7 +1659,7 @@
   };
   // Orden de pintado: lo de la pared antes que lo del suelo
   const ORDER = ['luces', 'poster', 'pemberley', 'amanecer', 'bandera', 'estadio', 'reloj', 'diploma', 'estandarte', 'mapa', 'camiseta', 'foto', 'banderin', 'estanteria', 'pecera', 'pizarra',
-    'puertaelfica', 'twinpeaks', 'lucesabc', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra', 'zigzag'];
+    'puertaelfica', 'puertaazul', 'helix', 'bici', 'twinpeaks', 'lucesabc', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra', 'zigzag'];
   // Lo que se puede colocar a mano (todo lo que cuelga de la pared)
   Rooms.MOVABLE = ORDER.filter(function (id) { return ['rosas', 'suculentas', 'orquidea', 'lavanda', 'alfombra', 'zigzag'].indexOf(id) < 0; });
   const FLOOR_BACK = ['guitarra', 'baston', 'escoba', 'lampara', 'planta', 'monstera', 'cactus', 'kentia', 'ficus', 'sansevieria', 'olivo'];
