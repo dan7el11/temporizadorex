@@ -43,6 +43,7 @@
     // Orgullo y Prejuicio
     { id: 'shop:out-regencia', theme: 'oyp', kind: 'avatar', outfit: 'regencia', name: 'Vestido de la Regencia', icon: '👗', price: 450, desc: 'Talle alto, cinta azul y encaje: listo para el baile de Netherfield.' },
     { id: 'shop:hat-bonete', theme: 'oyp', kind: 'avatar', key: 'hat', val: 'bonete', off: '', name: 'Bonete con lazo', icon: '👒', price: 300, desc: 'Para pasear hasta Meryton aunque llueva.' },
+    { id: 'shop:mk-colorete', theme: 'oyp', kind: 'avatar', key: 'makeup', val: 'colorete', off: '', name: 'Colorete', icon: '🍑', price: 120, desc: 'Mejillas sonrosadas, como después de un paseo por el campo.' },
     { id: 'shop:room-pemberley', theme: 'oyp', kind: 'room', room: 'pemberley', name: 'Cuadro de Pemberley', icon: '🖼️', price: 350, desc: 'La casa grande junto al lago. Ocupa el sitio del póster.' },
     { id: 'shop:room-rosas', theme: 'oyp', kind: 'room', room: 'rosas', name: 'Rosas en la ventana', icon: '🌹', price: 200, desc: 'Un jarrón de rosas inglesas en el alféizar.' },
     { id: 'shop:room-cartas', theme: 'oyp', kind: 'room', room: 'cartas', name: 'Cartas, pluma y tintero', icon: '✒️', price: 250, desc: 'Cartas lacradas en tu mesa, por si alguien se declara por escrito.' },
@@ -56,6 +57,7 @@
     { id: 'shop:hat-mago', theme: 'hp', kind: 'avatar', key: 'hat', val: 'mago', off: '', name: 'Sombrero de mago', icon: '🧙', price: 350, desc: 'Puntiagudo, remendado y con la punta doblada.' },
     { id: 'shop:glasses-redondas', theme: 'hp', kind: 'avatar', key: 'roundGlasses', val: true, off: false, name: 'Gafas redondas', icon: '👓', price: 250, desc: 'Montura redonda y fina.' },
     { id: 'shop:scarf-casas', theme: 'hp', kind: 'avatar', key: 'scarf', val: 'casa', off: '', name: 'Bufandas de las cuatro casas', icon: '🧣', price: 300, desc: 'Con los colores de tu casa: escarlata y oro, verde y plata, azul y bronce o amarillo y negro. La casa se elige aquí arriba o en tu avatar.' },
+    { id: 'shop:mark-rayo', theme: 'hp', kind: 'avatar', key: 'mark', val: 'rayo', off: '', name: 'Cicatriz del rayo', icon: '⚡', price: 200, desc: 'En la frente, asomando bajo el flequillo. Se ve de frente y de perfil.' },
     { id: 'shop:room-escoba', theme: 'hp', kind: 'room', room: 'escoba', name: 'Escoba voladora', icon: '🧹', price: 300, desc: 'Apoyada junto al escritorio. Con ella en el cuarto, llegas a estudiar volando por la ventana.' },
     { id: 'shop:room-estandarte', theme: 'hp', kind: 'room', room: 'estandarte', name: 'Estandarte de casa', icon: '🚩', price: 300, desc: 'Con los colores y el animal de tu casa. Ocupa el sitio del diploma.' },
     { id: 'shop:room-varita', theme: 'hp', kind: 'room', room: 'varita', name: 'Varita y libro de hechizos', icon: '🪄', price: 300, desc: 'En tu mesa, soltando chispas.' },
@@ -64,6 +66,7 @@
     // One Piece
     { id: 'shop:out-chaleco', theme: 'op', kind: 'avatar', outfit: 'chaleco', name: 'Chaleco rojo pirata', icon: '🦺', price: 450, desc: 'Chaleco rojo abierto y pantalón corto azul.' },
     { id: 'shop:hat-paja', theme: 'op', kind: 'avatar', key: 'hat', val: 'paja', off: '', name: 'Sombrero de paja', icon: '👒', price: 400, desc: 'Con su cinta roja. Es tu tesoro: no lo pierdas.' },
+    { id: 'shop:mark-ojo', theme: 'op', kind: 'avatar', key: 'mark', val: 'ojo', off: '', name: 'Cicatriz bajo el ojo', icon: '🩹', price: 200, desc: 'Con sus puntos, bajo el ojo izquierdo: recuerdo de una promesa.' },
     { id: 'shop:room-bandera', theme: 'op', kind: 'room', room: 'bandera', name: 'Bandera pirata', icon: '🏴‍☠️', price: 300, desc: 'Calavera con sombrero de paja. Ocupa el sitio del póster.' },
     { id: 'shop:room-cofre', theme: 'op', kind: 'room', room: 'cofre', name: 'Cofre del tesoro', icon: '💰', price: 400, desc: 'Entreabierto y lleno de monedas que brillan.' },
     { id: 'shop:room-mapa', theme: 'op', kind: 'room', room: 'mapa', name: 'Mapa del tesoro', icon: '🗺️', price: 300, desc: 'Con la ruta marcada y la X. Ocupa el sitio del diploma.' },
@@ -81,11 +84,13 @@
     { id: 'shop:pet-banda', theme: 'river', kind: 'pet', val: 'banda', name: 'Camiseta de la banda para tu mascota', icon: '🐾', price: 250, desc: 'Blanca con la banda roja.' },
     // Haikyuu
     { id: 'shop:out-equipo', theme: 'haikyuu', kind: 'avatar', outfit: 'equipo', name: 'Camiseta de vóley negra y naranja', icon: '🏐', price: 450, desc: 'Negra con los hombros naranjas y el 10 en el pecho, como el pequeño gigante.' },
+    { id: 'shop:hat-cinta', theme: 'haikyuu', kind: 'avatar', key: 'hat', val: 'cinta', off: '', name: 'Cinta de deporte', icon: '🏐', price: 200, desc: 'Negra con una raya naranja, para que el sudor no te nuble la vista en el último set.' },
     { id: 'shop:room-voley', theme: 'haikyuu', kind: 'room', room: 'voley', name: 'Balón de vóley', icon: '🏐', price: 200, desc: 'Amarillo y azul, en el suelo junto a la mesa.' },
     { id: 'shop:room-vuela', theme: 'haikyuu', kind: 'room', room: 'vuela', name: 'Estandarte «¡Vuela!»', icon: '🐦‍⬛', price: 350, desc: 'Negro con el borde naranja, un cuervo y el lema del equipo. Ocupa el sitio del póster.' },
     { id: 'shop:room-camiseta10', theme: 'haikyuu', kind: 'room', room: 'camiseta10', name: 'Camiseta del 10 enmarcada', icon: '🖼️', price: 300, desc: 'La negra del 10, en un marco. Ocupa el sitio del diploma.' },
     // El Señor de los Anillos
     { id: 'shop:out-capa', theme: 'lotr', kind: 'avatar', outfit: 'capa', name: 'Capa élfica', icon: '🍃', price: 500, desc: 'Verde bosque, con túnica clara y el broche de hoja en el cuello.' },
+    { id: 'shop:hat-diadema', theme: 'lotr', kind: 'avatar', key: 'hat', val: 'diadema', off: '', name: 'Diadema élfica', icon: '💎', price: 350, desc: 'Un aro fino de plata con una gema azul en la frente.' },
     { id: 'shop:room-anillo', theme: 'lotr', kind: 'room', room: 'anillo', name: 'El anillo único', icon: '💍', price: 400, desc: 'En su cojín de terciopelo, sobre la mesa auxiliar. A veces brilla solo…' },
     { id: 'shop:room-mapatm', theme: 'lotr', kind: 'room', room: 'mapatm', name: 'Mapa de la Tierra Media', icon: '🗺️', price: 350, desc: 'Montañas, el río, el bosque y el volcán al este. Ocupa el sitio del póster.' },
     { id: 'shop:room-espada', theme: 'lotr', kind: 'room', room: 'espada', name: 'Espada élfica que brilla', icon: '🗡️', price: 350, desc: 'Colgada en la pared; su hoja brilla en azul de vez en cuando. Ocupa el sitio del diploma.' },
@@ -102,9 +107,13 @@
     { id: 'shop:room-hugsy', theme: 'friends', kind: 'room', room: 'hugsy', name: 'Pingüino de peluche', icon: '🐧', price: 250, desc: 'El compañero de cama que nadie te puede quitar. Para la mesa auxiliar.' },
     { id: 'shop:room-futbolin', theme: 'friends', kind: 'room', room: 'futbolin', name: 'Futbolín', icon: '⚽', price: 350, desc: 'El de los chicos, con el campo verde y los jugadores rojos y azules. En el suelo, delante de la mesa.' },
     { id: 'shop:room-patopollito', theme: 'friends', kind: 'room', room: 'patopollito', name: 'El pollito y el pato', icon: '🐥', price: 400, desc: 'Los compañeros de piso más famosos: pasean por el suelo del cuarto.' },
+    { id: 'shop:out-delantal', theme: 'friends', kind: 'avatar', outfit: 'delantal', name: 'Delantal de la cafetería', icon: '☕', price: 350, desc: 'Camisa blanca y delantal verde con su bolsillo: para servir cafés entre bloque y bloque.' },
     // Twin Peaks
     { id: 'shop:skin-redroom', theme: 'twinpeaks', kind: 'skin', skin: 'redroom', name: 'La habitación roja', icon: '🟥', price: 1000, desc: 'Cortinas rojas por todas partes, el suelo de zigzag blanco y negro, la estatua de mármol, los sillones negros y la lámpara de pie. Aquí no hay ventana, ni día ni noche.' },
     { id: 'shop:out-agente', theme: 'twinpeaks', kind: 'avatar', outfit: 'agente', name: 'Traje de agente especial', icon: '🕴️', price: 450, desc: 'Traje oscuro, camisa blanca y corbata negra estrecha, impecable para investigar.' },
+    { id: 'shop:eye-jacoby', theme: 'twinpeaks', kind: 'avatar', key: 'eyewear', val: 'jacoby', off: '', name: 'Gafas de un cristal rojo y otro azul', icon: '👓', price: 250, desc: 'Las del psiquiatra del pueblo: un cristal de cada color.' },
+    { id: 'shop:eye-parche', theme: 'twinpeaks', kind: 'avatar', key: 'eyewear', val: 'parche', off: '', name: 'Parche en el ojo', icon: '🏴', price: 200, desc: 'Negro, con su cinta cruzando la frente.' },
+    { id: 'shop:mk-rojo', theme: 'twinpeaks', kind: 'avatar', key: 'makeup', val: 'rojo', off: '', name: 'Labial rojo clásico', icon: '💋', price: 150, desc: 'Rojo intenso, de chica misteriosa del instituto del pueblo.' },
     { id: 'shop:room-twinpeaks', theme: 'twinpeaks', kind: 'room', room: 'twinpeaks', name: 'Cartel de bienvenida al pueblo', icon: '🌲', price: 350, desc: 'De madera, con las montañas, los pinos y el nombre del pueblo. En la pared.' },
     { id: 'shop:room-zigzag', theme: 'twinpeaks', kind: 'room', room: 'zigzag', name: 'Alfombra de zigzag', icon: '⚫', price: 300, desc: 'Blanca y negra, como el suelo de la habitación roja. Sustituye a la alfombra.' },
     { id: 'shop:room-cafetarta', theme: 'twinpeaks', kind: 'room', room: 'cafetarta', name: 'Café y tarta de cerezas', icon: '🍒', price: 250, desc: 'Un café condenadamente bueno, bien caliente, y un trozo de tarta de cerezas. Para la mesa auxiliar.' },
@@ -113,23 +122,29 @@
     // Stranger Things
     { id: 'shop:skin-byers', theme: 'stranger', kind: 'skin', skin: 'byers', name: 'El salón del abecedario', icon: '🎄', price: 1000, desc: 'Friso de madera, papel pintado y el abecedario pintado en la pared con una bombilla de colores sobre cada letra, que se encienden y se apagan. Con el sofá de flores.' },
     { id: 'shop:out-hellfire', theme: 'stranger', kind: 'avatar', outfit: 'hellfire', name: 'Camiseta del club de rol', icon: '🎲', price: 400, desc: 'Negra, con las mangas rojas y el escudo rojo y blanco del club.' },
+    { id: 'shop:hat-gorra', theme: 'stranger', kind: 'avatar', key: 'hat', val: 'gorra', off: '', name: 'Gorra de camionero', icon: '🧢', price: 300, desc: 'Rejilla azul, frente blanco con su parche y visera: para ir en bici a investigar.' },
+    { id: 'shop:mk-ahumado', theme: 'stranger', kind: 'avatar', key: 'makeup', val: 'ahumado', off: '', name: 'Ojos ahumados', icon: '🖤', price: 180, desc: 'Sombra oscura de los ochenta alrededor de los ojos.' },
     { id: 'shop:room-lucesabc', theme: 'stranger', kind: 'room', room: 'lucesabc', name: 'Abecedario con luces', icon: '💡', price: 400, desc: 'Un trozo de pared con las letras pintadas y sus bombillas que parpadean. En la pared.' },
     { id: 'shop:room-gofres', theme: 'stranger', kind: 'room', room: 'gofres', name: 'Plato de gofres', icon: '🧇', price: 200, desc: 'Gofres congelados, recién tostados. Para la mesa auxiliar.' },
     { id: 'shop:room-walkie', theme: 'stranger', kind: 'room', room: 'walkie', name: 'Walkie-talkie', icon: '📻', price: 200, desc: 'Para hablar con la pandilla. Cambio. Para la mesa auxiliar.' },
     // The Office
     { id: 'shop:skin-dunder', theme: 'office', kind: 'skin', skin: 'dunder', name: 'La oficina de la papelera', icon: '🏢', price: 900, desc: 'Paredes beis, techo de placas con fluorescentes, ventana con persianas, el letrero de la empresa, mamparas de cubículo, dispensador de agua y moqueta gris.' },
+    { id: 'shop:eye-pasta', theme: 'office', kind: 'avatar', key: 'eyewear', val: 'pasta', off: '', name: 'Gafas de pasta', icon: '🤓', price: 200, desc: 'Montura gruesa marrón, de vendedor de papel muy serio.' },
     { id: 'shop:room-gelatina', theme: 'office', kind: 'room', room: 'gelatina', name: 'Grapadora en gelatina', icon: '🟨', price: 250, desc: 'La broma clásica a tu compañero de mesa. Para la mesa auxiliar.' },
     { id: 'shop:room-dundie', theme: 'office', kind: 'room', room: 'dundie', name: 'Premio de la oficina', icon: '🏆', price: 250, desc: 'La figurita dorada de los premios anuales de la oficina. Para la mesa auxiliar.' },
     { id: 'shop:room-tazajefe', theme: 'office', kind: 'room', room: 'tazajefe', name: 'Taza del mejor jefe del mundo', icon: '☕', price: 200, desc: 'Blanca, con la frase en letras negras. Para la mesa auxiliar.' },
     // Seinfeld
     { id: 'shop:skin-jerry', theme: 'seinfeld', kind: 'skin', skin: 'jerry', name: 'El apartamento del cómico', icon: '🥣', price: 1000, desc: 'Paredes crema, la bici de carretera colgada en la pared, la cocina con las cajas de cereales encima de los armarios y la puerta por la que el vecino entra sin llamar.' },
     { id: 'shop:out-chorreras', theme: 'seinfeld', kind: 'avatar', outfit: 'chorreras', name: 'Camisa con chorreras', icon: '👚', price: 450, desc: 'Blanca, abullonada y con volantes en el pecho. No querías ponértela, pero aquí estás.' },
+    { id: 'shop:hair-kramer', theme: 'seinfeld', kind: 'avatar', key: 'style', val: 'kramer', name: 'Tupé eléctrico del vecino', icon: '⚡', price: 350, desc: 'Pelo altísimo y alborotado hacia arriba, como si acabaras de entrar deslizándote por la puerta.' },
     { id: 'shop:room-bici', theme: 'seinfeld', kind: 'room', room: 'bici', name: 'Bici colgada en la pared', icon: '🚲', price: 350, desc: 'Una bici de carretera roja colgada de un gancho. En la pared.' },
     { id: 'shop:room-cereales', theme: 'seinfeld', kind: 'room', room: 'cereales', name: 'Cajas de cereales', icon: '🥣', price: 200, desc: 'Para cenar cereales a cualquier hora. Para la mesa auxiliar.' },
     { id: 'shop:room-superheroe', theme: 'seinfeld', kind: 'room', room: 'superheroe', name: 'Figurita del superhéroe', icon: '🦸', price: 250, desc: 'El de la capa roja, con los brazos en jarras. Para la mesa auxiliar.' },
     { id: 'shop:room-muffin', theme: 'seinfeld', kind: 'room', room: 'muffin', name: 'La parte de arriba del muffin', icon: '🧁', price: 200, desc: 'Solo la parte de arriba, que es la mejor. Para la mesa auxiliar.' },
     // Notting Hill
     { id: 'shop:skin-libreria', theme: 'nottinghill', kind: 'skin', skin: 'libreria', name: 'La librería de viajes', icon: '📚', price: 1000, desc: 'Estanterías hasta el techo llenas de guías, el letrero azul con el nombre, el escaparate y el mostrador con la caja registradora.' },
+    { id: 'shop:eye-sol', theme: 'nottinghill', kind: 'avatar', key: 'eyewear', val: 'sol', off: '', name: 'Gafas de sol de incógnito', icon: '🕶️', price: 200, desc: 'Para pasar desapercibido por el mercadillo del barrio.' },
+    { id: 'shop:mk-rosa', theme: 'nottinghill', kind: 'avatar', key: 'makeup', val: 'rosa', off: '', name: 'Brillo de labios rosa', icon: '🌸', price: 120, desc: 'Rosa suave y brillante, de estrella de cine en día libre.' },
     { id: 'shop:room-puertaazul', theme: 'nottinghill', kind: 'room', room: 'puertaazul', name: 'La puerta azul', icon: '🚪', price: 450, desc: 'La puerta de tu cuarto pasa a ser la azul del piso: marco blanco, montante en abanico, aldaba dorada y peldaños. Al llegar a estudiar entras por ella. No se puede tener a la vez que la de Moria.' },
     { id: 'shop:room-helix', theme: 'nottinghill', kind: 'room', room: 'helix', name: 'Póster de la película de ciencia ficción', icon: '🎞️', price: 300, desc: 'La película de la actriz famosa: fondo negro, espiral azul y el título en dorado. En la pared.' },
     { id: 'shop:room-zumo', theme: 'nottinghill', kind: 'room', room: 'zumo', name: 'Zumo de naranja', icon: '🍊', price: 150, desc: 'Un vaso lleno; con cuidado al doblar la esquina. Para la mesa auxiliar.' },
@@ -151,6 +166,9 @@
     { id: 'shop:hair-beatles', theme: 'peinados', kind: 'avatar', key: 'style', val: 'beatles', name: 'Flequillo casco', icon: '🎵', price: 350, desc: 'El corte de los Beatles en 1964: casco con flequillo hasta las cejas y las orejas tapadas.' },
     { id: 'shop:hair-goku', theme: 'peinados', kind: 'avatar', key: 'style', val: 'goku', name: 'Pinchos de guerrero', icon: '🐉', price: 450, desc: 'Pinchos enormes en todas direcciones y tres mechones sobre la frente, como Goku.' },
     { id: 'shop:hair-mullet', theme: 'peinados', kind: 'avatar', key: 'style', val: 'mullet', name: 'Mullet ochentero', icon: '🕺', price: 300, desc: 'Corto por delante, fiesta por detrás: el de MacGyver y los 80.' },
+    { id: 'shop:mk-delineado', theme: 'peinados', kind: 'avatar', key: 'makeup', val: 'delineado', off: '', name: 'Delineado de gato', icon: '🐈‍⬛', price: 180, desc: 'Raya negra con la punta hacia arriba en cada ojo.' },
+    { id: 'shop:mk-pecas', theme: 'peinados', kind: 'avatar', key: 'makeup', val: 'pecas', off: '', name: 'Pecas', icon: '✨', price: 120, desc: 'Unas cuantas pecas por la nariz y las mejillas.' },
+    { id: 'shop:mk-purpurina', theme: 'peinados', kind: 'avatar', key: 'makeup', val: 'purpurina', off: '', name: 'Purpurina en las mejillas', icon: '💫', price: 150, desc: 'Brillitos dorados, rosas y azules sobre los pómulos.' },
     // Mascotas: cada plato de comida es una mascota más (la primera es gratis)
     { id: 'shop:bowl-2', theme: 'mascotas', kind: 'bowl', name: 'Segundo plato de comida', icon: '🥣', price: 500, desc: 'Con otro plato puedes adoptar una segunda mascota (perro, gato o búho), con su nombre y su raza. Llega de cachorro y crece.' },
     { id: 'shop:bowl-3', theme: 'mascotas', kind: 'bowl', name: 'Tercer plato de comida', icon: '🥣', price: 800, desc: 'Una tercera mascota en casa.' },
@@ -404,7 +422,7 @@
   let lastFilter = 'all';
   // Secciones de la tienda: colecciones (por saga o serie) y lo general
   Shop.SECTIONS = [
-    ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados'], ['deco', '🪴 Plantas'], ['mascotas', '🐾 Mascotas']
+    ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados y maquillaje'], ['deco', '🪴 Plantas'], ['mascotas', '🐾 Mascotas']
   ];
   const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'twinpeaks', 'stranger', 'office', 'seinfeld', 'nottinghill', 'medicas'];
   function sectionItems(sec, theme) {

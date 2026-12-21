@@ -607,6 +607,12 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
   barra con cafetera, pizarra del menú, lámparas de luz cálida, sofá capitoné con mesita y tazas); y
   para cualquier cuarto: marco de la mirilla, taza gigante, pingüino de peluche, futbolín y el pollito y
   el pato, que pasean por el suelo.
+- **Para el avatar, en las colecciones** (v61): cicatriz del rayo (mundo mágico), cicatriz bajo el ojo
+  (piratas), cinta de deporte (vóley), diadema élfica (Tierra Media), delantal de la cafetería (Friends),
+  gafas de un cristal rojo y otro azul, parche y labial rojo (Twin Peaks), gorra de camionero y ojos
+  ahumados (Stranger Things), gafas de pasta (The Office), tupé eléctrico del vecino (Seinfeld), gafas
+  de sol y brillo rosa (Notting Hill) y colorete (Orgullo y prejuicio). En «Peinados y maquillaje»,
+  además: delineado de gato, pecas y purpurina. Todo se ve de frente y de perfil.
 - **Twin Peaks** 🌲: **la habitación roja** (cortinas rojas, suelo de zigzag, estatua de mármol, sillones
   negros y lámpara de pie; sin ventana), traje de agente especial, cartel de bienvenida al pueblo, alfombra
   de zigzag, café y tarta de cerezas, grabadora de bolsillo y el leño.
