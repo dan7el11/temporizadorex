@@ -28,6 +28,10 @@
     ['office', 'The Office', '📎'],
     ['seinfeld', 'Seinfeld', '🥨'],
     ['nottinghill', 'Notting Hill', '📘'],
+    ['amelie', 'Amélie', '🎠'],
+    ['tedlasso', 'Ted Lasso', '🍪'],
+    ['navidad', 'Navidad', '🎄'],
+    ['mejoras', 'Mejoras del cuarto', '🛋️'],
     ['medicas', 'Series de médicos', '🩺'],
     ['cuartos', 'Cuartos famosos', '🏠'],
     ['peinados', 'Peinados famosos', '💇'],
@@ -149,6 +153,47 @@
     { id: 'shop:room-helix', theme: 'nottinghill', kind: 'room', room: 'helix', name: 'Póster de la película de ciencia ficción', icon: '🎞️', price: 300, desc: 'La película de la actriz famosa: fondo negro, espiral azul y el título en dorado. En la pared.' },
     { id: 'shop:room-zumo', theme: 'nottinghill', kind: 'room', room: 'zumo', name: 'Zumo de naranja', icon: '🍊', price: 150, desc: 'Un vaso lleno; con cuidado al doblar la esquina. Para la mesa auxiliar.' },
     { id: 'shop:room-guia', theme: 'nottinghill', kind: 'room', room: 'guia', name: 'Guía de viaje', icon: '📘', price: 150, desc: 'Comprada en la librería del barrio, con la foto en la portada. Para la mesa auxiliar.' },
+    // Amélie
+    { id: 'shop:skin-amelie', theme: 'amelie', kind: 'skin', skin: 'amelie', name: 'El piso rojo y verde de Montmartre', icon: '🎠', price: 1000, desc: 'Paredes rojas, zócalo verde, la lámpara de pantalla verde, la cama roja con colcha de rayas y, encima, los cuadros del perro y del pato con collar de perlas.' },
+    { id: 'shop:out-amelie', theme: 'amelie', kind: 'avatar', outfit: 'amelie', name: 'Vestido rojo y rebeca verde', icon: '👗', price: 450, desc: 'El vestido rojo con una rebeca verde abierta por encima.' },
+    { id: 'shop:hair-amelie', theme: 'amelie', kind: 'avatar', key: 'style', val: 'amelie', name: 'Bob con flequillo cortito', icon: '💇', price: 350, desc: 'Bob oscuro a la barbilla con el flequillo muy corto y recto, por encima de las cejas.' },
+    { id: 'shop:room-gnomo', theme: 'amelie', kind: 'room', room: 'gnomo', name: 'Gnomo de jardín viajero', icon: '🧙', price: 350, desc: 'Gorro rojo, barba blanca y chaqueta azul. Cualquier día manda fotos desde otro país. En el suelo.' },
+    { id: 'shop:room-cremebrulee', theme: 'amelie', kind: 'room', room: 'cremebrulee', name: 'Crème brûlée', icon: '🍮', price: 200, desc: 'Con su capa de caramelo, lista para romperla con la cucharilla. Para la mesa auxiliar.' },
+    { id: 'shop:room-lamparacerdo', theme: 'amelie', kind: 'room', room: 'lamparacerdo', name: 'Lámpara del cerdito', icon: '🐷', price: 300, desc: 'La lámpara de mesilla con forma de cerdito rosa; de noche se enciende. Para la mesa auxiliar.' },
+    { id: 'shop:room-cuadropato', theme: 'amelie', kind: 'room', room: 'cuadropato', name: 'Cuadro del pato con collar', icon: '🦆', price: 300, desc: 'Un pato blanco con su collar de perlas, en marco dorado. En la pared.' },
+    { id: 'shop:room-canotiers', theme: 'amelie', kind: 'room', room: 'canotiers', name: 'Cuadro de la comida en la barca', icon: '🖼️', price: 350, desc: 'La copia del cuadro que el vecino de cristal pinta cada año: el toldo a rayas rojas y blancas y la gente alrededor de la mesa. En la pared.' },
+    { id: 'shop:room-cajatesoros', theme: 'amelie', kind: 'room', room: 'cajatesoros', name: 'Caja de los tesoros', icon: '📦', price: 250, desc: 'La vieja caja de lata con los juguetes de un niño, escondida detrás de un azulejo. Para la mesa auxiliar.' },
+    { id: 'shop:room-album', theme: 'amelie', kind: 'room', room: 'album', name: 'Álbum de fotomatón', icon: '📸', price: 200, desc: 'El álbum rojo con las fotos rotas de fotomatón. Para la mesa auxiliar.' },
+    // Ted Lasso
+    { id: 'shop:skin-vestuario', theme: 'tedlasso', kind: 'skin', skin: 'vestuario', name: 'El vestuario del equipo', icon: '⚽', price: 950, desc: 'Taquillas de madera con las camisetas rojas, el banco, la ventana alta, el suelo de goma azul y el cartel amarillo de «BELIEVE» pegado encima.' },
+    { id: 'shop:out-entrenador', theme: 'tedlasso', kind: 'avatar', outfit: 'entrenador', name: 'Chaqueta del entrenador', icon: '🧥', price: 400, desc: 'Azul marino, con el cuello rojo y blanco, cremallera y el escudo del club.' },
+    { id: 'shop:hat-visera', theme: 'tedlasso', kind: 'avatar', key: 'hat', val: 'visera', off: '', name: 'Visera del entrenador', icon: '🧢', price: 250, desc: 'Azul marino. Combina con el bigote.' },
+    { id: 'shop:room-believe', theme: 'tedlasso', kind: 'room', room: 'believe', name: 'Cartel «BELIEVE»', icon: '📒', price: 300, desc: 'Un folio amarillo con «BELIEVE» en azul, pegado con cinta. En la pared.' },
+    { id: 'shop:room-galletas', theme: 'tedlasso', kind: 'room', room: 'galletas', name: 'Caja de galletas para la jefa', icon: '🍪', price: 200, desc: 'La cajita rosa de galletas caseras de cada mañana. Para la mesa auxiliar.' },
+    { id: 'shop:room-diana', theme: 'tedlasso', kind: 'room', room: 'diana', name: 'Diana de dardos', icon: '🎯', price: 300, desc: 'Con sus anillos y dos dardos clavados: «sé curioso, no juzgues». En la pared.' },
+    { id: 'shop:room-balon', theme: 'tedlasso', kind: 'room', room: 'balon', name: 'Balón de fútbol', icon: '⚽', price: 200, desc: 'Blanco con sus pentágonos negros. En el suelo.' },
+    // Mejoras del cuarto
+    { id: 'shop:up-escritorio', theme: 'mejoras', kind: 'room', room: 'escritorio', name: 'Escritorio de nogal', icon: '🪵', price: 800, desc: 'Tu escritorio y la mesa auxiliar pasan a ser de nogal oscuro, con tablero de cuero verde, molduras y tiradores de latón.' },
+    { id: 'shop:up-banquero', theme: 'mejoras', kind: 'room', room: 'banquero', name: 'Lámpara verde de banquero', icon: '💚', price: 450, desc: 'Sustituye al flexo: base de latón y pantalla de cristal verde que de noche ilumina el libro.' },
+    { id: 'shop:up-persa', theme: 'mejoras', kind: 'room', room: 'persa', name: 'Alfombra persa', icon: '🟥', price: 500, desc: 'Granate con cenefa dorada y azul y un medallón en el centro. Sustituye a la alfombra.' },
+    { id: 'shop:up-mirshelf', theme: 'mejoras', kind: 'room', room: 'mirshelf', name: 'Estantería MIR', icon: '📚', price: 600, desc: 'Se llena sola: un libro por cada asignatura con al menos 1 h de estudio, más alto cuantas más horas le dediques, y dorado al llegar a 50 h. Tu pareja ve la tuya. En la pared.' },
+    { id: 'shop:up-neon', theme: 'mejoras', kind: 'room', room: 'neon', name: 'Neón «MIR 2027»', icon: '💗', price: 400, desc: 'Rosa, en la pared; al atardecer y de noche brilla de verdad.' },
+    { id: 'shop:up-lava', theme: 'mejoras', kind: 'room', room: 'lava', name: 'Lámpara de lava', icon: '🫧', price: 300, desc: 'Morada, con burbujas naranjas que suben y bajan. Para la mesa auxiliar.' },
+    { id: 'shop:up-vmadrid', theme: 'mejoras', kind: 'room', room: 'vmadrid', name: 'Vistas a Madrid', icon: '🏙️', price: 600, desc: 'Por la ventana: tejados, la cúpula con su estatua y las cuatro torres al fondo. Con el clima real y de noche con luces.' },
+    { id: 'shop:up-vplaya', theme: 'mejoras', kind: 'room', room: 'vplaya', name: 'Vistas al mar', icon: '🏖️', price: 600, desc: 'Por la ventana: el mar con sus olas, la arena y una palmera. Con el clima real.' },
+    { id: 'shop:up-vmontana', theme: 'mejoras', kind: 'room', room: 'vmontana', name: 'Vistas a la montaña', icon: '🏔️', price: 600, desc: 'Por la ventana: cumbres nevadas y pinos. Con el clima real.' },
+    { id: 'shop:up-vnuevayork', theme: 'mejoras', kind: 'room', room: 'vnuevayork', name: 'Vistas a Nueva York', icon: '🗽', price: 600, desc: 'Por la ventana: rascacielos con el de la aguja en el centro; de noche, mil ventanas encendidas.' },
+    { id: 'shop:up-vcomarca', theme: 'mejoras', kind: 'room', room: 'vcomarca', name: 'Vistas a la aldea de los hobbits', icon: '🌳', price: 600, desc: 'Por la ventana: colinas verdes con puertas redondas, un árbol grande y humo de chimenea.' },
+    // Navidad
+    { id: 'shop:skin-chimenea', theme: 'navidad', kind: 'skin', skin: 'chimenea', name: 'El salón de Nochebuena', icon: '🔥', price: 1000, desc: 'Papel pintado cálido, la chimenea de ladrillo con el fuego encendido, la repisa con guirnalda, velas y calcetines, y nieve en la ventana.' },
+    { id: 'shop:nav-arbol', theme: 'navidad', kind: 'room', room: 'arbolnav', name: 'Árbol de Navidad', icon: '🎄', price: 500, desc: 'Con la estrella, bolas, luces que parpadean y dos regalos debajo. Va en el rincón de la planta grande.' },
+    { id: 'shop:nav-calcetines', theme: 'navidad', kind: 'room', room: 'calcetines', name: 'Calcetines colgados', icon: '🧦', price: 250, desc: 'Tres calcetines rojos y verdes de un cordel. En la pared.' },
+    { id: 'shop:nav-corona', theme: 'navidad', kind: 'room', room: 'corona', name: 'Corona de Navidad', icon: '🎍', price: 250, desc: 'De acebo, con bayas rojas y un lazo. En la pared.' },
+    { id: 'shop:nav-nieve', theme: 'navidad', kind: 'room', room: 'nieve', name: 'Nieve en la ventana', icon: '❄️', price: 200, desc: 'Nieve de espray en las esquinas del cristal, copos pegados y el alféizar nevado.' },
+    { id: 'shop:nav-chocolate', theme: 'navidad', kind: 'room', room: 'chocolate', name: 'Chocolate y galletas de jengibre', icon: '☕', price: 150, desc: 'Taza roja de chocolate caliente con nata y un muñequito de jengibre. Para la mesa auxiliar.' },
+    { id: 'shop:nav-muneco', theme: 'navidad', kind: 'room', room: 'muneco', name: 'Muñeco de nieve', icon: '⛄', price: 300, desc: 'Con sombrero, bufanda roja, nariz de zanahoria y brazos de rama. En el suelo.' },
+    { id: 'shop:nav-gorro', theme: 'navidad', kind: 'avatar', key: 'hat', val: 'papanoel', off: '', name: 'Gorro de Papá Noel', icon: '🎅', price: 250, desc: 'Rojo, con la punta caída, ribete blanco y pompón.' },
+    { id: 'shop:nav-jersey', theme: 'navidad', kind: 'avatar', outfit: 'jersey', name: 'Jersey de Navidad', icon: '🧶', price: 400, desc: 'Rojo, con copos de nieve, una franja blanca en zigzag y otra verde.' },
     // Series de médicos
     { id: 'shop:skin-house', theme: 'medicas', kind: 'skin', skin: 'house', name: 'Despacho del diagnóstico', icon: '🩺', price: 950, desc: 'Paredes de cristal con el pasillo detrás, la pizarra del diagnóstico diferencial (con el lupus rodeado) y la guitarra roja.' },
     { id: 'shop:room-bola', theme: 'medicas', kind: 'room', room: 'bola', name: 'Pelota gigante roja y gris', icon: '🔴', price: 250, desc: 'La que se lanza contra la pared para pensar el diagnóstico. En el suelo, a la izquierda.' },
@@ -422,9 +467,9 @@
   let lastFilter = 'all';
   // Secciones de la tienda: colecciones (por saga o serie) y lo general
   Shop.SECTIONS = [
-    ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados y maquillaje'], ['deco', '🪴 Plantas'], ['mascotas', '🐾 Mascotas']
+    ['colecciones', '🎭 Colecciones'], ['cuartos', '🏠 Cuartos enteros'], ['peinados', '💇 Peinados y maquillaje'], ['deco', '🪴 Plantas'], ['mejoras', '🛋️ Mejoras'], ['mascotas', '🐾 Mascotas']
   ];
-  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'twinpeaks', 'stranger', 'office', 'seinfeld', 'nottinghill', 'medicas'];
+  const COLLECTIONS = ['oyp', 'hp', 'op', 'river', 'haikyuu', 'lotr', 'friends', 'twinpeaks', 'stranger', 'office', 'seinfeld', 'nottinghill', 'amelie', 'tedlasso', 'navidad', 'medicas'];
   function sectionItems(sec, theme) {
     if (sec === 'colecciones') return Shop.ITEMS.filter(function (x) { return x.theme === theme; });
     if (sec === 'cuartos') return Shop.ITEMS.filter(function (x) { return x.kind === 'skin'; });

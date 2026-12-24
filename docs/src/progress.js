@@ -391,6 +391,13 @@
     return streakCache;
   };
 
+  /** Horas de estudio de cada tema desde siempre: { idDelTema: horas }. */
+  Progress.topicHours = function () {
+    const t = aggregate().topics || {};
+    const out = {};
+    Object.keys(t).forEach(function (k) { out[k] = t[k] / 3600000; });
+    return out;
+  };
   /* ── Logros ─────────────────────────────────────────────── */
   let aggCache = null, aggAt = 0;
   function aggregate() {
@@ -421,6 +428,7 @@
     aggCache = {
       totalMin: Math.floor(total / 60000), perfectBlocks: perfectBlocks,
       totalH: total / 3600000, maxDayH: maxDay / 3600000, guided: guided, early: early, night: night, firstBlock: firstBlock, perfect: perfect,
+      topics: topics,
       topicH: Object.keys(topics).reduce(function (a, k) { return Math.max(a, topics[k] / 3600000); }, 0)
     };
     aggAt = Date.now();

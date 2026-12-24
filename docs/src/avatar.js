@@ -38,7 +38,8 @@
     // Añadidos después (al final para no mover los ya guardados)
     ['#e98bb3', 'Pijama rosa'],
     ['equipo', 'Camiseta de vóley negra y naranja', 'shop:out-equipo'], ['capa', 'Capa élfica', 'shop:out-capa'],
-    ['agente', 'Traje de agente especial', 'shop:out-agente'], ['hellfire', 'Camiseta del club de rol', 'shop:out-hellfire'], ['chorreras', 'Camisa con chorreras', 'shop:out-chorreras'], ['delantal', 'Delantal de la cafetería', 'shop:out-delantal']
+    ['agente', 'Traje de agente especial', 'shop:out-agente'], ['hellfire', 'Camiseta del club de rol', 'shop:out-hellfire'], ['chorreras', 'Camisa con chorreras', 'shop:out-chorreras'], ['delantal', 'Delantal de la cafetería', 'shop:out-delantal'],
+    ['jersey', 'Jersey de Navidad', 'shop:nav-jersey'], ['amelie', 'Vestido rojo y rebeca verde', 'shop:out-amelie'], ['entrenador', 'Chaqueta del entrenador', 'shop:out-entrenador']
   ];
   // Orden en el editor: los colores lisos juntos
   Avatar.OUTFIT_ORDER = [0, 1, 2, 5, 15, 4, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14];
@@ -64,6 +65,9 @@
     capa: { base: '#3e5f3a', pants: '#6b5a40', sw: 'linear-gradient(90deg,#3e5f3a 40%,#c9b98a 40%,#c9b98a 60%,#3e5f3a 60%)' },
     agente: { base: '#23242c', pants: '#23242c', sw: 'linear-gradient(90deg,#23242c 38%,#f6f6f2 38%,#f6f6f2 46%,#14141a 46%,#14141a 54%,#f6f6f2 54%,#f6f6f2 62%,#23242c 62%)' },
     hellfire: { base: '#1a1a1e', pants: '#3a4a6a', sw: 'radial-gradient(circle at 50% 45%,#d8343f 0 22%,#1a1a1e 23%)' },
+    jersey: { base: '#c8232f', pants: '#2b3a5a', sw: 'linear-gradient(180deg,#c8232f 40%,#f6f4ee 40%,#f6f4ee 55%,#2e8a4a 55%,#2e8a4a 62%,#c8232f 62%)' },
+    amelie: { base: '#c8232f', pants: '#24242a', sw: 'linear-gradient(90deg,#2f6a4a 30%,#c8232f 30%,#c8232f 70%,#2f6a4a 70%)' },
+    entrenador: { base: '#1e2a4a', pants: '#2b2f3a', sw: 'linear-gradient(180deg,#c8232f 0 12%,#f6f4ee 12% 18%,#1e2a4a 18%)' },
     delantal: { base: '#f6f4ee', pants: '#2b2f3a', sw: 'linear-gradient(90deg,#f6f4ee 30%,#3f6a4a 30%,#3f6a4a 70%,#f6f4ee 70%)' },
     chorreras: { base: '#f6f2e6', pants: '#3a3a46', sw: 'repeating-linear-gradient(180deg,#f6f2e6 0 3px,#ddd5c2 3px 4px)' }
   };
@@ -103,7 +107,7 @@
     ['mia', 'Bob con flequillo recto', 'shop:hair-mia'], ['marilyn', 'Rizos de diva', 'shop:hair-marilyn'],
     ['elvis', 'Tupé del rey del rock', 'shop:hair-elvis'], ['beatles', 'Flequillo casco', 'shop:hair-beatles'],
     ['goku', 'Pinchos de guerrero', 'shop:hair-goku'], ['mullet', 'Mullet ochentero', 'shop:hair-mullet'],
-    ['kramer', 'Tupé eléctrico del vecino', 'shop:hair-kramer']
+    ['kramer', 'Tupé eléctrico del vecino', 'shop:hair-kramer'], ['amelie', 'Bob con flequillo cortito', 'shop:hair-amelie']
   ];
   // Maquillaje, gafas especiales y marcas (de la tienda)
   Avatar.MAKEUP = [
@@ -597,6 +601,11 @@
           poly([[31, 8], [46, 2], [38, 14]]), poly([[36, 13], [48, 15], [38, 22]]), poly([[10, 16], [0, 19], [11, 25]]), ell(CX, 17, 14.2, 12.6));
         s.front = or(cap(1.6, under(16.4, 2.2), 24.5), poly([[13.6, 14], [18.2, 23.5], [20.6, 13.6]]), poly([[20.4, 12.6], [23.4, 21.6], [27, 12.6]]), poly([[27.4, 13], [30.6, 21.4], [34.4, 14.6]]));
         s.flow = 'crown'; break;
+      case 'amelie':
+        // Bob oscuro a la barbilla con el flequillo cortito y recto, muy por encima de las cejas
+        s.back = or(rect(10.4, 18, 37.6, 31.5), ell(CX, 19, 13.9, 13.2));
+        s.front = or(cap(1.7, under(18.2, 0.1), 26), capsule([[13.4, 17], [13.4, 31]], 2.7), capsule([[34.6, 17], [34.6, 31]], 2.7));
+        s.flow = 'down'; s.shine = true; break;
       case 'kramer':
         // Tupé altísimo y alborotado, que sale disparado hacia arriba
         s.front = or(cap(1.4, under(16.6, 2.6), 24.5), sideburns, ell(24, 10.4, 11.4, 6.4), ell(15.6, 6.6, 3.4, 4.2), ell(20.8, 4.4, 3.2, 3.8), ell(27.4, 4, 3.4, 3.8), ell(32.8, 6.4, 3.2, 4.2), poly([[12.4, 11], [10.6, 5.4], [15, 8.6]]), poly([[35.6, 11], [37.8, 5], [33.2, 8.4]]));
@@ -1168,6 +1177,14 @@
         }
         P(23, 9, 2, 9, H.base); P(23, 17, 2, 1, H.shadow);   // patilla larga
         break;
+      case 'amelie':
+        cap(false);
+        for (let y = 3; y <= 6; y++) P(31, y, 10 - Math.max(0, y - 5), 1, y === 6 ? H.shadow : H.base);
+        for (let y = 5; y <= 19; y++) {
+          const x1 = 28 - Math.max(0, y - 14) * 0.5 - (y > 17 ? 1 : 0);
+          for (let x = 19; x <= x1; x++) P(x, y, 1, 1, x === Math.round(x1) ? H.shadow : (x + y) % 5 === 0 ? H.light : H.base);
+        }
+        break;
       case 'kramer':
         cap(false);
         for (let y = -9; y <= 5; y++) for (let x = 22; x <= 40; x++) {
@@ -1354,6 +1371,8 @@
     else if (a.eyewear === 'parche') P(25, 8, 13, 1, '#16161a');
     if (a.hat === 'cinta') { P(25, 4, 14, 1, '#1f1f26'); P(25, 5, 14, 1, '#f08a24'); P(25, 6, 14, 1, '#1f1f26'); P(23, 5, 2, 4, '#1f1f26'); }
     else if (a.hat === 'diadema') { P(26, 6, 12, 1, '#d8dde8'); P(37, 5, 2, 2, '#7fc8ff'); P(37, 5, 1, 1, '#e6f6ff'); }
+    else if (a.hat === 'papanoel') { P(20, -1, 19, 6, '#c8232f'); P(22, -2, 14, 1, '#c8232f'); P(13, 0, 8, 4, '#c8232f'); P(10, 2, 4, 4, '#f6f4ee'); P(19, 4, 22, 2, '#f6f4ee'); P(19, 5, 22, 1, '#d8d4cc'); }
+    else if (a.hat === 'visera') { P(25, 4, 14, 2, '#1e2a4a'); P(37, 6, 9, 2, '#16203a'); P(23, 5, 2, 3, '#1e2a4a'); }
     else if (a.hat === 'gorra') { P(20, -1, 19, 7, '#2a5bd7'); P(31, -1, 8, 7, '#f2f0ea'); P(33, 1, 3, 2, '#2e9a5a'); P(37, 5, 9, 2, '#2346a8'); P(20, -1, 19, 1, '#1e3a8a'); }
   }
   function profileExtras(P, a) {
@@ -1785,6 +1804,30 @@
       }
       put(px, 24, top, '#14141a'); put(px, 23, top, '#14141a'); put(px, 25, top, '#14141a');
       for (let y = top + 6; y <= bot; y += 4) { put(px, 24 - Math.round(2 + (y - top) * 0.32) - 2, y, '#4a4b56'); }
+    } else if (kind === 'jersey') {
+      // Jersey de Navidad: copos arriba, franja blanca en zigzag y otra verde
+      for (let x = 0; x < W; x++) {
+        const z = top + 7 + (Math.floor(x / 2) % 2);
+        at(x, z, '#f6f4ee'); at(x, z + 1, '#f6f4ee'); at(x, top + 10, '#2e8a4a'); at(x, top + 11, '#2e8a4a');
+        if (x % 2 === 0) at(x, top + 9, '#f6f4ee');
+        if (x % 5 === 2) { at(x, top + 3, '#f6f4ee'); at(x - 1, top + 4, '#f6f4ee'); at(x + 1, top + 4, '#f6f4ee'); at(x, top + 5, '#f6f4ee'); }
+      }
+      for (let k = -3; k <= 3; k++) put(px, 24 + k, top, '#f6f4ee');
+    } else if (kind === 'amelie') {
+      // Vestido rojo con una rebeca verde abierta por encima
+      for (let y = top; y <= bot; y++) for (let x = 0; x < W; x++) {
+        const half = (full ? 2 : 4) + Math.round((y - top) * (full ? 0.08 : 0.15));
+        if (Math.abs(x - 24) > half) at(x, y, Math.abs(x - 24) === half + 1 ? '#24563c' : '#2f6a4a');
+      }
+      for (let y = top + 3; y <= bot; y += 3) { at((full ? 21 : 19) - Math.round((y - top) * (full ? 0.08 : 0.15)), y, '#e0b43a'); }
+      for (let k = -2; k <= 2; k++) put(px, 24 + k, top, '#e0404a');
+    } else if (kind === 'entrenador') {
+      // Chaqueta azul marino del entrenador: cuello con raya roja y blanca,
+      // cremallera hasta el pecho y el escudo del club
+      for (let x = 0; x < W; x++) { at(x, top, '#c8232f'); at(x, top + 1, '#f6f4ee'); }
+      for (let y = top + 1; y <= top + 7; y++) at(24, y, '#c0c8d4');
+      at(24, top + 8, '#9aa1ad');
+      [[0, 0, '#c8232f'], [1, 0, '#f6f4ee'], [2, 0, '#c8232f'], [0, 1, '#2a5bd7'], [1, 1, '#c8232f'], [2, 1, '#2a5bd7'], [1, 2, '#c8232f']].forEach(function (q) { at((full ? 26 : 28) + q[0], top + 4 + q[1], q[2]); });
     } else if (kind === 'delantal') {
       // Camisa blanca con delantal verde de la cafetería, tirantes y bolsillo
       for (let y = top + 5; y <= bot; y++) for (let x = 18; x <= 30; x++) at(x, y, x === 18 || x === 30 ? '#2f5238' : '#3f6a4a');
@@ -1875,6 +1918,28 @@
     }
   }
   function themedHat(px, kind) {
+    if (kind === 'papanoel') {
+      // Gorro de Papá Noel: rojo, con la punta caída a un lado, ribete y pompón blancos
+      const redR = ramp('#c8232f'), furR = ramp('#f6f4ee');
+      const crown = fill(or(and(ell(CX, 13.4, 13, 9.6), function (x, y) { return y < 16; }), poly([[27, 5], [36.5, 9.5], [41, 17], [38.4, 18], [33, 11]])));
+      const band = fill(and(ell(CX, 15.8, 14.6, 2.9), function (x, y) { return y > 13.2; }));
+      const pom = fill(ell(40.2, 18.4, 2.6, 2.6));
+      castShadow(px, band, 0, 1, 0.3);
+      shade(px, crown, redR, {});
+      shade(px, band, furR, { texture: function (x, y, t) { return (x + y) % 3 === 0 && t === 'base' ? 'shadow' : null; } });
+      shade(px, pom, furR, {});
+      return;
+    }
+    if (kind === 'visera') {
+      // Visera azul marino: cinta por la frente y la visera sobre las cejas
+      const vR = ramp('#1e2a4a');
+      for (let x = 11; x <= 37; x++) { const d = Math.abs(x - CX) / 13, y0 = 15 + Math.round(d * d * 2); put(px, x, y0, vR.base); put(px, x, y0 + 1, vR.shadow); }
+      const brim = fill(and(ell(CX, 18.2, 11.6, 2.4), function (x, y) { return y >= 17; }));
+      castShadow(px, brim, 0, 1, 0.35);
+      shade(px, brim, vR, { bias: 0.1 });
+      put(px, 23, 16, '#c8232f'); put(px, 24, 16, '#f6f4ee'); put(px, 25, 16, '#c8232f');
+      return;
+    }
     if (kind === 'cinta') {
       // Cinta de deporte negra con una raya naranja
       for (let x = 11; x <= 37; x++) { const d = Math.abs(x - CX) / 13, y0 = 15 + Math.round(d * d * 2); if (get(px, x, y0)) put(px, x, y0, '#1f1f26'); if (get(px, x, y0 + 1)) put(px, x, y0 + 1, '#f08a24'); if (get(px, x, y0 + 2)) put(px, x, y0 + 2, '#1f1f26'); }
@@ -2459,6 +2524,8 @@
           ['hat', 'cinta', '', '🏐 Cinta de deporte', 'shop:hat-cinta'],
           ['hat', 'diadema', '', '💎 Diadema élfica', 'shop:hat-diadema'],
           ['hat', 'gorra', '', '🧢 Gorra de camionero', 'shop:hat-gorra'],
+          ['hat', 'papanoel', '', '🎅 Gorro de Papá Noel', 'shop:nav-gorro'],
+          ['hat', 'visera', '', '🧢 Visera del entrenador', 'shop:hat-visera'],
           ['roundGlasses', true, false, '👓 Gafas redondas', 'shop:glasses-redondas']
         ]);
         const eyew = owned(Avatar.EYEWEAR.map(function (x) { return ['eyewear', x[0], '', x[1], x[2]]; }));

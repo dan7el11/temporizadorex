@@ -146,7 +146,7 @@
     if (global.Cheers) { out.cheers = Cheers.outbox(); out.cheersSeen = Cheers.seenIds(); }
     // Modo juego: el avatar y, con sesión, las vidas que quedan.
     if (global.Avatar && Avatar.config()) out.avatar = Avatar.config();
-    if (global.Rooms) out.roomDeco = Rooms.config();
+    if (global.Rooms) out.roomDeco = Object.assign(Rooms.config(), { mir: Rooms.mirLocal() });
     if (global.Weather && Weather.share()) out.weather = Weather.share();
     if (global.Progress) out.tired = Progress.tired();
     // Cooperativo: mis minutos de estudio de los últimos días.

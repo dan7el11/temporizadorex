@@ -607,6 +607,19 @@ desde la tienda o desde los editores (lo comprado aparece allí, sin candado).
   barra con cafetera, pizarra del menú, lámparas de luz cálida, sofá capitoné con mesita y tazas); y
   para cualquier cuarto: marco de la mirilla, taza gigante, pingüino de peluche, futbolín y el pollito y
   el pato, que pasean por el suelo.
+- **Amélie** 🎠: **el piso rojo y verde de Montmartre** (zócalo verde, lámpara verde, cama roja y los
+  cuadros del perro y del pato con collar), vestido rojo con rebeca verde, bob con flequillo cortito,
+  gnomo de jardín viajero, crème brûlée, lámpara del cerdito, cuadro del pato, cuadro de la comida en la
+  barca, caja de los tesoros y álbum de fotomatón.
+- **Ted Lasso** 🍪: **el vestuario del equipo** (taquillas con camisetas, banco y «BELIEVE»), chaqueta y
+  visera del entrenador, cartel «BELIEVE», caja de galletas, diana de dardos y balón.
+- **Navidad** 🎄: **el salón de Nochebuena** (chimenea con fuego, guirnalda, velas y calcetines), árbol con
+  luces y regalos, calcetines, corona, nieve en la ventana, chocolate con galleta de jengibre, muñeco de
+  nieve, gorro de Papá Noel y jersey navideño.
+- **Mejoras del cuarto** 🛋️: escritorio de nogal (también la mesa auxiliar), lámpara verde de banquero
+  (sustituye al flexo), alfombra persa, estantería MIR (un libro por asignatura con al menos 1 h, más
+  alto con más horas y dorado desde 50 h; tu pareja ve la tuya), neón «MIR 2027», lámpara de lava y
+  vistas para la ventana (Madrid, mar, montaña, Nueva York y la aldea de los hobbits), con el clima real.
 - **Para el avatar, en las colecciones** (v61): cicatriz del rayo (mundo mágico), cicatriz bajo el ojo
   (piratas), cinta de deporte (vóley), diadema élfica (Tierra Media), delantal de la cafetería (Friends),
   gafas de un cristal rojo y otro azul, parche y labial rojo (Twin Peaks), gorra de camionero y ojos

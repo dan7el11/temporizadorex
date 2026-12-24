@@ -52,17 +52,29 @@
     ['lucesabc', '💡 Abecedario con luces', 'shop:room-lucesabc'], ['gofres', '🧇 Plato de gofres', 'shop:room-gofres'], ['walkie', '📻 Walkie-talkie', 'shop:room-walkie'],
     ['gelatina', '🟨 Grapadora en gelatina', 'shop:room-gelatina'], ['dundie', '🏆 Premio de la oficina', 'shop:room-dundie'], ['tazajefe', '☕ Taza del mejor jefe del mundo', 'shop:room-tazajefe'],
     ['bici', '🚲 Bici colgada en la pared', 'shop:room-bici'], ['cereales', '🥣 Cajas de cereales', 'shop:room-cereales'], ['superheroe', '🦸 Figurita del superhéroe', 'shop:room-superheroe'], ['muffin', '🧁 La parte de arriba del muffin', 'shop:room-muffin'],
+    ['gnomo', '🧙 Gnomo de jardín viajero', 'shop:room-gnomo'], ['cremebrulee', '🍮 Crème brûlée', 'shop:room-cremebrulee'], ['lamparacerdo', '🐷 Lámpara del cerdito', 'shop:room-lamparacerdo'],
+    ['cuadropato', '🦆 Cuadro del pato con collar', 'shop:room-cuadropato'], ['canotiers', '🖼️ Cuadro de la comida en la barca', 'shop:room-canotiers'], ['cajatesoros', '📦 Caja de los tesoros', 'shop:room-cajatesoros'],
+    ['album', '📸 Álbum de fotomatón', 'shop:room-album'],
+    ['believe', '📒 Cartel «BELIEVE»', 'shop:room-believe'], ['galletas', '🍪 Caja de galletas para la jefa', 'shop:room-galletas'], ['diana', '🎯 Diana de dardos', 'shop:room-diana'], ['balon', '⚽ Balón de fútbol', 'shop:room-balon'],
+    ['escritorio', '🪵 Escritorio de nogal', 'shop:up-escritorio'], ['banquero', '💚 Lámpara verde de banquero', 'shop:up-banquero'], ['persa', '🟥 Alfombra persa', 'shop:up-persa'],
+    ['mirshelf', '📚 Estantería MIR', 'shop:up-mirshelf'], ['neon', '💗 Neón «MIR 2027»', 'shop:up-neon'], ['lava', '🫧 Lámpara de lava', 'shop:up-lava'],
+    ['vmadrid', '🏙️ Vistas a Madrid', 'shop:up-vmadrid'], ['vplaya', '🏖️ Vistas al mar', 'shop:up-vplaya'], ['vmontana', '🏔️ Vistas a la montaña', 'shop:up-vmontana'],
+    ['vnuevayork', '🗽 Vistas a Nueva York', 'shop:up-vnuevayork'], ['vcomarca', '🌳 Vistas a la aldea de los hobbits', 'shop:up-vcomarca'],
+    ['arbolnav', '🎄 Árbol de Navidad', 'shop:nav-arbol'], ['calcetines', '🧦 Calcetines colgados', 'shop:nav-calcetines'], ['corona', '🎍 Corona de Navidad', 'shop:nav-corona'],
+    ['nieve', '❄️ Nieve en la ventana', 'shop:nav-nieve'], ['chocolate', '☕ Chocolate y galletas de jengibre', 'shop:nav-chocolate'], ['muneco', '⛄ Muñeco de nieve', 'shop:nav-muneco'],
     ['puertaazul', '🚪 La puerta azul', 'shop:room-puertaazul'], ['helix', '🎞️ Póster de la película de ciencia ficción', 'shop:room-helix'], ['zumo', '🍊 Zumo de naranja', 'shop:room-zumo'], ['guia', '📘 Guía de viaje', 'shop:room-guia'],
     ['bola', '🔴 Pelota gigante roja y gris', 'shop:room-bola'], ['guitarra', '🎸 Guitarra roja', 'shop:room-guitarra'], ['rowdy', '🐕 Perro disecado del conserje', 'shop:room-rowdy']
   ];
   // En la mesa auxiliar caben 3 cosas: al poner una cuarta se quita la más antigua.
-  Rooms.DESK = ['darcy', 'te', 'cartas', 'varita', 'carne', 'trofeo', 'figuras', 'bonsai', 'cactusmesa', 'anillo', 'tazaperk', 'hugsy', 'frasco', 'cafetarta', 'grabadora', 'leno', 'gofres', 'walkie', 'gelatina', 'dundie', 'tazajefe', 'cereales', 'superheroe', 'muffin', 'zumo', 'guia'];
+  Rooms.DESK = ['darcy', 'te', 'cartas', 'varita', 'carne', 'trofeo', 'figuras', 'bonsai', 'cactusmesa', 'anillo', 'tazaperk', 'hugsy', 'frasco', 'cafetarta', 'grabadora', 'leno', 'gofres', 'walkie', 'gelatina', 'dundie', 'tazajefe', 'cereales', 'superheroe', 'muffin', 'zumo', 'guia',
+    'cremebrulee', 'lamparacerdo', 'cajatesoros', 'album', 'galletas', 'lava', 'chocolate'];
   const DESK_X = [75, 83, 91];
   // Objetos que comparten sitio en la pared: poner uno quita el otro.
   Rooms.SLOT = { poster: 'a', pemberley: 'a', amanecer: 'a', bandera: 'a', estadio: 'a', diploma: 'b', estandarte: 'b', mapa: 'b', camiseta: 'b',
     // Rincón del suelo (una planta grande) y lado derecho del alféizar
     planta: 'p', monstera: 'p', cactus: 'p', kentia: 'p', ficus: 'p', sansevieria: 'p', olivo: 'p',
-    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'd', puertaazul: 'd', bici: 'a', helix: 'a', twinpeaks: 'a', lucesabc: 'a', alfombra: 'r', zigzag: 'r' };
+    suculentas: 'w', orquidea: 'w', lavanda: 'w', vuela: 'a', mapatm: 'a', camiseta10: 'b', espada: 'b', mirilla: 'b', puertaelfica: 'd', puertaazul: 'd', bici: 'a', helix: 'a', twinpeaks: 'a', lucesabc: 'a', alfombra: 'r', zigzag: 'r', persa: 'r', arbolnav: 'p',
+    vmadrid: 'v', vplaya: 'v', vmontana: 'v', vnuevayork: 'v', vcomarca: 'v' };
   // Recorte de cada objeto para verlo suelto (en la tienda): [x, y, ancho, alto]
   const BOX = {
     pemberley: [45, 6, 22, 18], amanecer: [44, 3, 22, 27], rosas: [7, 28, 12, 15], escoba: [0, 46, 16, 52], estandarte: [64, 15, 18, 22],
@@ -72,7 +84,10 @@
     sansevieria: [96, 48, 24, 42], olivo: [93, 42, 27, 48], suculentas: [20, 30, 20, 15], orquidea: [21, 21, 18, 24], lavanda: [20, 26, 20, 19],
     potus: [100, 10, 20, 38], voley: [62, 86, 18, 14], vuela: [46, 2, 20, 30], camiseta10: [64, 14, 20, 20], mapatm: [43, 4, 24, 22], espada: [62, 12, 22, 26],
     mirilla: [64, 12, 20, 24], bola: [0, 80, 22, 20], guitarra: [60, 50, 18, 34], rowdy: [0, 78, 20, 22],
-    futbolin: [74, 80, 30, 20], twinpeaks: [43, 3, 24, 26], lucesabc: [43, 2, 26, 32], zigzag: [14, 84, 92, 16], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60], puertaazul: [58, 14, 32, 58], bici: [90, 40, 28, 26], helix: [92, 3, 25, 30]
+    futbolin: [74, 80, 30, 20], twinpeaks: [43, 3, 24, 26], lucesabc: [43, 2, 26, 32], zigzag: [14, 84, 92, 16], patopollito: [86, 86, 26, 14], baston: [56, 40, 14, 44], puertaelfica: [56, 12, 36, 60], puertaazul: [58, 14, 32, 58], bici: [90, 40, 28, 26], helix: [92, 3, 25, 30],
+    gnomo: [95, 80, 16, 20], cuadropato: [44, 2, 18, 18], canotiers: [60, 30, 24, 16], believe: [41, 1, 36, 15], diana: [68, 30, 18, 18], balon: [82, 86, 16, 14],
+    persa: [14, 84, 92, 16], mirshelf: [82, 34, 38, 28], neon: [82, 0, 38, 12], arbolnav: [90, 36, 30, 64], calcetines: [60, 27, 26, 18], corona: [66, 18, 20, 20],
+    nieve: [5, 7, 34, 36], escritorio: [70, 76, 32, 24], banquero: [72, 64, 26, 20], muneco: [0, 68, 18, 32], vmadrid: [5, 7, 34, 36], vplaya: [5, 7, 34, 36], vmontana: [5, 7, 34, 36], vnuevayork: [5, 7, 34, 36], vcomarca: [5, 7, 34, 36]
   };
   Rooms.DESK.forEach(function (id) { BOX[id] = [72, 64, 24, 20]; });
   const DEFAULT = { wall: 0, floor: 0, curtain: 0, skin: '', items: ['estanteria', 'planta', 'reloj'] };
@@ -82,7 +97,8 @@
     ['monica', 'Apartamento de Mónica', 'shop:skin-monica'], ['centralperk', 'La cafetería del sofá naranja', 'shop:skin-centralperk'],
     ['house', 'Despacho del diagnóstico', 'shop:skin-house'],
     ['redroom', 'La habitación roja', 'shop:skin-redroom'], ['byers', 'El salón del abecedario', 'shop:skin-byers'], ['dunder', 'La oficina de la papelera', 'shop:skin-dunder'],
-    ['jerry', 'El apartamento del cómico', 'shop:skin-jerry'], ['libreria', 'La librería de viajes', 'shop:skin-libreria']];
+    ['jerry', 'El apartamento del cómico', 'shop:skin-jerry'], ['libreria', 'La librería de viajes', 'shop:skin-libreria'],
+    ['amelie', 'El piso rojo y verde de Montmartre', 'shop:skin-amelie'], ['vestuario', 'El vestuario del equipo', 'shop:skin-vestuario'], ['chimenea', 'El salón de Nochebuena', 'shop:skin-chimenea']];
 
   /** Añade un objeto; si su sitio en la pared está ocupado, quita el que había. */
   Rooms.place = function (items, id) {
@@ -94,6 +110,11 @@
     return out;
   };
   Rooms.config = function () { return Rooms.normal(Store.data.settings.room); };
+  /** Horas de cada asignatura (en el orden de tus temas), para la estantería MIR. */
+  Rooms.mirLocal = function () {
+    const th = global.Progress && Progress.topicHours ? Progress.topicHours() : {};
+    return (Store.data.topics || []).map(function (t) { return Math.round((th[t.id] || 0) * 10) / 10; });
+  };
   Rooms.normal = function (c) {
     const r = Object.assign({}, DEFAULT, c || {});
     if (!Array.isArray(r.items)) r.items = DEFAULT.items.slice();
@@ -423,9 +444,61 @@
     return '#' + [16, 8, 0].map(function (sh) { return Math.round(((x >> sh) & 255) * (1 - t) + ((y >> sh) & 255) * t).toString(16).padStart(2, '0'); }).join('');
   }
   /** Ciudad a lo lejos (más apagada con mal tiempo). */
+  let curView = '';   // vistas compradas para la ventana (se fija al dibujar cada cuarto)
   function cityArt(part, X, Y, H, dim) {
     let r = '';
     const dark = part === 'night' || part === 'evening';
+    const tone = function (day, night) { return dark ? night : dim ? mixHex(day, '#8a91a2', 0.5) : day; };
+    const lit = function (pts) { if (dark) pts.forEach(function (p) { r += px(X + p[0], Y + p[1], 1, 1, '#ffd27a'); }); };
+    if (curView === 'vmadrid') {
+      // Tejados, la cúpula con su ángel y las cuatro torres al fondo
+      const c = tone('#9aa8c0', '#141b38'), c2 = tone('#7e8eaa', '#0f1530');
+      [[21, 8, 3], [24.5, 6, 2], [27, 9, 2]].forEach(function (b) { r += px(X + Math.round(b[0]), Y + b[1], b[2], H - b[1], c2); });
+      r += px(X + 22, Y + 7, 1, 1, c2) + px(X + 25, Y + 5, 1, 1, c2);
+      [[0, 24, 6], [6, 22, 5], [11, 25, 5], [16, 23, 5]].forEach(function (b) { r += px(X + b[0], Y + b[1], b[2], H - b[1], c); });
+      r += px(X + 8, Y + 17, 3, 5, c) + px(X + 7, Y + 18, 5, 4, c) + px(X + 9, Y + 15, 1, 2, tone('#e0b43a', '#c9a227'));   // cúpula
+      lit([[1, 26], [7, 24], [12, 27], [17, 25], [21, 12], [25, 10], [27, 14]]);
+      return r;
+    }
+    if (curView === 'vnuevayork') {
+      const c = tone('#8aa2c0', '#141b38'), c2 = tone('#6f88aa', '#0f1530');
+      [[0, 14, 4], [4, 18, 3], [7, 10, 4], [18, 12, 5], [23, 16, 4], [27, 11, 3]].forEach(function (b) { r += px(X + b[0], Y + b[1], b[2], H - b[1], c2); });
+      // El rascacielos de la aguja, en el centro
+      r += px(X + 12, Y + 8, 5, H - 8, c) + px(X + 13, Y + 5, 3, 3, c) + px(X + 14, Y + 1, 1, 4, c) + px(X + 11, Y + 14, 7, H - 14, c);
+      [[0, 22, 5], [5, 20, 4], [19, 21, 5], [24, 23, 6]].forEach(function (b) { r += px(X + b[0], Y + b[1], b[2], H - b[1], c); });
+      lit([[1, 16], [8, 12], [13, 10], [15, 12], [14, 18], [20, 14], [28, 13], [2, 24], [21, 23], [26, 25]]);
+      return r;
+    }
+    if (curView === 'vplaya') {
+      // Mar con olas, la arena y una palmera
+      const sea = tone('#2f86c8', '#0e1e44'), sea2 = tone('#5aaee0', '#1a2e5c'), sand = tone('#ecd59a', '#3a3450');
+      r += px(X, Y + 20, 30, 6, sea) + px(X, Y + 26, 30, 4, sand);
+      for (let x = 0; x < 30; x += 5) r += px(X + x, Y + 21 + (x % 2), 3, 1, sea2) + px(X + x + 2, Y + 24, 2, 1, sea2);
+      r += px(X, Y + 25, 30, 1, tone('#f6f4ee', '#4a5a7a'));
+      const pt = tone('#7a5a3a', '#1a1630'), pl = tone('#2e8a4a', '#12243a');
+      for (let y = 12; y < 28; y++) r += px(X + 23 + Math.round((28 - y) * 0.15), Y + y, 1, 1, pt);
+      [[-6, 1], [-4, -1], [0, -2], [3, -1], [5, 1]].forEach(function (l) { r += px(X + 25 + l[0] - (l[0] < 0 ? 0 : 0), Y + 12 + l[1], Math.abs(l[0]) + 1, 1, pl); });
+      r += px(X + 20, Y + 13, 2, 2, pl) + px(X + 28, Y + 13, 2, 2, pl);
+      if (dark) r += px(X + 4, Y + 22, 6, 1, '#fff4c4', ' opacity=".5"');
+      return r;
+    }
+    if (curView === 'vmontana') {
+      // Montañas con nieve en las cumbres y pinos delante
+      const m1 = tone('#7a8aa8', '#1a2244'), m2 = tone('#5a6a8a', '#121a36'), snow = tone('#f6f8ff', '#8a94b8'), pine = tone('#2e6a4a', '#0e1e2a');
+      const peak = function (cx, top, w, c) { for (let y = top; y < 30; y++) { const hw = Math.round((y - top) * w); r += px(X + Math.max(0, cx - hw), Y + y, Math.min(30, cx + hw + 1) - Math.max(0, cx - hw), 1, c); if (y < top + 3) r += px(X + Math.max(0, cx - hw), Y + y, Math.min(30, cx + hw + 1) - Math.max(0, cx - hw), 1, snow); } };
+      peak(9, 8, 0.9, m1); peak(22, 11, 1, m2);
+      [[2, 22], [7, 24], [13, 23], [19, 25], [25, 22]].forEach(function (t) { for (let k = 0; k < 6; k++) r += px(X + t[0] + 2 - Math.floor(k / 2), Y + t[1] + k, 1 + Math.floor(k / 2) * 2, 1, pine); });
+      return r;
+    }
+    if (curView === 'vcomarca') {
+      // Colinas verdes con puertas redondas, un árbol grande y humo de chimenea
+      const h1 = tone('#7ac06a', '#16301e'), h2 = tone('#5aa050', '#10261a');
+      for (let x = 0; x < 30; x++) { const y1 = Math.round(19 + Math.sin(x / 5) * 2), y2 = Math.round(23 + Math.cos(x / 4) * 1.5); r += px(X + x, Y + y1, 1, 30 - y1, h1) + px(X + x, Y + y2, 1, 30 - y2, h2); }
+      [[5, 22, '#2f6a3a'], [18, 25, '#c8a030']].forEach(function (d) { r += px(X + d[0], Y + d[1], 3, 3, dark ? '#ffd27a' : d[2]) + px(X + d[0] - 1, Y + d[1] + 1, 5, 2, dark ? '#ffd27a' : d[2]); });
+      r += px(X + 25, Y + 10, 1, 12, tone('#6e4426', '#1a1630')) + px(X + 22, Y + 7, 7, 4, tone('#3f8a3a', '#14281e')) + px(X + 23, Y + 5, 5, 2, tone('#3f8a3a', '#14281e'));
+      r += px(X + 10, Y + 15, 1, 3, tone('#e8e8ee', '#5a6080'), ' opacity=".7"') + px(X + 11, Y + 13, 1, 2, tone('#e8e8ee', '#5a6080'), ' opacity=".5"');
+      return r;
+    }
     const city = dark ? '#141b38' : dim ? '#6f7788' : '#8aa2c0';
     [[0, 24, 5], [5, 21, 4], [9, 26, 6], [15, 22, 5], [20, 25, 4], [24, 20, 6]].forEach(function (b) { r += px(X + b[0], Y + b[1], b[2], H - b[1], city); });
     if (dark) [[1, 26], [6, 23], [11, 28], [16, 24], [26, 22], [27, 26]].forEach(function (p) { r += px(X + p[0], Y + p[1], 1, 1, '#ffd27a'); });
@@ -597,13 +670,16 @@
   }
   /** Letras de 3 × 5 píxeles (las del rótulo de la cafetería). */
   const FONT = {
+    '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'], '2': ['111', '001', '111', '100', '111'], '3': ['111', '001', '011', '001', '111'],
+    '4': ['101', '101', '111', '001', '001'], '5': ['111', '100', '111', '001', '111'], '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '010', '010', '010'],
+    '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'],
     A: ['010', '101', '111', '101', '101'], C: ['011', '100', '100', '100', '011'], E: ['111', '100', '110', '100', '111'],
     K: ['101', '110', '100', '110', '101'], L: ['100', '100', '100', '100', '111'], N: ['101', '111', '111', '111', '101'],
     P: ['110', '101', '110', '100', '100'], R: ['110', '101', '110', '101', '101'], T: ['111', '010', '010', '010', '010'], ' ': ['000', '000', '000', '000', '000'],
     B: ['110', '101', '110', '101', '110'], D: ['110', '101', '101', '101', '110'], F: ['111', '100', '110', '100', '100'], G: ['011', '100', '101', '101', '011'],
     H: ['101', '101', '111', '101', '101'], I: ['111', '010', '010', '010', '111'], J: ['001', '001', '001', '101', '010'], M: ['101', '111', '111', '101', '101'],
     O: ['111', '101', '101', '101', '111'], Q: ['111', '101', '101', '111', '001'], S: ['011', '100', '010', '001', '110'], U: ['101', '101', '101', '101', '111'],
-    V: ['101', '101', '101', '101', '010'], W: ['101', '101', '111', '111', '101'], X: ['101', '101', '010', '101', '101'], Y: ['101', '101', '010', '010', '010'],
+    V: ['101', '101', '101', '010', '010'], W: ['101', '101', '111', '111', '101'], X: ['101', '101', '010', '101', '101'], Y: ['101', '101', '010', '010', '010'],
     Z: ['111', '001', '010', '100', '111']
   };
   function pixText(str, x0, y0, c) {
@@ -613,6 +689,10 @@
       g.forEach(function (row, y) { for (let x = 0; x < 3; x++) if (row[x] === '1') r += px(x0 + i * 4 + x, y0 + y, 1, 1, c); });
     });
     return r;
+  }
+  /** Calcetín de Navidad colgado (esquina superior izquierda en x, y). */
+  function stocking(x, y, c) {
+    return px(x - 1, y, 6, 2, '#f6f4ee') + px(x, y + 2, 4, 6, c) + px(x, y + 8, 7, 3, c) + px(x + 4, y + 10, 3, 1, shade(c, -0.3)) + px(x + 1, y + 4, 1, 1, shade(c, 0.3));
   }
   /** Bici de carretera colgada de la pared (esquina superior izquierda en x, y). */
   function bikeArt(x, y) {
@@ -923,6 +1003,86 @@
       r += px(0, 72, RW, 28, '#9a6a40');
       for (let y = 72; y < RH; y += 4) r += px(0, y, RW, 1, '#7a4e2c');
       for (let y = 72, q = 0; y < RH; y += 4, q++) for (let x = (q % 3) * 9; x < RW; x += 27) r += px(x, y, 1, 4, '#7a4e2c');
+      r += px(0, 69, RW, 3, '#4a2e1a');
+      return r;
+    },
+    // Piso de Montmartre: paredes rojas, zócalo verde, lámpara de pantalla
+    // verde, los cuadros del perro y del pato con collar sobre la cama roja
+    amelie: function (part, wx, curtain, flyEl, door) {
+      const night = part === 'night' || part === 'evening';
+      let r = px(0, 0, RW, 69, '#a8242a') + px(0, 0, RW, 1, '#c23a3a');
+      for (let x = 3; x < RW; x += 6) r += px(x, 2, 1, 56, '#9a1f26');
+      r += px(0, 56, RW, 13, '#2f6a4a') + px(0, 56, RW, 1, '#5a9a6a') + px(0, 57, RW, 1, '#24563c');
+      r += windowArt('#3f7a54', part, flyEl, wx, { frame: '#2f6a4a' });
+      // Lámpara de techo con la pantalla verde
+      r += px(52, 0, 1, 6, '#2a2a2a') + px(47, 6, 11, 4, '#3f8a4a') + px(48, 6, 9, 1, '#6aba74') + px(47, 10, 11, 1, '#24563c');
+      if (night) r += '<polygon points="47,11 58,11 66,40 39,40" fill="#ffe2a0" opacity=".14" class="scene-glow"/>' + px(49, 10, 7, 1, '#fff2c4');
+      // Cama roja con colcha a rayas verdes y el cabecero
+      r += px(84, 38, 34, 3, '#5c3820') + px(84, 41, 2, 28, '#5c3820') + px(116, 41, 2, 28, '#5c3820') + px(86, 44, 30, 2, '#4a2e1a');
+      r += px(88, 46, 11, 5, '#f2ead8') + px(101, 46, 11, 5, '#f2ead8') + px(86, 51, 30, 18, '#c8232f') + px(86, 51, 30, 1, '#e0404a');
+      for (let x = 88; x < 116; x += 5) r += px(x, 52, 2, 17, '#2f6a4a');
+      // Los dos cuadros: el perro y el pato, cada uno con su collar de perlas
+      const frame = function (x0, y0) { return px(x0, y0, 14, 14, '#c9a227') + px(x0 + 1, y0 + 1, 12, 12, '#3f6a5a'); };
+      const pearls = function (x0, y0, n) { let q = ''; for (let k = 0; k < n; k++) q += px(x0 + k, y0 + (k === 0 || k === n - 1 ? -1 : 0), 1, 1, k % 2 ? '#e8e0d0' : '#ffffff'); return q; };
+      r += frame(86, 14) + px(89, 18, 7, 6, '#9a6a40') + px(88, 18, 2, 5, '#6e4426') + px(95, 18, 2, 5, '#6e4426') + px(90, 20, 1, 1, '#1a1a1a') + px(94, 20, 1, 1, '#1a1a1a') + px(91, 22, 3, 1, '#1a1a1a') + px(89, 24, 7, 3, '#9a6a40') + pearls(89, 24, 7);
+      r += frame(102, 14) + px(107, 17, 4, 4, '#f2f0ea') + px(111, 18, 2, 2, '#e0a526') + px(109, 18, 1, 1, '#1a1a1a') + px(105, 21, 7, 5, '#f2f0ea') + px(104, 22, 2, 2, '#e8e4da') + pearls(106, 21, 5);
+      // Tarima oscura
+      r += px(0, 72, RW, 28, '#6e4426');
+      for (let y = 72; y < RH; y += 4) r += px(0, y, RW, 1, '#5c3820');
+      for (let y = 72, q = 0; y < RH; y += 4, q++) for (let x = (q % 2) * 11; x < RW; x += 22) r += px(x, y, 1, 4, '#4a2e1a');
+      r += px(0, 69, RW, 3, '#3e2614');
+      return r;
+    },
+    // Vestuario del equipo: taquillas abiertas de madera con las camisetas,
+    // el banco, ventana alta y el cartel amarillo de «BELIEVE» pegado encima
+    vestuario: function (part, wx, curtain, flyEl, door) {
+      let r = px(0, 0, RW, 69, '#d6dce6') + px(0, 0, RW, 2, '#e8ecf2');
+      r += windowArt(curtain, part, flyEl, wx, { frame: '#8a93a6', noCurtains: true });
+      r += px(0, 50, 42, 19, '#1f3a6e') + px(0, 50, 42, 1, '#c8232f');
+      // Taquillas
+      const nums = ['2', '5', '7', '9', '1', '8'];
+      for (let i = 0; i < 6; i++) {
+        const x = 44 + i * 12;
+        r += px(x, 18, 12, 42, '#7a4a2a') + px(x + 1, 19, 10, 36, '#1f3a6e') + px(x + 1, 19, 10, 1, '#16305c');
+        r += px(x + 5, 21, 2, 1, '#c0c8d4') + px(x + 3, 23, 6, 9, '#c8232f') + px(x + 2, 23, 1, 4, '#c8232f') + px(x + 9, 23, 1, 4, '#c8232f') + px(x + 5, 23, 2, 1, '#f2f0ea');
+        r += pixText(nums[i], x + 5, 25, '#f2f0ea');
+        r += px(x + 3, 50, 3, 3, '#1a1a1e') + px(x + 6, 51, 3, 2, '#1a1a1e') + px(x, 55, 12, 2, '#9a6a40') + px(x, 55, 12, 1, '#b07a4a');
+      }
+      r += px(44, 60, 72, 2, '#5c3820');
+      // Banco de madera
+      r += px(42, 62, 78, 3, '#b07a4a') + px(42, 62, 78, 1, '#c98a55') + px(48, 65, 2, 4, '#6e4426') + px(110, 65, 2, 4, '#6e4426');
+      // «BELIEVE» pegado con cinta, encima de las taquillas
+      r += DECO.believe('', {}, 58, 4);
+      // Suelo de goma azul con la línea roja
+      r += px(0, 72, RW, 28, '#3a4a6a');
+      for (let i = 0; i < 70; i++) r += px((i * 37) % RW, 73 + (i * 11) % 26, 1, 1, i % 2 ? '#34425e' : '#46587a');
+      r += px(0, 84, RW, 1, '#c8232f') + px(0, 69, RW, 3, '#26324a');
+      return r;
+    },
+    // Salón de Nochebuena: papel pintado cálido, la chimenea de ladrillo con
+    // el fuego, la repisa con guirnalda y los calcetines, y nieve en la ventana
+    chimenea: function (part, wx, curtain, flyEl, door) {
+      let r = px(0, 0, RW, 69, '#e9d6ae');
+      for (let x = 2; x < RW; x += 8) r += px(x, 0, 2, 69, '#e0c99c');
+      r += px(0, 54, RW, 15, '#8a3a2a') + px(0, 54, RW, 2, '#f2ead8');
+      r += windowArt('#c8232f', part, flyEl, wx) + px(5, 39, 34, 2, '#ffffff') + px(7, 38, 8, 1, '#ffffff') + px(28, 38, 9, 1, '#ffffff');
+      // Chimenea de ladrillo
+      const X0 = 70, X1 = 112;
+      r += px(X0, 30, X1 - X0, 39, '#a8452a');
+      for (let y = 30, q = 0; y < 69; y += 3, q++) { r += px(X0, y, X1 - X0, 1, '#8a3420'); for (let x = X0 + (q % 2) * 3; x < X1; x += 6) r += px(x, y, 1, 3, '#8a3420'); }
+      r += px(X0 - 4, 27, X1 - X0 + 8, 3, '#f2ead8') + px(X0 - 4, 30, X1 - X0 + 8, 1, '#c9c0ac');
+      r += px(81, 44, 20, 25, '#1a1210') + px(80, 43, 22, 1, '#5a2a1a') + px(79, 44, 1, 25, '#5a2a1a') + px(102, 44, 1, 25, '#5a2a1a');
+      r += px(83, 65, 16, 3, '#6e4426') + px(85, 63, 12, 2, '#8a5a34');
+      r += '<g class="fire-flick">' + px(84, 56, 14, 7, '#e0502a') + px(86, 52, 10, 6, '#f08a24') + px(88, 49, 6, 5, '#f5c23a') + px(90, 47, 2, 3, '#fff2b0') + '</g>';
+      r += '<polygon points="80,69 102,69 116,99 66,99" fill="#ffb060" opacity=".10" class="scene-glow"/>';
+      // Guirnalda con bolas sobre la repisa, velas y calcetines
+      for (let x = X0 - 4; x < X1 + 4; x++) r += px(x, 26 - (x % 3 === 0 ? 1 : 0), 1, 1, '#2e7a3a');
+      [[70, '#c8232f'], [80, '#e0b43a'], [92, '#2a5bd7'], [104, '#c8232f'], [113, '#e0b43a']].forEach(function (b) { r += px(b[0], 26, 2, 2, b[1]); });
+      r += px(74, 20, 2, 6, '#f6f4ee') + px(74, 18, 2, 2, '#f5c23a') + px(106, 20, 2, 6, '#f6f4ee') + px(106, 18, 2, 2, '#f5c23a');
+      [[75, '#c8232f'], [88, '#2e7a3a'], [101, '#c8232f']].forEach(function (k) { r += stocking(k[0], 31, k[1]); });
+      // Tarima con alfombra roja delante del fuego
+      r += px(0, 72, RW, 28, '#8a5a34');
+      for (let y = 72; y < RH; y += 4) r += px(0, y, RW, 1, '#6e4426');
       r += px(0, 69, RW, 3, '#4a2e1a');
       return r;
     },
@@ -1639,6 +1799,211 @@
     const x = ctx.dx;
     return px(x, 76, 9, 3, '#2a5bd7') + px(x, 76, 9, 1, '#4a7ae8') + px(x + 1, 78, 8, 1, '#f2f0ea') + px(x + 1, 72, 6, 4, '#f2f0ea') + px(x + 1, 72, 6, 1, '#2a5bd7') + px(x + 2, 73, 4, 2, '#e0a526') + px(x + 3, 74, 2, 1, '#3f8aa8');
   };
+  /* ── Amélie ─────────────────────────────────────────────── */
+  DECO.gnomo = function () {
+    // Gnomo de jardín viajero: gorro rojo, barba blanca y chaqueta azul
+    let r = '<ellipse cx="103" cy="98.4" rx="5" ry="1" fill="#000" opacity=".18"/>';
+    r += px(102, 83, 2, 2, '#c8232f') + px(101, 85, 4, 2, '#c8232f') + px(100, 87, 6, 2, '#c8232f') + px(101, 85, 1, 1, '#e0404a');
+    r += px(100, 89, 6, 2, '#f2c9a0') + px(101, 89, 1, 1, '#1a1a1a') + px(104, 89, 1, 1, '#1a1a1a') + px(102, 90, 2, 1, '#e8907a');
+    r += px(99, 91, 8, 3, '#f6f4ee') + px(100, 94, 6, 1, '#f6f4ee') + px(99, 94, 1, 3, '#2a5bd7') + px(106, 94, 1, 3, '#2a5bd7') + px(100, 95, 6, 2, '#2a5bd7') + px(100, 97, 2, 1, '#5c3820') + px(104, 97, 2, 1, '#5c3820');
+    return r;
+  };
+  DECO.cremebrulee = function (part, ctx) {
+    // Crème brûlée con la capa de caramelo y la cucharilla para romperla
+    const x = ctx.dx;
+    return px(x, 78, 9, 1, '#d8d2c4') + px(x + 1, 74, 7, 4, '#f6f4ee') + px(x + 1, 77, 7, 1, '#d8d2c4') + px(x + 1, 73, 7, 1, '#c98a2a') + px(x + 3, 73, 1, 1, '#8a5a1a') + px(x + 5, 73, 1, 1, '#e8b860') + px(x + 7, 69, 1, 4, '#c0c8d4') + px(x + 7, 69, 1, 1, '#e8ecf2');
+  };
+  DECO.lamparacerdo = function (part, ctx) {
+    // Lámpara de mesilla con forma de cerdito y la pantalla en el lomo
+    const x = ctx.dx, on = part === 'evening' || part === 'night';
+    let r = on ? '<polygon points="' + (x + 1) + ',72 ' + (x + 7) + ',72 ' + (x + 11) + ',80 ' + (x - 3) + ',80" fill="#ffe2a0" opacity=".2" class="scene-glow"/>' : '';
+    r += px(x, 75, 7, 3, '#f4a6b8') + px(x + 1, 74, 5, 1, '#f8c0ce') + px(x + 7, 75, 2, 2, '#e07a94') + px(x + 6, 74, 1, 1, '#e07a94') + px(x + 6, 75, 1, 1, '#1a1a1a');
+    r += px(x + 1, 78, 1, 1, '#e07a94') + px(x + 5, 78, 1, 1, '#e07a94') + px(x - 1, 75, 1, 1, '#e07a94');
+    r += px(x + 3, 72, 1, 2, '#9aa1ad') + px(x + 1, 68, 5, 4, on ? '#fff2c4' : '#f2e8c8') + px(x, 71, 7, 1, '#d8c890');
+    return r;
+  };
+  DECO.cuadropato = function () {
+    // Cuadro del pato con su collar de perlas, en marco dorado
+    let r = px(46, 4, 14, 14, '#c9a227') + px(47, 5, 12, 12, '#3f6a5a');
+    r += px(51, 7, 4, 4, '#f2f0ea') + px(55, 8, 2, 2, '#e0a526') + px(53, 8, 1, 1, '#1a1a1a') + px(49, 11, 7, 5, '#f2f0ea') + px(48, 12, 2, 2, '#e8e4da');
+    for (let k = 0; k < 5; k++) r += px(50 + k, 11 + (k === 0 || k === 4 ? -1 : 0), 1, 1, k % 2 ? '#e8e0d0' : '#ffffff');
+    return r;
+  };
+  DECO.canotiers = function () {
+    // Copia del cuadro de la comida en la barca: toldo a rayas rojas y
+    // blancas, la mesa con el mantel y la gente alrededor
+    let r = px(62, 32, 22, 13, '#c9a227') + px(63, 33, 20, 11, '#5a8a5a');
+    for (let x = 63; x < 83; x++) r += px(x, 33, 1, 2, x % 2 ? '#f2f0ea' : '#c8232f');
+    r += px(63, 35, 20, 1, '#8a3a2a') + px(68, 40, 10, 2, '#f2f0ea') + px(68, 42, 10, 1, '#c9c0ac');
+    [[64, 37, '#2a3a5a'], [66, 38, '#f2c9a0'], [70, 37, '#e0a526'], [73, 37, '#2a2a30'], [76, 38, '#f4a6b8'], [79, 37, '#2a3a5a'], [81, 38, '#f2c9a0']].forEach(function (f) { r += px(f[0], f[1], 2, 3, f[2]) + px(f[0], f[1] - 1, 2, 1, '#f2c9a0'); });
+    r += px(70, 39, 1, 1, '#c8232f') + px(74, 39, 1, 1, '#2e9a5a');
+    return r;
+  };
+  DECO.cajatesoros = function (part, ctx) {
+    // Caja de lata con los tesoros de un niño: la tapa abierta y juguetes
+    const x = ctx.dx;
+    return px(x, 74, 8, 5, '#9a7a54') + px(x, 74, 8, 1, '#b8946a') + px(x + 1, 76, 6, 1, '#7a5a3a') + px(x, 70, 8, 2, '#7a5a3a') + px(x, 72, 8, 1, '#5a4028') + px(x + 1, 73, 1, 1, '#c8232f') + px(x + 3, 73, 2, 1, '#2a5bd7') + px(x + 6, 73, 1, 1, '#e0a526');
+  };
+  DECO.album = function (part, ctx) {
+    // Álbum rojo con una tira de fotomatón asomando
+    const x = ctx.dx;
+    let r = px(x, 75, 9, 4, '#c8232f') + px(x, 75, 9, 1, '#e0404a') + px(x + 1, 78, 8, 1, '#f2ead8');
+    r += px(x + 5, 67, 3, 9, '#f6f4ee');
+    for (let k = 0; k < 4; k++) r += px(x + 6, 68 + k * 2, 1, 1, k % 2 ? '#8a6a5a' : '#c9a080');
+    return r;
+  };
+  /* ── Ted Lasso ──────────────────────────────────────────── */
+  DECO.believe = function (part, ctx, x0, y0) {
+    // Folio amarillo con «BELIEVE» en azul, pegado con cinta
+    const X = x0 === undefined ? 44 : x0, Y = y0 === undefined ? 4 : y0;
+    let r = px(X, Y, 31, 10, '#f5d23a') + px(X, Y + 9, 31, 1, '#e0bd2a') + px(X + 30, Y, 1, 10, '#e0bd2a');
+    r += pixText('BELIEVE', X + 2, Y + 3, '#2a4fa8');
+    [[X - 1, Y - 1], [X + 28, Y - 1], [X - 1, Y + 8], [X + 28, Y + 8]].forEach(function (t) { r += px(t[0], t[1], 4, 2, '#eef0f4', ' opacity=".85"'); });
+    return r;
+  };
+  DECO.galletas = function (part, ctx) {
+    // La caja rosa de galletas caseras para la jefa
+    const x = ctx.dx;
+    return px(x, 74, 9, 5, '#f4a6b8') + px(x, 74, 9, 1, '#f8c0ce') + px(x + 4, 74, 1, 5, '#f6f4ee') + px(x, 76, 9, 1, '#f6f4ee') + px(x + 1, 72, 3, 2, '#d8a04a') + px(x + 5, 72, 3, 2, '#c98a3a') + px(x + 2, 72, 1, 1, '#8a5a2a') + px(x + 6, 73, 1, 1, '#8a5a2a');
+  };
+  DECO.diana = function () {
+    // Diana de dardos con sus anillos y dos dardos clavados
+    const cx = 77, cy = 39;
+    let r = '';
+    for (let y = cy - 7; y <= cy + 7; y++) for (let x = cx - 7; x <= cx + 7; x++) {
+      const d = Math.hypot(x + 0.5 - cx - 0.5, y + 0.5 - cy - 0.5);
+      if (d > 7.2) continue;
+      const seg = Math.floor((Math.atan2(y - cy, x - cx) + Math.PI) / (Math.PI / 5)) % 2;
+      let c = d > 6.2 ? '#1a1a1e' : d > 5.2 ? (seg ? '#c8232f' : '#2e8a4a') : d > 3 ? (seg ? '#1a1a1e' : '#f2e8c8') : d > 2 ? (seg ? '#c8232f' : '#2e8a4a') : d > 1 ? (seg ? '#1a1a1e' : '#f2e8c8') : '#c8232f';
+      r += px(x, y, 1, 1, c);
+    }
+    r += px(78, 36, 3, 1, '#9aa1ad') + px(81, 35, 2, 1, '#e0a526') + px(74, 41, 3, 1, '#9aa1ad') + px(71, 42, 3, 1, '#2a5bd7');
+    return r;
+  };
+  DECO.balon = function () {
+    // Balón de fútbol blanco con sus pentágonos negros
+    let r = '<ellipse cx="90" cy="98.6" rx="5" ry="1" fill="#000" opacity=".18"/>';
+    for (let y = 88; y <= 98; y++) for (let x = 85; x <= 95; x++) {
+      const d = Math.hypot(x + 0.5 - 90.5, y + 0.5 - 93.5);
+      if (d > 5.2) continue;
+      r += px(x, y, 1, 1, d > 4.4 ? '#b8bcc6' : '#f6f6f2');
+    }
+    [[89, 92, 3, 2], [86, 90, 2, 2], [93, 89, 2, 2], [86, 95, 2, 2], [93, 96, 2, 1], [90, 97, 1, 1]].forEach(function (q) { r += px(q[0], q[1], q[2], q[3], '#1a1a1e'); });
+    return r;
+  };
+  /* ── Mejoras del cuarto ─────────────────────────────────── */
+  DECO.escritorio = function () { return ''; };   // lo pinta el puesto de estudio
+  DECO.banquero = function () { return ''; };
+  ['vmadrid', 'vplaya', 'vmontana', 'vnuevayork', 'vcomarca'].forEach(function (id) { DECO[id] = function () { return ''; }; });
+  DECO.persa = function () {
+    // Alfombra persa: granate con cenefa dorada y azul y un medallón
+    let r = px(14, 87, 92, 11, '#7a1a24') + px(15, 88, 90, 9, '#9a2230');
+    for (let x = 15; x < 105; x++) { r += px(x, 88, 1, 1, x % 3 ? '#d4a531' : '#1e3a6e'); r += px(x, 96, 1, 1, x % 3 ? '#d4a531' : '#1e3a6e'); }
+    for (let y = 88; y < 97; y++) { r += px(16, y, 1, 1, y % 2 ? '#d4a531' : '#1e3a6e'); r += px(103, y, 1, 1, y % 2 ? '#d4a531' : '#1e3a6e'); }
+    r += px(52, 90, 16, 5, '#1e3a6e') + px(55, 89, 10, 7, '#1e3a6e') + px(57, 91, 6, 3, '#d4a531') + px(59, 92, 2, 1, '#9a2230');
+    [[26, 91], [36, 92], [80, 91], [92, 92]].forEach(function (p) { r += px(p[0], p[1], 3, 2, '#d4a531') + px(p[0] + 1, p[1] + 1, 1, 1, '#1e3a6e'); });
+    for (let x = 14; x < 106; x += 2) { r += px(x, 98, 1, 1, '#e8d8b0'); r += px(x, 86, 1, 1, '#e8d8b0'); }
+    return r;
+  };
+  DECO.mirshelf = function (part, ctx) {
+    // Estantería MIR: un libro por asignatura estudiada, más alto cuantas más
+    // horas le hayas dedicado (dorado a partir de 50 h)
+    const hrs = (ctx && ctx.mir) || [];
+    let r = px(84, 46, 34, 2, '#8a5a34') + px(84, 48, 34, 1, '#5c3820') + px(84, 59, 34, 2, '#8a5a34') + px(84, 61, 34, 1, '#5c3820');
+    r += px(84, 34, 13, 7, '#2b3a5a') + px(85, 35, 11, 5, '#34466c') + pixText('MIR', 85, 35, '#f2e8c8');
+    const cols = ['#c8232f', '#2a5bd7', '#2e9a5a', '#e0a526', '#7a3fa0', '#e06a2a', '#3f8aa8', '#a83a5a', '#6b8e3a', '#2b3a5a', '#d8b07a'];
+    let shown = 0;
+    hrs.forEach(function (h, i) {
+      if (!(h >= 1) || shown >= 22) return;
+      const row = shown < 11 ? 0 : 1, k = shown % 11, x = 85 + k * 3, base = row ? 59 : 46;
+      const tall = Math.min(11, 5 + Math.floor(Math.sqrt(h)));
+      const c = h >= 50 ? '#e0b43a' : cols[i % cols.length];
+      r += px(x, base - tall, 2, tall, c) + px(x, base - tall + 1, 2, 1, shade(c, 0.35));
+      shown++;
+    });
+    if (!shown) r += px(86, 43, 10, 3, '#e9e3d4') + px(98, 45, 1, 1, '#9aa1ad');
+    return r;
+  };
+  DECO.neon = function (part) {
+    // Neón rosa «MIR 2027», que parpadea un poco al encenderse
+    const on = part === 'evening' || part === 'night';
+    let r = '<g class="neon-glow">' + px(84, 1, 34, 9, '#ff5ca8', ' opacity="' + (on ? '.22' : '.1') + '"') + '</g>';
+    r += pixText('MIR 2027', 86, 3, on ? '#ffd0e8' : '#ff7ab8');
+    if (on) r += '<g opacity=".45">' + pixText('MIR 2027', 86, 4, '#ff5ca8') + '</g>';
+    return r;
+  };
+  DECO.lava = function (part, ctx) {
+    // Lámpara de lava morada con burbujas naranjas que suben y bajan
+    const x = ctx.dx;
+    let r = px(x + 1, 77, 7, 2, '#7a8090') + px(x + 2, 76, 5, 1, '#9aa1ad') + px(x + 2, 69, 5, 7, '#6a2a8a') + px(x + 3, 68, 3, 1, '#6a2a8a') + px(x + 3, 66, 3, 2, '#9aa1ad');
+    r += '<g class="lava-a">' + px(x + 3, 73, 2, 2, '#ff8a3c') + '</g><g class="lava-b">' + px(x + 4, 70, 2, 1, '#ffb060') + '</g>' + px(x + 2, 70, 1, 5, '#8a4aaa');
+    return r;
+  };
+  /* ── Navidad ─────────────────────────────────────────────── */
+  DECO.arbolnav = function () {
+    // Árbol de Navidad con luces que parpadean, la estrella y los regalos
+    let r = '<ellipse cx="107" cy="98.4" rx="11" ry="1.2" fill="#000" opacity=".16"/>';
+    const tiers = [[44, 54, 5], [52, 64, 8], [61, 76, 11]];
+    tiers.forEach(function (t) {
+      for (let y = t[0]; y < t[1]; y++) { const hw = Math.round((y - t[0] + 2) / (t[1] - t[0] + 2) * t[2]); r += px(107 - hw, y, hw * 2 + 1, 1, y % 3 === 0 ? '#1f6a3a' : '#2e8a4a'); }
+    });
+    r += px(105, 76, 5, 6, '#6e4426') + px(102, 82, 11, 7, '#c8232f') + px(102, 82, 11, 1, '#e0404a');
+    r += px(106, 40, 3, 3, '#f5d23a') + px(107, 39, 1, 5, '#f5d23a') + px(105, 41, 5, 1, '#f5d23a');
+    const lights = [[104, 50], [110, 52], [101, 58], [107, 57], [113, 61], [99, 66], [105, 65], [111, 68], [97, 73], [103, 72], [109, 74], [116, 73]];
+    const cols = ['#ff5c8a', '#ffcf66', '#5ce0a8', '#7ea5ff'];
+    lights.forEach(function (l, i) { r += '<rect class="room-bulb" style="animation-delay:' + (i % 4) * 0.4 + 's" x="' + l[0] + '" y="' + l[1] + '" width="1" height="1" fill="' + cols[i % 4] + '"/>'; });
+    [[100, 60], [112, 66], [98, 70]].forEach(function (b, i) { r += px(b[0], b[1], 2, 2, ['#c8232f', '#e0b43a', '#c0c8d4'][i]); });
+    r += px(94, 91, 7, 6, '#2a5bd7') + px(97, 91, 1, 6, '#f5d23a') + px(94, 93, 7, 1, '#f5d23a') + px(96, 89, 3, 2, '#f5d23a');
+    r += px(112, 92, 7, 5, '#2e9a5a') + px(115, 92, 1, 5, '#f6f4ee') + px(112, 94, 7, 1, '#f6f4ee');
+    return r;
+  };
+  DECO.calcetines = function () {
+    // Tres calcetines de Navidad colgados de un cordel
+    let r = px(62, 30, 22, 1, '#6e4426') + px(62, 29, 1, 1, '#6e4426') + px(83, 29, 1, 1, '#6e4426');
+    [[63, '#c8232f'], [70, '#2e8a4a'], [77, '#c8232f']].forEach(function (k) { r += stocking(k[0], 31, k[1]); });
+    return r;
+  };
+  DECO.corona = function () {
+    // Corona de acebo con bayas rojas y un lazo
+    const cx = 76, cy = 27;
+    let r = '';
+    for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 6; x <= cx + 6; x++) {
+      const d = Math.hypot(x + 0.5 - cx - 0.5, y + 0.5 - cy - 0.5);
+      if (d < 3.2 || d > 6.2) continue;
+      r += px(x, y, 1, 1, (x * 3 + y) % 4 === 0 ? '#1f6a3a' : '#2e8a4a');
+    }
+    [[71, 24], [80, 25], [73, 31], [79, 30], [76, 21]].forEach(function (b) { r += px(b[0], b[1], 1, 1, '#d8343f'); });
+    r += px(74, 32, 2, 2, '#c8232f') + px(77, 32, 2, 2, '#c8232f') + px(76, 33, 1, 1, '#8e1b23') + px(75, 34, 1, 3, '#c8232f') + px(77, 34, 1, 3, '#c8232f');
+    return r;
+  };
+  DECO.nieve = function () {
+    // Nieve de espray en las esquinas del cristal y copos pegados
+    let r = '';
+    const corner = function (cx, cy, rad) { for (let y = -rad; y <= rad; y++) for (let x = -rad; x <= rad; x++) if (Math.hypot(x, y) <= rad && cx + x >= 7 && cx + x <= 36 && cy + y >= 9 && cy + y <= 38) r += px(cx + x, cy + y, 1, 1, '#ffffff', ' opacity="' + (Math.hypot(x, y) > rad - 1.2 ? '.55' : '.85') + '"'); };
+    corner(7, 38, 5); corner(36, 38, 5); corner(7, 9, 3); corner(36, 9, 3); corner(21, 38, 2);
+    [[14, 15], [28, 20], [19, 27]].forEach(function (f) { r += px(f[0], f[1] - 1, 1, 3, '#ffffff') + px(f[0] - 1, f[1], 3, 1, '#ffffff'); });
+    r += px(5, 39, 34, 2, '#ffffff');
+    return r;
+  };
+  DECO.chocolate = function (part, ctx) {
+    // Taza roja de chocolate con nata y una galleta de jengibre al lado
+    const x = ctx.dx;
+    let r = px(x, 72, 5, 7, '#c8232f') + px(x + 5, 73, 2, 3, '#a81c26') + px(x, 70, 5, 2, '#f6f4ee') + px(x + 1, 69, 3, 1, '#f6f4ee') + px(x + 1, 74, 3, 1, '#f6f4ee');
+    r += px(x + 6, 76, 3, 3, '#b8702a') + px(x + 7, 75, 1, 1, '#b8702a') + px(x + 7, 77, 1, 1, '#f6f4ee');
+    r += '<g class="scene-steam">' + px(x + 2, 66, 1, 2, '#ffffff', ' opacity=".6"') + '</g>';
+    return r;
+  };
+  DECO.muneco = function () {
+    // Muñeco de nieve con sombrero, bufanda roja y nariz de zanahoria
+    let r = '<ellipse cx="8" cy="98.6" rx="7" ry="1" fill="#000" opacity=".16"/>';
+    const ball = function (cx, cy, rad) { for (let y = cy - rad; y <= cy + rad; y++) for (let x = cx - rad; x <= cx + rad; x++) { const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy); if (d <= rad) r += px(x, y, 1, 1, d > rad - 1 ? '#c8d4e4' : x < cx - 1 && y < cy - 1 ? '#ffffff' : '#eef3fa'); } };
+    ball(8, 93, 5.5); ball(8, 85, 4.2); ball(8, 78.5, 3.2);
+    r += px(5, 75, 7, 1, '#1a1a1e') + px(6, 71, 5, 4, '#1a1a1e') + px(6, 74, 5, 1, '#c8232f');
+    r += px(6, 78, 1, 1, '#1a1a1e') + px(9, 78, 1, 1, '#1a1a1e') + px(8, 79, 3, 1, '#f08a24');
+    r += px(4, 82, 9, 2, '#c8232f') + px(10, 84, 2, 4, '#c8232f') + px(8, 86, 1, 1, '#1a1a1e') + px(8, 89, 1, 1, '#1a1a1e') + px(8, 92, 1, 1, '#1a1a1e');
+    r += px(1, 83, 3, 1, '#6e4426') + px(13, 84, 3, 1, '#6e4426') + px(0, 82, 1, 1, '#6e4426') + px(16, 83, 1, 1, '#6e4426');
+    return r;
+  };
   /* ── Series de médicos ─────────────────────────────────── */
   DECO.bola = function () {
     // Pelota gigante de dos colores (rojo y gris), con su sombra
@@ -1696,14 +2061,21 @@
   };
   // Orden de pintado: lo de la pared antes que lo del suelo
   const ORDER = ['luces', 'poster', 'pemberley', 'amanecer', 'bandera', 'estadio', 'reloj', 'diploma', 'estandarte', 'mapa', 'camiseta', 'foto', 'banderin', 'estanteria', 'pecera', 'pizarra',
-    'puertaelfica', 'puertaazul', 'helix', 'bici', 'twinpeaks', 'lucesabc', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra', 'zigzag'];
+    'puertaelfica', 'puertaazul', 'helix', 'bici', 'cuadropato', 'canotiers', 'believe', 'diana', 'mirshelf', 'neon', 'calcetines', 'corona', 'nieve', 'twinpeaks', 'lucesabc', 'vuela', 'mapatm', 'camiseta10', 'espada', 'mirilla', 'timon', 'rosas', 'suculentas', 'orquidea', 'lavanda', 'potus', 'alfombra', 'zigzag', 'persa'];
   // Lo que se puede colocar a mano (todo lo que cuelga de la pared)
-  Rooms.MOVABLE = ORDER.filter(function (id) { return ['rosas', 'suculentas', 'orquidea', 'lavanda', 'alfombra', 'zigzag'].indexOf(id) < 0; });
-  const FLOOR_BACK = ['guitarra', 'baston', 'escoba', 'lampara', 'planta', 'monstera', 'cactus', 'kentia', 'ficus', 'sansevieria', 'olivo'];
-  const FLOOR_FRONT = ['futbolin', 'patopollito', 'cofre', 'pelota', 'voley', 'bola', 'rowdy'];
+  Rooms.MOVABLE = ORDER.filter(function (id) { return ['rosas', 'suculentas', 'orquidea', 'lavanda', 'alfombra', 'zigzag', 'persa', 'nieve'].indexOf(id) < 0; });
+  const FLOOR_BACK = ['guitarra', 'baston', 'escoba', 'lampara', 'planta', 'monstera', 'cactus', 'kentia', 'ficus', 'sansevieria', 'olivo', 'arbolnav'];
+  const FLOOR_FRONT = ['futbolin', 'patopollito', 'cofre', 'pelota', 'voley', 'bola', 'rowdy', 'gnomo', 'balon', 'muneco'];
 
   /** Mesa auxiliar pegada al escritorio (en el cuarto). */
-  function deskExt() {
+  function deskExt(noble) {
+    if (noble) {
+      // A juego con el escritorio de nogal: madera oscura y tirador de latón
+      let q = px(74, 80, 24, 1, '#8a5a3a') + px(74, 81, 24, 2, '#6a3e24') + px(74, 83, 24, 1, '#3e2414');
+      q += px(76, 84, 20, 16, '#4e2c18') + px(76, 84, 20, 1, '#3e2414') + px(95, 84, 1, 16, '#2e1a0e') + px(76, 84, 1, 16, '#3e2414');
+      q += px(79, 87, 14, 6, '#5e3620') + px(80, 88, 12, 4, '#6a3e24') + px(79, 93, 14, 1, '#3e2414') + px(85, 89, 3, 2, '#e0b43a') + px(80, 96, 12, 1, '#3e2414');
+      return q;
+    }
     let r = px(74, 80, 24, 1, '#c48a55') + px(74, 81, 24, 2, '#a96f40') + px(74, 83, 24, 1, '#6e4426');
     r += px(76, 84, 20, 16, '#8a5a34') + px(76, 84, 20, 1, '#6e4426') + px(95, 84, 1, 16, '#5a361d') + px(76, 84, 1, 16, '#6e4426');
     r += px(79, 87, 14, 6, '#9a6a40') + px(79, 93, 14, 1, '#6e4426') + px(85, 89, 3, 1, '#e3c08a') + px(80, 96, 12, 1, '#7d5130');
@@ -1724,6 +2096,7 @@
     // Si hay una puerta de la tienda, el cuarto le deja hueco (librería, cocina…)
     const doorId = ['puertaazul', 'puertaelfica'].filter(function (id) { return d.items.indexOf(id) >= 0; })[0];
     const door = doorId ? { x0: 58 + ((d.pos && d.pos[doorId]) || [0])[0], x1: 90 + ((d.pos && d.pos[doorId]) || [0])[0] } : null;
+    curView = d.items.filter(function (id) { return Rooms.SLOT[id] === 'v'; }).pop() || '';
     let r = skin ? skin(part, wx, Rooms.CURTAINS[d.curtain][0], flyEl, door) : wallArt(wall) + windowArt(Rooms.CURTAINS[d.curtain][0], part, flyEl, wx) + floorArt(Rooms.FLOORS[d.floor][0], wall);
     const items = d.items.filter(function (id) { return DECO[id]; });
     // Si dos objetos comparten sitio, gana el último que se puso
@@ -1732,7 +2105,8 @@
       const sl = Rooms.SLOT[items[i]] === 'a' || Rooms.SLOT[items[i]] === 'b' ? null : Rooms.SLOT[items[i]];
       if (sl && used[sl]) items.splice(i, 1); else if (sl) used[sl] = true;
     }
-    const ctx = { house: (cfg && cfg.house) || 'leon', entering: !!(unit && (unit.mode === 'step' || unit.mode === 'stand') && unit.noProps) };
+    const mir = Array.isArray(d.mir) ? d.mir : unit && unit.who === 'peer' ? [] : Rooms.mirLocal();
+    const ctx = { mir: mir, house: (cfg && cfg.house) || 'leon', entering: !!(unit && (unit.mode === 'step' || unit.mode === 'stand') && unit.noProps) };
     // Lo de la pared, cada cosa donde la hayas colocado
     const pos = d.pos || {};
     ORDER.forEach(function (id) {
@@ -1744,7 +2118,7 @@
     // Lo que va en el suelo, detrás del puesto
     FLOOR_BACK.forEach(function (id) { if (items.indexOf(id) >= 0 && !(id === 'escoba' && unit && unit.mode === 'fly')) r += DECO[id](part, ctx); });
     // Mesa auxiliar con lo que tengas encima (hasta 3 cosas)
-    r += deskExt();
+    r += deskExt(items.indexOf('escritorio') >= 0);
     items.filter(function (id) { return Rooms.DESK.indexOf(id) >= 0; }).slice(-3).forEach(function (id, i) {
       r += DECO[id](part, { house: ctx.house, dx: DESK_X[i] });
     });
@@ -1776,8 +2150,12 @@
     const desk = Rooms.DESK.indexOf(id) >= 0;
     const bg = wallArt(wall) + (b[1] + b[3] > 70 ? floorArt('madera', wall) : '') + (id === 'rosas' ? px(3, 41, 38, 3, '#e8e0d0') + px(3, 43, 38, 1, '#bfb5a2') : '') + (desk ? deskExt() : '');
     const av = Avatar.config();
+    let art = DECO[id]('midday', { house: (av && av.house) || 'leon', dx: 82, mir: [4, 12, 30, 60, 2, 8, 20, 1, 3, 15, 6, 9, 25, 2, 40] });
+    if (Rooms.SLOT[id] === 'v') { curView = id; art = windowArt(Rooms.CURTAINS[0][0], 'afternoon'); curView = ''; }
+    if (id === 'escritorio') art = deskExt(true);
+    if (id === 'banquero') art = deskExt() + px(80, 78, 10, 2, '#c9a227') + px(81, 77, 8, 1, '#e0b43a') + px(84, 72, 2, 5, '#c9a227') + px(79, 69, 13, 3, '#1f7a4a') + px(80, 68, 11, 1, '#2e9a5a') + px(80, 69, 11, 1, '#5ac08a') + px(79, 71, 13, 1, '#145a34');
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + b.join(' ') + '" width="' + size + '" height="' + Math.round(size * b[3] / b[2]) +
-      '" shape-rendering="crispEdges" aria-hidden="true">' + bg + DECO[id]('midday', { house: (av && av.house) || 'leon', dx: 82 }) + '</svg>';
+      '" shape-rendering="crispEdges" aria-hidden="true">' + bg + art + '</svg>';
   };
 
   /* ── En el temporizador ─────────────────────────────────── */
@@ -1913,8 +2291,8 @@
       // Decoración, agrupada por dónde va
       const zoneOf = function (id) {
         if (Rooms.DESK.indexOf(id) >= 0) return 'mesa';
-        if (Rooms.SLOT[id] === 'w' || id === 'rosas') return 'ventana';
-        if (Rooms.SLOT[id] === 'p' || FLOOR_BACK.indexOf(id) >= 0 || FLOOR_FRONT.indexOf(id) >= 0 || id === 'alfombra' || id === 'zigzag') return 'suelo';
+        if (Rooms.SLOT[id] === 'w' || Rooms.SLOT[id] === 'v' || id === 'rosas' || id === 'nieve') return 'ventana';
+        if (Rooms.SLOT[id] === 'p' || FLOOR_BACK.indexOf(id) >= 0 || FLOOR_FRONT.indexOf(id) >= 0 || Rooms.SLOT[id] === 'r') return 'suelo';
         return 'pared';
       };
       const zones = { pared: U.el('div', { class: 'chips' }), ventana: U.el('div', { class: 'chips' }), mesa: U.el('div', { class: 'chips' }), suelo: U.el('div', { class: 'chips' }) };

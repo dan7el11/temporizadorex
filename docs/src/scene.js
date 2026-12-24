@@ -41,30 +41,47 @@
   };
   function lampOnAt(part) { return part === 'evening' || part === 'night'; }
 
-  function desk(lampOn, part) {
+  function desk(lampOn, part, items) {
+    const has = function (id) { return !!items && items.indexOf(id) >= 0; };
+    const noble = has('escritorio'), banker = has('banquero');
     let r = '';
     // Luz del flexo o del sol (por debajo de todo lo de la mesa)
     if (lampOn) r += '<polygon points="4,55 16,55 30,67 -8,67" fill="#ffd27a" opacity=".22" class="scene-glow"/>';
     if (part === 'morning') r += '<polygon points="-6,30 6,30 40,67 14,67" fill="#fff3b0" opacity=".16" class="scene-sun"/>';
-    // Tablero y frente
-    r += px(2, 66, 62, 1, '#c48a55') + px(2, 67, 62, 2, '#a96f40') + px(2, 69, 62, 1, '#6e4426');
-    r += px(4, 70, 58, 16, '#8a5a34') + px(4, 70, 58, 1, '#6e4426');
-    r += px(4, 70, 1, 16, '#6e4426') + px(61, 70, 1, 16, '#5a361d');
-    // Cajón con tirador
-    r += px(10, 73, 22, 7, '#9a6a40') + px(10, 80, 22, 1, '#6e4426') + px(31, 73, 1, 7, '#6e4426');
-    r += px(19, 76, 4, 1, '#e3c08a');
-    // Vetas
-    r += px(38, 75, 14, 1, '#7d5130') + px(44, 81, 12, 1, '#7d5130');
+    if (noble) {
+      // Escritorio de nogal: tablero con cuero verde, frente con molduras y tiradores de latón
+      r += px(2, 66, 62, 1, '#8a5a3a') + px(2, 67, 62, 2, '#6a3e24') + px(2, 69, 62, 1, '#3e2414') + px(12, 66, 42, 1, '#2f5a3a');
+      r += px(4, 70, 58, 16, '#4e2c18') + px(4, 70, 58, 1, '#3e2414') + px(4, 70, 1, 16, '#3e2414') + px(61, 70, 1, 16, '#2e1a0e');
+      [[8, 72, 24, 10], [35, 72, 23, 10]].forEach(function (q) { r += px(q[0], q[1], q[2], q[3], '#5e3620') + px(q[0] + 1, q[1] + 1, q[2] - 2, q[3] - 2, '#6a3e24') + px(q[0], q[1] + q[3] - 1, q[2], 1, '#3e2414'); });
+      r += px(18, 76, 4, 2, '#e0b43a') + px(18, 76, 4, 1, '#f6d870') + px(44, 76, 4, 2, '#e0b43a') + px(44, 76, 4, 1, '#f6d870');
+    } else {
+      // Tablero y frente
+      r += px(2, 66, 62, 1, '#c48a55') + px(2, 67, 62, 2, '#a96f40') + px(2, 69, 62, 1, '#6e4426');
+      r += px(4, 70, 58, 16, '#8a5a34') + px(4, 70, 58, 1, '#6e4426');
+      r += px(4, 70, 1, 16, '#6e4426') + px(61, 70, 1, 16, '#5a361d');
+      // Cajón con tirador
+      r += px(10, 73, 22, 7, '#9a6a40') + px(10, 80, 22, 1, '#6e4426') + px(31, 73, 1, 7, '#6e4426');
+      r += px(19, 76, 4, 1, '#e3c08a');
+      // Vetas
+      r += px(38, 75, 14, 1, '#7d5130') + px(44, 81, 12, 1, '#7d5130');
+    }
     // Libros apilados (a la derecha)
     r += px(50, 61, 12, 2, '#3f72e8') + px(50, 63, 12, 1, '#2a4fa8');
     r += px(51, 58, 10, 3, '#2a9a73') + px(51, 60, 10, 1, '#1d6e52');
     r += px(50, 56, 11, 2, '#c4592c') + px(50, 57, 11, 1, '#8e3e1d');
     r += px(50, 64, 12, 2, '#e9e3d4') + px(50, 65, 12, 1, '#bdb4a0');
-    // Flexo: base, brazo y pantalla
-    r += px(4, 64, 8, 2, '#3a4256') + px(5, 63, 6, 1, '#4f5a74');
-    r += px(7, 57, 2, 6, '#4f5a74') + px(8, 57, 1, 6, '#3a4256');
-    r += px(5, 52, 9, 2, '#e05a72') + px(4, 54, 11, 2, '#c4405a') + px(4, 55, 11, 1, '#9a2f45');
-    if (lampOn) r += px(6, 56, 7, 1, '#fff2c4');
+    if (banker) {
+      // Lámpara de banquero: base y columna de latón, pantalla de cristal verde
+      r += px(3, 64, 10, 2, '#c9a227') + px(4, 63, 8, 1, '#e0b43a') + px(7, 58, 2, 5, '#c9a227') + px(8, 58, 1, 5, '#f6d870');
+      r += px(2, 55, 13, 3, '#1f7a4a') + px(3, 54, 11, 1, '#2e9a5a') + px(3, 55, 11, 1, '#5ac08a') + px(2, 57, 13, 1, '#145a34') + px(14, 58, 1, 3, '#c9a227');
+      if (lampOn) r += px(3, 58, 11, 1, '#fff2c4');
+    } else {
+      // Flexo: base, brazo y pantalla
+      r += px(4, 64, 8, 2, '#3a4256') + px(5, 63, 6, 1, '#4f5a74');
+      r += px(7, 57, 2, 6, '#4f5a74') + px(8, 57, 1, 6, '#3a4256');
+      r += px(5, 52, 9, 2, '#e05a72') + px(4, 54, 11, 2, '#c4405a') + px(4, 55, 11, 1, '#9a2f45');
+      if (lampOn) r += px(6, 56, 7, 1, '#fff2c4');
+    }
     return r;
   }
 
@@ -897,7 +914,7 @@
     const life = mode === 'desk' && cfg && lifeOn(o, mood);
     const ph = life ? '--ph:-' + lifePhase(cfg, o) + 's;' : mode === 'cafe' && cfg ? '--ph:-' + brkPhase(cfg, o.who) + 's;' : '';
     const svg = (!ph ? open : open.indexOf('style="') >= 0 ? open.replace('style="', 'style="' + ph) : open.replace('class="scene-unit', 'style="' + ph + '" class="scene-unit')) +
-      behind + desk(lamp, part) +
+      behind + desk(lamp, part, o.items) +
       // Sentado: el libro, las manos y lo de la mesa van por delante del cuerpo
       (mode === 'desk' && cfg ? body + book(true) + (life ? lifeHands(cfg) : hands(cfg, !!o.armPose)) + propsOf(part, o, life)
         : (mode === 'meal' || mode === 'nap') && cfg ? body + (mode === 'meal' ? plate() : book(false) + zzz()) + hands(cfg, mode === 'meal') + propsOf(part, o)

@@ -2141,3 +2141,12 @@ body > .gameover{position:fixed}
 .rr-sway{animation:rrSway 6s ease-in-out infinite}
 @keyframes rrSway{0%,100%{opacity:.4}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.abc-bulb,.rr-sway{animation:none!important;opacity:1}}
+/* Navidad, neón y lámpara de lava (cuarto) */
+@keyframes fireFlick{0%,100%{opacity:1;transform:translateY(0)}35%{opacity:.85;transform:translateY(-.5px)}70%{opacity:.95;transform:translateY(.4px)}}
+.fire-flick{animation:fireFlick 1.1s ease-in-out infinite;transform-box:fill-box}
+@keyframes neonGlow{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.55}52%{opacity:1}90%{opacity:.85}}
+.neon-glow{animation:neonGlow 4s steps(1) infinite}
+@keyframes lavaA{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes lavaB{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.lava-a{animation:lavaA 7s ease-in-out infinite}.lava-b{animation:lavaB 9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.fire-flick,.neon-glow,.lava-a,.lava-b{animation:none!important}}
