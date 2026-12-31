@@ -355,12 +355,17 @@
     const out = Object.assign({}, a, b, {
       lastXp: Math.max(a.lastXp || 0, b.lastXp || 0),
       earned: Math.max(a.earned || 0, b.earned || 0),
+      // Cuenta nueva: si solo un lado la tiene, gana ese (el otro aún no ha recalculado)
+      e2: typeof a.e2 === 'number' || typeof b.e2 === 'number' ? Math.max(typeof a.e2 === 'number' ? a.e2 : 0, typeof b.e2 === 'number' ? b.e2 : 0) : undefined,
+      x2: typeof a.x2 === 'number' || typeof b.x2 === 'number' ? Math.max(typeof a.x2 === 'number' ? a.x2 : 0, typeof b.x2 === 'number' ? b.x2 : 0) : undefined,
       spent: Math.max(a.spent || 0, b.spent || 0, paid),
       lost: Math.max(a.lost || 0, b.lost || 0),
       owned: owned,
       bonus: Object.assign({}, a.bonus || {}, b.bonus || {}),
       since: [a.since, b.since].filter(Boolean).sort()[0] || a.since || b.since
     });
+    if (out.e2 === undefined) delete out.e2;
+    if (out.x2 === undefined) delete out.x2;
     if (ko) out.ko = deepClone(ko); else delete out.ko;
     return out;
   }

@@ -5,9 +5,10 @@
  * Objetos temáticos para el avatar, el cuarto y la mascota, en cuatro
  * colecciones. Lo comprado se guarda en los ajustes (viaja con la sincronización).
  *
- * Ajuste «shop»: { lastXp, earned, spent, lost (por quedarte sin vidas), ko: { day, n }, owned: [ids], since }
- * Se cuenta lo que sube la XP desde la última vez (lastXp). Si la XP baja (se
- * borra una sesión o el historial antiguo se recorta), no se quitan monedas.
+ * Ajuste «shop»: { e2 (ganadas), x2 (experiencia ya pagada), spent, lost (por quedarte sin vidas), ko: { day, n }, owned: [ids], since }
+ * Se paga la experiencia que supera la más alta ya pagada (x2). Si la XP baja
+ * (una distracción apuntada, una sesión borrada) no se quitan monedas, y al
+ * volver a subir tampoco se pagan otra vez.
  */
 (function (global) {
   'use strict';
@@ -240,22 +241,42 @@
   function byId(id) { return Shop.ITEMS.filter(function (x) { return x.id === id; })[0] || null; }
   Shop.item = byId;
 
-  /** Estado guardado. La primera vez fija la experiencia de partida. */
+  /*
+   * Cuenta de monedas (desde el 31 dic 2026):
+   * - e2: monedas ganadas; x2: la experiencia más alta ya pagada (nunca baja,
+   *   así que si la experiencia baja un rato y vuelve a subir no se paga dos
+   *   veces). Se usa la experiencia que da monedas (Progress.coinXp), que es
+   *   la misma en todos los dispositivos.
+   * - La primera vez se recalcula todo: lo estudiado desde que abrió la tienda
+   *   (10 nov) más los premios de los retos. Las compras no se tocan.
+   * (earned y lastXp son de la cuenta antigua, que tenía un fallo; se dejan
+   * por si queda algún dispositivo con una versión anterior.)
+   */
+  const SHOP_OPENED = '2026-11-10';
+  function bonusSum(s) { return Object.keys(s.bonus || {}).reduce(function (t, k) { return t + (+s.bonus[k] || 0); }, 0); }
   function state() {
     let s = Store.data.settings.shop;
-    if (!global.Progress) return s || { earned: 0, spent: 0, owned: [] };
+    if (!global.Progress) return s || { e2: 0, spent: 0, owned: [] };
     // Sin historial todavía (p. ej. un dispositivo recién sincronizando): espera.
-    if (!s && !(Store.data.sessions || []).length) return { pending: true, earned: 0, spent: 0, owned: [] };
-    const xp = Progress.xp();
-    if (!s || typeof s.lastXp !== 'number') {
-      s = { lastXp: xp, earned: 0, spent: 0, owned: [], since: U.dayKey() };
+    if (!s && !(Store.data.sessions || []).length) return { pending: true, e2: 0, spent: 0, owned: [] };
+    const cx = Progress.coinXp();
+    if (!s) {
+      s = { e2: 0, x2: cx, spent: 0, owned: [], since: U.dayKey() };
       Store.setSetting('shop', s, true);
-    } else if (xp !== s.lastXp) {
-      // 1 moneda por cada 2 XP (lo que ya tenías se queda como estaba)
-      s = Object.assign({}, s, { earned: Math.round(((s.earned || 0) + Math.max(0, xp - s.lastXp) * Shop.RATE) * 100) / 100, lastXp: xp });
+    } else if (typeof s.e2 !== 'number' || typeof s.x2 !== 'number') {
+      const base = Progress.coinXp(SHOP_OPENED);
+      const e2 = Math.round((Math.max(0, cx - base) * Shop.RATE + bonusSum(s)) * 100) / 100;
+      const before = Math.max(0, Math.floor((s.earned || 0) - (s.spent || 0) - (s.lost || 0)));
+      s = Object.assign({}, s, { e2: e2, x2: cx, recalc: { at: Date.now(), oldEarned: s.earned || 0 } });
+      Store.setSetting('shop', s, true);
+      const after = Math.max(0, Math.floor(e2 - (s.spent || 0) - (s.lost || 0)));
+      if (before !== after) setTimeout(function () { UI.toast('🪙 Monedas recalculadas: tenías ' + before.toLocaleString('es-ES') + ', ahora ' + after.toLocaleString('es-ES'), 6000); }, 1500);
+    } else if (cx > s.x2) {
+      // 1 moneda por cada 2 XP nueva (solo la que supera lo ya pagado)
+      s = Object.assign({}, s, { e2: Math.round((s.e2 + (cx - s.x2) * Shop.RATE) * 100) / 100, x2: cx });
       Store.setSetting('shop', s, true);
     }
-    return checkKo(recover(s));
+    return checkKo(s);
   }
   Shop.init = function () { state(); };
   /** Monedas extra (p. ej. por ganar un reto). id evita cobrarlas dos veces. */
@@ -265,34 +286,9 @@
     const bonus = Object.assign({}, s.bonus || {});
     if (bonus[id]) return false;
     bonus[id] = amount;
-    Store.setSetting('shop', Object.assign({}, s, { earned: (s.earned || 0) + amount, bonus: bonus }), true);
+    Store.setSetting('shop', Object.assign({}, s, { e2: (s.e2 || 0) + amount, bonus: bonus }), true);
     return true;
   };
-
-  /*
-   * Recuperación (11 nov 2026): un fallo de sincronización dejó la tienda a
-   * cero en algún dispositivo. Se recalcula lo ganado desde que abrió la
-   * tienda (10 nov) con tus sesiones, al ritmo actual, y se queda lo mayor.
-   */
-  const SHOP_OPENED = '2026-11-10';
-  const RECOV_KEY = 'mir2027.shop.recov1';
-  function recover(s) {
-    if (s.pending) return s;
-    try { if (localStorage.getItem(RECOV_KEY)) return s; } catch (e) { return s; }
-    let est = 0;
-    for (let i = 0; i < 60; i++) {
-      const k = U.dayKey(Date.now() - i * 86400000);
-      if (k < SHOP_OPENED) break;
-      const st = Progress.dayStats(k);
-      est += (st.eff * Progress.XP.min + st.perfect * Progress.XP.perfect + st.guided * Progress.XP.guided) * Shop.RATE;
-    }
-    est = Math.round(est * 100) / 100;
-    try { localStorage.setItem(RECOV_KEY, '1'); } catch (e) { /* noop */ }
-    if (est <= (s.earned || 0)) return s;
-    s = Object.assign({}, s, { earned: est });
-    Store.setSetting('shop', s, true);
-    return s;
-  }
 
   /**
    * Quedarte sin vidas cuesta 100 monedas (cada vez que llegas a 0 en el día;
@@ -310,7 +306,7 @@
     if (t.kos > seen) {
       let lost = 0;
       for (let i = seen; i < t.kos; i++) {
-        const have = Math.max(0, Math.floor((s.earned || 0) - (s.spent || 0) - (s.lost || 0) - lost));
+        const have = Math.max(0, Math.floor((s.e2 || 0) - (s.spent || 0) - (s.lost || 0) - lost));
         lost += Math.min(Shop.KO_COST, have);
       }
       s = Object.assign({}, s, { lost: (s.lost || 0) + lost, ko: { day: day, n: t.kos } });
@@ -326,10 +322,10 @@
   /** Monedas disponibles. */
   Shop.points = function () {
     const s = state();
-    return Math.max(0, Math.floor((s.earned || 0) - (s.spent || 0) - (s.lost || 0)));
+    return Math.max(0, Math.floor((s.e2 || 0) - (s.spent || 0) - (s.lost || 0)));
   };
   /** Monedas ganadas en total desde que abrió la tienda. */
-  Shop.earned = function () { return Math.floor(state().earned || 0); };
+  Shop.earned = function () { return Math.floor(state().e2 || 0); };
   Shop.owns = function (id) { const s = state(); return (s.owned || []).indexOf(id) >= 0; };
 
   function save(s) {
@@ -505,7 +501,7 @@
           head.appendChild(U.el('small', { class: 'shop__hint', text: s.pending
             ? 'Las monedas empiezan a contar con tu primera sesión.'
             : '1 moneda por cada 2 puntos de experiencia' + (s.since ? ' que ganes desde el ' + U.fmtDate(new Date(s.since + 'T12:00').getTime()) + ' (la experiencia de antes no cuenta)' : '') + '. Llevas ' +
-              Math.floor(s.earned || 0).toLocaleString('es-ES') + ' ganadas' + (s.lost ? ' y ' + s.lost.toLocaleString('es-ES') + ' perdidas por quedarte sin vidas' : '') + '. Quedarte sin vidas cuesta ' + Shop.KO_COST + ' monedas.' }));
+              Math.floor(s.e2 || 0).toLocaleString('es-ES') + ' ganadas' + (s.lost ? ' y ' + s.lost.toLocaleString('es-ES') + ' perdidas por quedarte sin vidas' : '') + '. Quedarte sin vidas cuesta ' + Shop.KO_COST + ' monedas.' }));
           U.clear(tabs);
           // Secciones
           const nav = U.el('div', { class: 'shop__nav', role: 'tablist' });

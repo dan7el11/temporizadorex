@@ -391,6 +391,19 @@
     return streakCache;
   };
 
+  /*
+   * Experiencia que da monedas: solo lo que se sincroniza entre dispositivos
+   * (minutos efectivos, bloques perfectos, pausas guiadas y los logros que no
+   * se pierden), para que el móvil y el ordenador calculen lo mismo. Las
+   * misiones, la puntualidad y los logros de racha suben de nivel, pero no
+   * dan monedas. cut: contar solo lo anterior a ese día.
+   */
+  const COIN_BADGES = ['primera', 'perfecta', 'h10', 'h100', 'h500', 'maraton', 'tema50', 'alba', 'buho', 'zen10'];
+  Progress.coinXp = function (cut) {
+    const a = aggregate(cut);
+    const badges = BADGES.filter(function (b) { if (COIN_BADGES.indexOf(b.id) < 0) return false; try { return b.ok(a); } catch (e) { return false; } }).length;
+    return a.totalMin * Progress.XP.min + a.perfectBlocks * Progress.XP.perfect + a.guided * Progress.XP.guided + badges * Progress.XP.badge;
+  };
   /** Horas de estudio de cada tema desde siempre: { idDelTema: horas }. */
   Progress.topicHours = function () {
     const t = aggregate().topics || {};
@@ -400,11 +413,13 @@
   };
   /* ── Logros ─────────────────────────────────────────────── */
   let aggCache = null, aggAt = 0;
-  function aggregate() {
-    if (aggCache && Date.now() - aggAt < 60000) return aggCache;
+  // cut: día (AAAA-MM-DD) desde el que ya no se cuenta nada (sin caché)
+  function aggregate(cut) {
+    if (!cut && aggCache && Date.now() - aggAt < 60000) return aggCache;
+    const before = function (ts) { return !cut || U.dayKey(ts) < cut; };
     const days = {};
-    Store.data.sessions.forEach(function (s) { (s.blocks || []).forEach(function (b) { if (b.startedAt) days[U.dayKey(b.startedAt)] = true; }); });
-    days[U.dayKey()] = true;   // hoy, con la sesión en curso
+    Store.data.sessions.forEach(function (s) { (s.blocks || []).forEach(function (b) { if (b.startedAt && before(b.startedAt)) days[U.dayKey(b.startedAt)] = true; }); });
+    if (!cut) days[U.dayKey()] = true;   // hoy, con la sesión en curso
     let total = 0, maxDay = 0, guided = 0, early = false, night = false, firstBlock = false, perfect = false, perfectBlocks = 0;
     const topics = {};
     Object.keys(days).forEach(function (k) {
@@ -415,22 +430,26 @@
       sum.topics.forEach(function (t) { if (t.id) topics[t.id] = (topics[t.id] || 0) + t.ms; });
     });
     Store.data.sessions.forEach(function (s) {
+      if (cut && !before(s.startedAt || 0)) return;
       const study = (s.blocks || []).filter(function (b) { return !b.isBreak && b.status === 'done'; });
       if (study.length) firstBlock = true;
       if (s.game && s.game.day && !s.game.lost && study.length >= 2) perfect = true;
       (s.blocks || []).forEach(function (b) {
+        if (cut && b.startedAt && !before(b.startedAt)) return;
         if (b.isBreak && b.pause && b.status === 'done') guided++;
         if (!b.isBreak && b.status === 'done' && !(b.distractions || []).length && (b.actualMs || 0) >= 10 * 60000) perfectBlocks++;
         if (!b.isBreak && b.startedAt && new Date(b.startedAt).getHours() < 7 && new Date(b.startedAt).getHours() >= 4) early = true;
         if (!b.isBreak && b.endedAt && new Date(b.endedAt).getHours() >= 23) night = true;
       });
     });
-    aggCache = {
+    const res = {
       totalMin: Math.floor(total / 60000), perfectBlocks: perfectBlocks,
       totalH: total / 3600000, maxDayH: maxDay / 3600000, guided: guided, early: early, night: night, firstBlock: firstBlock, perfect: perfect,
       topics: topics,
       topicH: Object.keys(topics).reduce(function (a, k) { return Math.max(a, topics[k] / 3600000); }, 0)
     };
+    if (cut) return res;
+    aggCache = res;
     aggAt = Date.now();
     return aggCache;
   }
